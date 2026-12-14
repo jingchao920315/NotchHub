@@ -7,12 +7,16 @@
 **Native macOS Menu Bar Telemetry & AI Coding Quota Workbench for Notched MacBooks**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
-[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/en-us/116943)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
 [![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
-[![License](https://img.shields.io/badge/License-Apache--2.0-10B981?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/jingchao920315/NotchHub?style=flat-square&color=818CF8)](https://github.com/jingchao920315/NotchHub/releases)
+[![Downloads](https://img.shields.io/github/downloads/jingchao920315/NotchHub/total?style=flat-square&color=0EA5E9)](https://github.com/jingchao920315/NotchHub/releases)
+[![Stars](https://img.shields.io/github/stars/jingchao920315/NotchHub?style=flat-square&color=F59E0B)](https://github.com/jingchao920315/NotchHub/stargazers)
+[![License](https://img.shields.io/badge/License-Apache--2.0-10B981?style=flat-square)](LICENSE)
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
+
+[Screenshots](#screenshots) · [Features](#features) · [Installation](#installation) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -24,6 +28,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 
 ---
 
+<a id="screenshots"></a>
 ## Screenshots
 
 <table>
@@ -56,6 +61,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 
 ---
 
+<a id="features"></a>
 ## Features
 
 - **3 Menu Bar Icon Styles + Custom Token Strips**
@@ -82,9 +88,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 - **Notch Guard & Threshold Alerts**
   - Monitors `NSScreen.auxiliaryTopRightArea` for menu bar crowding and sends local notifications for high CPU temperature, critical memory pressure, low disk space, low Bluetooth battery, and AI quota thresholds/resets.
 
----
-
-## AI Data Sources & Privacy
+### AI Data Sources & Privacy
 
 > **Local-first by design**: NotchHub parses only metadata (`model`, `timestamp`, `usage`, `rate_limits`) locally. It **never** reads or stores conversation text or source code.
 
@@ -96,11 +100,12 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 
 ---
 
+<a id="installation"></a>
 ## Installation
 
 ### Option 1: Download DMG (Recommended)
 
-1. Download `NotchHub-<version>-arm64.dmg` from [**Releases**](https://github.com/jingchao920315/NotchHub/releases).
+1. Download `NotchHub-<version>-arm64.dmg` (or `.zip`) from [**Releases**](https://github.com/jingchao920315/NotchHub/releases).
 2. Open the DMG and drag `NotchHub.app` into `Applications`.
 3. **First-launch Gatekeeper clearance (unnotarized open-source build)**:
    ```bash
@@ -111,7 +116,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 
 ### Option 2: Build from Source
 
-Requirements: macOS 14.0+ (Apple Silicon), Xcode 16+ / Swift 6+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requirements: macOS 14.0+ (`Apple Silicon arm64`), Xcode 16+ / Swift 6+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 brew install xcodegen
@@ -127,7 +132,7 @@ cd Packages/NotchKit && swift test && cd ../..
 
 ---
 
-## Shortcuts
+## Shortcuts & Permissions
 
 | Shortcut | Scope | Action |
 | :--- | :--- | :--- |
@@ -136,6 +141,87 @@ cd Packages/NotchKit && swift test && cd ../..
 | `⌘R` | Workbench open | Refresh all metrics now |
 | `⌘,` | Workbench open | Open Settings |
 | `Esc` | Workbench open | Dismiss workbench |
+
+NotchHub requests minimal permissions only when you use the corresponding feature (all optional):
+- **Location**: Only for reading the current Wi‑Fi SSID (macOS 14+ requirement).
+- **Bluetooth**: Reading paired Bluetooth accessories & AirPods battery levels.
+- **Automation (`System Events`)**: Only when toggling Dark Mode.
+- **Administrator prompt**: Only when triggering Clamshell No-Sleep or Power Mode changes via `pmset`.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph App["NotchHub.app (Unsandboxed · SwiftUI + AppKit)"]
+        Bar["StatusItemController<br/>Native NSImage Menu Bar"]
+        Panel["PanelController<br/>424×620 Workbench + Pin"]
+        Settings["SettingsView<br/>Grouped Form + Live Preview"]
+    end
+    subgraph Kit["NotchKit (Zero-Dependency SPM)"]
+        Sys["SystemKit<br/>IOKit / CoreWLAN / CoreAudio / rusage"]
+        AI["AIUsageKit<br/>Antigravity / Codex / Claude Parsers"]
+        Core["CoreModel<br/>MetricsStore / ConfigStore / AlertEngine"]
+    end
+    Sys & AI --> Core --> Bar & Panel & Settings
+```
+
+---
+
+<a id="faq"></a>
+## FAQ
+
+<details>
+<summary><b>macOS says "NotchHub is damaged" or "developer cannot be verified" on first launch</b></summary>
+<br/>
+Release builds are ad-hoc signed without paid Apple notarization. After moving `NotchHub.app` to `/Applications`, clear the quarantine attribute once:
+
+```bash
+xattr -cr /Applications/NotchHub.app
+```
+
+Or approve it under **System Settings → Privacy & Security → Open Anyway**.
+</details>
+
+<details>
+<summary><b>Does AI quota tracking read or upload my prompts or source code?</b></summary>
+<br/>
+No. Parsing happens 100% locally and extracts only metadata fields (`model`, `timestamp`, `usage`, `rate_limits`). Conversation bodies and source code are never read or persisted.
+</details>
+
+<details>
+<summary><b>Why does showing the Wi‑Fi network name require Location Services?</b></summary>
+<br/>
+Starting with macOS 14 (Sonoma), Apple requires Location Services authorization to access `CoreWLAN` `SSID()`. If declined, NotchHub still displays connection status and live throughput without showing the network name.
+</details>
+
+<details>
+<summary><b>Are Intel Macs or older macOS versions supported?</b></summary>
+<br/>
+Prebuilt Releases target **Apple Silicon (`arm64`)** and **macOS 14.0+** only. Intel users can adjust `project.yml` locally if they wish to experiment with a custom build.
+</details>
+
+---
+
+## Contributing
+
+Issues and Pull Requests are welcome!
+- Contributing Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Release History: [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+<a id="star-history"></a>
+## Star History
+
+<a href="https://www.star-history.com/#jingchao920315/NotchHub&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date" />
+  </picture>
+</a>
 
 ---
 

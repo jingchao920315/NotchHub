@@ -4,15 +4,19 @@
 
 # NotchHub
 
-**为刘海屏 MacBook 打造的原生菜单栏状态聚合与 AI 编程额度工作台**
+**专为刘海屏 MacBook 打造的原生菜单栏状态聚合与 AI 编程额度工作台**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
-[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/zh-cn/116943)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
 [![Swift](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
-[![License](https://img.shields.io/badge/License-Apache--2.0-10B981?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/jingchao920315/NotchHub?style=flat-square&color=818CF8)](https://github.com/jingchao920315/NotchHub/releases)
+[![Downloads](https://img.shields.io/github/downloads/jingchao920315/NotchHub/total?style=flat-square&color=0EA5E9)](https://github.com/jingchao920315/NotchHub/releases)
+[![Stars](https://img.shields.io/github/stars/jingchao920315/NotchHub?style=flat-square&color=F59E0B)](https://github.com/jingchao920315/NotchHub/stargazers)
+[![License](https://img.shields.io/badge/License-Apache--2.0-10B981?style=flat-square)](LICENSE)
 
-**简体中文** · [English](README_EN.md)
+**简体中文** · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
+
+[界面预览](#screenshots) · [核心特性](#features) · [安装指南](#installation) · [常见问题](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -24,6 +28,7 @@
 
 ---
 
+<a id="screenshots"></a>
 ## 界面预览
 
 <table>
@@ -56,6 +61,7 @@
 
 ---
 
+<a id="features"></a>
 ## 核心特性
 
 - **三种菜单栏主图标样式 + 自定义扩展条**
@@ -82,11 +88,9 @@
 - **刘海防遮挡感知 & 智能告警**
   - 自动检测 `NSScreen.auxiliaryTopRightArea` 剩余空间并在紧张时提醒；支持 CPU 高温、严重内存压力、磁盘低空间、蓝牙外设低电量及 AI 额度到达阈值 / 重置时的桌面通知。
 
----
+### AI 数据来源与隐私说明
 
-## AI 编程工具数据来源与隐私说明
-
-> **隐私原则**：所有解析均在 **本机离线完成**，仅读取 `model`、`timestamp`、`usage`、`rate_limits` 等统计元数据，**绝不读取或保存任何对话正文与代码内容**。
+> **本地优先原则**：所有解析均在 **本机离线完成**，仅读取 `model`、`timestamp`、`usage`、`rate_limits` 等统计元数据，**绝不读取或保存任何对话正文与代码内容**。
 
 | 工具 | 本地数据路径 | 额度计算方式 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -96,11 +100,12 @@
 
 ---
 
-## 安装与使用
+<a id="installation"></a>
+## 安装指南
 
 ### 方式一：直接下载 DMG 安装包（推荐）
 
-1. 前往 [**Releases 页面**](https://github.com/jingchao920315/NotchHub/releases) 下载最新的 `NotchHub-<version>-arm64.dmg`。
+1. 前往 [**Releases 页面**](https://github.com/jingchao920315/NotchHub/releases) 下载最新的 `NotchHub-<version>-arm64.dmg`（或 `.zip`）。
 2. 双击打开 DMG，将 `NotchHub.app` 拖入 `Applications`（应用程序）文件夹。
 3. **首次运行放行（未公证开源软件说明）**：
    本项目为开源免费自签应用（未购买 Apple 开发者公证证书）。如果首次打开提示“无法验证开发者”或“已损坏”，请在终端执行一次：
@@ -112,7 +117,7 @@
 
 ### 方式二：从源码编译与本地打包
 
-前置要求：macOS 14.0+ (Apple Silicon)、Xcode 16+ / Swift 6+、[XcodeGen](https://github.com/yonaskolb/XcodeGen)。
+前置要求：macOS 14.0+ (`Apple Silicon arm64`)、Xcode 16+ / Swift 6+、[XcodeGen](https://github.com/yonaskolb/XcodeGen)。
 
 ```bash
 # 安装 XcodeGen（如尚未安装）
@@ -131,7 +136,7 @@ cd Packages/NotchKit && swift test && cd ../..
 
 ---
 
-## 快捷键一览
+## 快捷键与权限说明
 
 | 快捷键 | 作用域 | 功能 |
 | :--- | :--- | :--- |
@@ -140,6 +145,12 @@ cd Packages/NotchKit && swift test && cd ../..
 | `⌘R` | 工作台打开时 | 立即刷新全部系统与 AI 用量数据 |
 | `⌘,` | 工作台打开时 | 打开设置窗口 |
 | `Esc` | 工作台打开时 | 收起工作台（含置顶状态） |
+
+NotchHub 仅在你使用对应功能时向系统申请最小权限（全部可跳过）：
+- **定位权限**：仅用于读取当前连接的 Wi‑Fi SSID（macOS 14+ 系统限制）。
+- **蓝牙权限**：用于读取已配对蓝牙外设与耳机电量。
+- **自动化权限（System Events）**：仅在点击「深色模式」快捷开关时使用。
+- **管理员授权**：仅在主动点击「合盖不睡」「低电量/高电量模式」时通过系统标准弹窗调用 `pmset`。
 
 ---
 
@@ -177,13 +188,59 @@ NotchHub/
 
 ---
 
-## 权限与安全声明
+<a id="faq"></a>
+## 常见问题（FAQ）
 
-NotchHub 为本地工具，仅在你使用对应功能时向系统申请最小权限（全部可跳过）：
-- **定位权限**：仅用于读取当前连接的 Wi‑Fi SSID（macOS 14+ 系统限制）。
-- **蓝牙权限**：用于读取已配对蓝牙外设与耳机电量。
-- **自动化权限（System Events）**：仅在点击「深色模式」快捷开关时使用。
-- **管理员授权**：仅在主动点击「合盖不睡」「低电量/高电量模式」时通过系统标准弹窗调用 `pmset`。
+<details>
+<summary><b>首次打开提示“已损坏，无法打开”或“无法验证开发者”怎么办？</b></summary>
+<br/>
+NotchHub 为个人开源项目，目前使用本地 Ad-hoc 签名打包，尚未加入付费 Apple Developer 公证流程。下载解压或拖入 `/Applications` 后，在终端执行：
+
+```bash
+xattr -cr /Applications/NotchHub.app
+```
+
+即可清除隔离属性正常启动，或前往 **系统设置 → 隐私与安全性** 点击 **“仍要打开”**。
+</details>
+
+<details>
+<summary><b>AI 额度统计会上传我的对话内容或源代码吗？</b></summary>
+<br/>
+不会。所有解析均在本机离线运行，只提取会话日志中的时间戳、模型名称、Token 用量与 `rate_limits` 数值，绝不读取、保存或上传任何对话正文及代码片段。Claude Code 的 OAuth 官方额度开关默认关闭，仅在用户主动启用时才访问官方接口。
+</details>
+
+<details>
+<summary><b>为什么读取 Wi‑Fi 名称（SSID）会请求“定位”权限？</b></summary>
+<br/>
+自 macOS 14 (Sonoma) 起，Apple 出于隐私策略将 `CoreWLAN` 的 `SSID()` 与 `BSSID()` 纳入定位权限管控。如果拒绝授权，NotchHub 仍会正常显示网络连接状态与实时网速，仅隐藏具体 Wi‑Fi 名称。
+</details>
+
+<details>
+<summary><b>是否支持 Intel 芯片 Mac 或旧版 macOS？</b></summary>
+<br/>
+当前预编译 Release 版本仅针对 **Apple Silicon (`arm64`)** 与 **macOS 14.0+** 构建（依赖 P/E 核心拓扑、Apple Silicon 功耗传感器与 SwiftUI 新特性）。Intel Mac 或旧版系统可自行参考 `project.yml` 调整部署目标测试编译。
+</details>
+
+---
+
+## 参与贡献
+
+欢迎提交 Issue 或 Pull Request 完善功能、修复问题或补充更多语言本地化文档：
+- 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 更新日志：[CHANGELOG.md](CHANGELOG.md)
+
+---
+
+<a id="star-history"></a>
+## Star History
+
+<a href="https://www.star-history.com/#jingchao920315/NotchHub&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jingchao920315/NotchHub&type=Date" />
+  </picture>
+</a>
 
 ---
 
@@ -191,6 +248,6 @@ NotchHub 为本地工具，仅在你使用对应功能时向系统申请最小�
 
 - 本项目基于 [**Apache License 2.0**](LICENSE) 开源，附加声明见 [NOTICE](NOTICE)。
 - 灵感致谢：
-  - 状态栏图标多维聚合思路与功能结构参考了开源项目 [Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）。
+  - 状态栏图标多维聚合思路与多语言文档排版参考了开源项目 [Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）。
   - Claude Code 5 小时会话块切分启发自 [ccusage](https://github.com/ryoppippi/ccusage)。
   - 界面分层与低饱和配色参考了 Linear、Raycast 与 Nord 视觉规范。
