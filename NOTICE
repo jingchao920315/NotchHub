@@ -1,0 +1,12 @@
+NotchHub
+Copyright 2026 NotchHub Contributors
+
+This project is an independent open-source macOS application licensed under
+the Apache License, Version 2.0 (see the LICENSE file for details).
+
+Attribution & Inspirations:
+- Menu bar multi-indicator aggregation concept inspired by Status Trio
+  (https://github.com/lingyired/status-trio), licensed under Apache License 2.0.
+- 5-hour session block splitting heuristic for Claude Code local logs
+  inspired by ccusage (https://github.com/ryoppippi/ccusage).
+- Dark/light layered UI color system inspired by Linear, Raycast, and Nord.

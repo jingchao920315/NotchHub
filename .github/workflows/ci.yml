@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run Unit Tests (Pure Logic & Parsing)
+        working-directory: Packages/NotchKit
+        run: |
+          swift test --filter FormatTests
+          swift test --filter CoreModelTests
+          swift test --filter AIUsageKitTests
+
+      - name: Generate Xcode Project & Build Release
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project NotchHub.xcodeproj \
+            -scheme NotchHub \
+            -configuration Release \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath .derived-ci \
+            ENABLE_DEBUG_DYLIB=NO \
+            build

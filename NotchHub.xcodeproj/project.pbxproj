@@ -1,0 +1,521 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04415EDFA58F9A8A629122A5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CD5AFB0974365011E5F11C8 /* Assets.xcassets */; };
+		110CE973578974A741CA6B0F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */; };
+		2582079C658D37652EEFC787 /* MenuBarPreviewBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A190D5BAF348B95340B671 /* MenuBarPreviewBar.swift */; };
+		372F40293618B334E0BB82A8 /* OverviewTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56637FEB3EE68BD178700271 /* OverviewTabView.swift */; };
+		38E8340366B5C8265235EA32 /* PanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4289865621AEEEAAF9BD8831 /* PanelController.swift */; };
+		3E8FB29889A52C5CEF844241 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A0AB7CABDB76559EB9E48B /* DesignSystem.swift */; };
+		5C579B741D75298D9D285790 /* MenuBarRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F68F9CD77E43D95C8951061 /* MenuBarRenderer.swift */; };
+		5E2C613860A95696F3F3D200 /* NotchHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBDFD471C83B7668C9A1B0C /* NotchHubApp.swift */; };
+		6499080AE51E794DE2A74D5B /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F7F100C783E4E3383681C3FA /* Carbon.framework */; };
+		660E3DC5939CB77BB9A3DEED /* AIUsageSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7BA6DE68817B498BA5117C /* AIUsageSettingsView.swift */; };
+		697B3D9CF4BE80176C19E88D /* AlertsAndAppSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556D4D4FF9E9F1C825C23886 /* AlertsAndAppSettingsView.swift */; };
+		6AF00646327BBFA0F65A157E /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 30788AECF1A00E96C2E74C24 /* IOKit.framework */; };
+		7E038FEF4BC0A265C635D190 /* PerformanceTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D6096B697BA04DF2605462 /* PerformanceTabView.swift */; };
+		80456386D01994510DF8BFFC /* AIQuotaTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB6314D21DE159492D6E8FE3 /* AIQuotaTabView.swift */; };
+		840F0AA18BE15040BE48619F /* CoreModel in Frameworks */ = {isa = PBXBuildFile; productRef = 084C74CC4F92D5D123F80784 /* CoreModel */; };
+		85A5A7E3CB3604686DE5DEF3 /* AppearanceAndStyleSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47F221EE84C4F5AA9C82CBA /* AppearanceAndStyleSettingsView.swift */; };
+		8E1E16D926B12841E2ABC094 /* SystemKit in Frameworks */ = {isa = PBXBuildFile; productRef = C712D73C043DB31582C7398F /* SystemKit */; };
+		9683FE008FAC0C795F7CF081 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8AC9EDE9107FC42829112322 /* CoreAudio.framework */; };
+		A1484F960AACE215A2CE19CD /* DevicesTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C46CF5CD4BE24782CC468C7 /* DevicesTabView.swift */; };
+		AA2C15D130642FDB439D18BD /* QuickActionsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F94B69BADBF7A9A31096CB /* QuickActionsSettingsView.swift */; };
+		AB176962CBA75A8B76FC470B /* MainPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A339EB4E90BD32B9FA554E0 /* MainPanelView.swift */; };
+		BD45EE3F44BF1B80A9FC92AB /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7D68CDD723219B5BCDB392 /* GlobalHotKey.swift */; };
+		CB03D827BE4B94B5CE05DD8F /* ScreenshotExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4367E4965122CF3EDF306E9 /* ScreenshotExporter.swift */; };
+		CE7BB7A5CF6DA0E2DB2D6CD7 /* NotchGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2B01480B68C1B6EDFD1846 /* NotchGuard.swift */; };
+		E13C0A9D0DA72E249761E3C5 /* InstancesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AA4E8FF4C58F0D7D705FAE /* InstancesSettingsView.swift */; };
+		EC4C211DEDDEC21BF79B3DA6 /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E942E7243DDE336DC91B4591 /* CoreWLAN.framework */; };
+		ED95706EACC1117E65FD6AFA /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 16D29ACBF76044150844A8E8 /* IOBluetooth.framework */; };
+		F4DC370E189E511E0FC7CC1E /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD0F74E92090730E5C3E9EF /* StatusItemController.swift */; };
+		F8A5AB173EAAA7910623F940 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8B2487654B7F06E4EA19B8 /* AppDelegate.swift */; };
+		FB85B5EDFD526C4D1FBFDF48 /* AIUsageKit in Frameworks */ = {isa = PBXBuildFile; productRef = 08AD7354FAD8655437C1E1E5 /* AIUsageKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A339EB4E90BD32B9FA554E0 /* MainPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainPanelView.swift; sourceTree = "<group>"; };
+		0AF415C491056B4B05C36F31 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0D60287F027117417A9D5536 /* NotchKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NotchKit; path = Packages/NotchKit; sourceTree = SOURCE_ROOT; };
+		16D29ACBF76044150844A8E8 /* IOBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOBluetooth.framework; path = System/Library/Frameworks/IOBluetooth.framework; sourceTree = SDKROOT; };
+		1C46CF5CD4BE24782CC468C7 /* DevicesTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesTabView.swift; sourceTree = "<group>"; };
+		1EBDFD471C83B7668C9A1B0C /* NotchHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchHubApp.swift; sourceTree = "<group>"; };
+		22AA4E8FF4C58F0D7D705FAE /* InstancesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstancesSettingsView.swift; sourceTree = "<group>"; };
+		2FD0F74E92090730E5C3E9EF /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		30788AECF1A00E96C2E74C24 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		32F94B69BADBF7A9A31096CB /* QuickActionsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionsSettingsView.swift; sourceTree = "<group>"; };
+		4289865621AEEEAAF9BD8831 /* PanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelController.swift; sourceTree = "<group>"; };
+		43A0AB7CABDB76559EB9E48B /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		47A85D6F57F26D7855B090F8 /* NotchHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotchHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		556D4D4FF9E9F1C825C23886 /* AlertsAndAppSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsAndAppSettingsView.swift; sourceTree = "<group>"; };
+		56637FEB3EE68BD178700271 /* OverviewTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewTabView.swift; sourceTree = "<group>"; };
+		6A7D68CDD723219B5BCDB392 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
+		6CD5AFB0974365011E5F11C8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6E7BA6DE68817B498BA5117C /* AIUsageSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageSettingsView.swift; sourceTree = "<group>"; };
+		7B2B01480B68C1B6EDFD1846 /* NotchGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGuard.swift; sourceTree = "<group>"; };
+		7F68F9CD77E43D95C8951061 /* MenuBarRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarRenderer.swift; sourceTree = "<group>"; };
+		8AC9EDE9107FC42829112322 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		A2A190D5BAF348B95340B671 /* MenuBarPreviewBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPreviewBar.swift; sourceTree = "<group>"; };
+		AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B4367E4965122CF3EDF306E9 /* ScreenshotExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotExporter.swift; sourceTree = "<group>"; };
+		DB6314D21DE159492D6E8FE3 /* AIQuotaTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIQuotaTabView.swift; sourceTree = "<group>"; };
+		DE8B2487654B7F06E4EA19B8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		E47F221EE84C4F5AA9C82CBA /* AppearanceAndStyleSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceAndStyleSettingsView.swift; sourceTree = "<group>"; };
+		E7D6096B697BA04DF2605462 /* PerformanceTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTabView.swift; sourceTree = "<group>"; };
+		E942E7243DDE336DC91B4591 /* CoreWLAN.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreWLAN.framework; path = System/Library/Frameworks/CoreWLAN.framework; sourceTree = SDKROOT; };
+		F7F100C783E4E3383681C3FA /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		45034C526187FB406939E117 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				840F0AA18BE15040BE48619F /* CoreModel in Frameworks */,
+				8E1E16D926B12841E2ABC094 /* SystemKit in Frameworks */,
+				FB85B5EDFD526C4D1FBFDF48 /* AIUsageKit in Frameworks */,
+				6AF00646327BBFA0F65A157E /* IOKit.framework in Frameworks */,
+				EC4C211DEDDEC21BF79B3DA6 /* CoreWLAN.framework in Frameworks */,
+				ED95706EACC1117E65FD6AFA /* IOBluetooth.framework in Frameworks */,
+				9683FE008FAC0C795F7CF081 /* CoreAudio.framework in Frameworks */,
+				6499080AE51E794DE2A74D5B /* Carbon.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0DDACE6DE09B217B9676332B /* Panel */ = {
+			isa = PBXGroup;
+			children = (
+				43A0AB7CABDB76559EB9E48B /* DesignSystem.swift */,
+				0A339EB4E90BD32B9FA554E0 /* MainPanelView.swift */,
+				4289865621AEEEAAF9BD8831 /* PanelController.swift */,
+				BCD3F19EB83BDABBDE81B1FE /* Tabs */,
+			);
+			path = Panel;
+			sourceTree = "<group>";
+		};
+		271529C67B8F98F5365CF327 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				7F68F9CD77E43D95C8951061 /* MenuBarRenderer.swift */,
+				2FD0F74E92090730E5C3E9EF /* StatusItemController.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		4B03FC2EDD035108F17B74E3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6CD5AFB0974365011E5F11C8 /* Assets.xcassets */,
+				0AF415C491056B4B05C36F31 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		61BC1313161BC872FF8A78EC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				47A85D6F57F26D7855B090F8 /* NotchHub.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6393651E6E5DDBE6F78A4CB7 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				6A7D68CDD723219B5BCDB392 /* GlobalHotKey.swift */,
+				7B2B01480B68C1B6EDFD1846 /* NotchGuard.swift */,
+				B4367E4965122CF3EDF306E9 /* ScreenshotExporter.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		A1F4C4104DC3E2038366951F = {
+			isa = PBXGroup;
+			children = (
+				EC2973CF6EA0A24102F227E7 /* App */,
+				D41A24EB996D484FB4673731 /* Packages */,
+				A85C14642F6CAF49CF540500 /* Frameworks */,
+				61BC1313161BC872FF8A78EC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A85C14642F6CAF49CF540500 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F7F100C783E4E3383681C3FA /* Carbon.framework */,
+				8AC9EDE9107FC42829112322 /* CoreAudio.framework */,
+				E942E7243DDE336DC91B4591 /* CoreWLAN.framework */,
+				16D29ACBF76044150844A8E8 /* IOBluetooth.framework */,
+				30788AECF1A00E96C2E74C24 /* IOKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B6C5C7478F9DE9B89C44894D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				6E7BA6DE68817B498BA5117C /* AIUsageSettingsView.swift */,
+				556D4D4FF9E9F1C825C23886 /* AlertsAndAppSettingsView.swift */,
+				E47F221EE84C4F5AA9C82CBA /* AppearanceAndStyleSettingsView.swift */,
+				22AA4E8FF4C58F0D7D705FAE /* InstancesSettingsView.swift */,
+				A2A190D5BAF348B95340B671 /* MenuBarPreviewBar.swift */,
+				32F94B69BADBF7A9A31096CB /* QuickActionsSettingsView.swift */,
+				AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		BCD3F19EB83BDABBDE81B1FE /* Tabs */ = {
+			isa = PBXGroup;
+			children = (
+				DB6314D21DE159492D6E8FE3 /* AIQuotaTabView.swift */,
+				1C46CF5CD4BE24782CC468C7 /* DevicesTabView.swift */,
+				56637FEB3EE68BD178700271 /* OverviewTabView.swift */,
+				E7D6096B697BA04DF2605462 /* PerformanceTabView.swift */,
+			);
+			path = Tabs;
+			sourceTree = "<group>";
+		};
+		D41A24EB996D484FB4673731 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				0D60287F027117417A9D5536 /* NotchKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		EC2973CF6EA0A24102F227E7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DE8B2487654B7F06E4EA19B8 /* AppDelegate.swift */,
+				1EBDFD471C83B7668C9A1B0C /* NotchHubApp.swift */,
+				271529C67B8F98F5365CF327 /* MenuBar */,
+				0DDACE6DE09B217B9676332B /* Panel */,
+				4B03FC2EDD035108F17B74E3 /* Resources */,
+				B6C5C7478F9DE9B89C44894D /* Settings */,
+				6393651E6E5DDBE6F78A4CB7 /* Support */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DF2295022EC127D73A7D31E5 /* NotchHub */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E7388018299782D99043CA1 /* Build configuration list for PBXNativeTarget "NotchHub" */;
+			buildPhases = (
+				0B0CAFF9318ACC3AB2748B6D /* Sources */,
+				4FE7268C34994506D8F3AF36 /* Resources */,
+				45034C526187FB406939E117 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NotchHub;
+			packageProductDependencies = (
+				084C74CC4F92D5D123F80784 /* CoreModel */,
+				C712D73C043DB31582C7398F /* SystemKit */,
+				08AD7354FAD8655437C1E1E5 /* AIUsageKit */,
+			);
+			productName = NotchHub;
+			productReference = 47A85D6F57F26D7855B090F8 /* NotchHub.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		36EB930523666B181A817024 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					DF2295022EC127D73A7D31E5 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = E9C35C8E6DDEC8C01C2F6ACB /* Build configuration list for PBXProject "NotchHub" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A1F4C4104DC3E2038366951F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0C60F40DF1F9F04231678994 /* XCLocalSwiftPackageReference "Packages/NotchKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 61BC1313161BC872FF8A78EC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DF2295022EC127D73A7D31E5 /* NotchHub */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4FE7268C34994506D8F3AF36 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04415EDFA58F9A8A629122A5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0B0CAFF9318ACC3AB2748B6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80456386D01994510DF8BFFC /* AIQuotaTabView.swift in Sources */,
+				660E3DC5939CB77BB9A3DEED /* AIUsageSettingsView.swift in Sources */,
+				697B3D9CF4BE80176C19E88D /* AlertsAndAppSettingsView.swift in Sources */,
+				F8A5AB173EAAA7910623F940 /* AppDelegate.swift in Sources */,
+				85A5A7E3CB3604686DE5DEF3 /* AppearanceAndStyleSettingsView.swift in Sources */,
+				3E8FB29889A52C5CEF844241 /* DesignSystem.swift in Sources */,
+				A1484F960AACE215A2CE19CD /* DevicesTabView.swift in Sources */,
+				BD45EE3F44BF1B80A9FC92AB /* GlobalHotKey.swift in Sources */,
+				E13C0A9D0DA72E249761E3C5 /* InstancesSettingsView.swift in Sources */,
+				AB176962CBA75A8B76FC470B /* MainPanelView.swift in Sources */,
+				2582079C658D37652EEFC787 /* MenuBarPreviewBar.swift in Sources */,
+				5C579B741D75298D9D285790 /* MenuBarRenderer.swift in Sources */,
+				CE7BB7A5CF6DA0E2DB2D6CD7 /* NotchGuard.swift in Sources */,
+				5E2C613860A95696F3F3D200 /* NotchHubApp.swift in Sources */,
+				372F40293618B334E0BB82A8 /* OverviewTabView.swift in Sources */,
+				38E8340366B5C8265235EA32 /* PanelController.swift in Sources */,
+				7E038FEF4BC0A265C635D190 /* PerformanceTabView.swift in Sources */,
+				AA2C15D130642FDB439D18BD /* QuickActionsSettingsView.swift in Sources */,
+				CB03D827BE4B94B5CE05DD8F /* ScreenshotExporter.swift in Sources */,
+				110CE973578974A741CA6B0F /* SettingsView.swift in Sources */,
+				F4DC370E189E511E0FC7CC1E /* StatusItemController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1B4E2866ADF6CC1852AC83D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A467AAD7A5EAC8663A76A69F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D8F93DB5948519BC8CA305E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.notchhub.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DEF7828D203F0FCA73F9F5D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.notchhub.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3E7388018299782D99043CA1 /* Build configuration list for PBXNativeTarget "NotchHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D8F93DB5948519BC8CA305E5 /* Debug */,
+				DEF7828D203F0FCA73F9F5D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9C35C8E6DDEC8C01C2F6ACB /* Build configuration list for PBXProject "NotchHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A467AAD7A5EAC8663A76A69F /* Debug */,
+				1B4E2866ADF6CC1852AC83D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0C60F40DF1F9F04231678994 /* XCLocalSwiftPackageReference "Packages/NotchKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NotchKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		084C74CC4F92D5D123F80784 /* CoreModel */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreModel;
+		};
+		08AD7354FAD8655437C1E1E5 /* AIUsageKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AIUsageKit;
+		};
+		C712D73C043DB31582C7398F /* SystemKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SystemKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 36EB930523666B181A817024 /* Project object */;
+}
