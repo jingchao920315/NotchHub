@@ -116,10 +116,10 @@ class ServerConfig:
             raise RuntimeError("必须设置环境变量 TELEMETRY_SECRET 与 ADMIN_TOKEN")
         return cls(
             listen_host=os.environ.get("LISTEN_HOST", "127.0.0.1").strip(),
-            listen_port=int(os.environ.get("LISTEN_PORT", "18765").strip()),
-            data_dir=Path(os.environ.get("DATA_DIR", "/opt/notchhub-server/data").strip()),
-            releases_dir=Path(os.environ.get("RELEASES_DIR", "/opt/notchhub-server/releases").strip()),
-            public_base_url=os.environ.get("PUBLIC_BASE_URL", "https://notchhub.jclab.asia").strip(),
+            listen_port=int(os.environ.get("LISTEN_PORT", "8080").strip()),
+            data_dir=Path(os.environ.get("DATA_DIR", "./data").strip()),
+            releases_dir=Path(os.environ.get("RELEASES_DIR", "./releases").strip()),
+            public_base_url=os.environ.get("PUBLIC_BASE_URL", "https://telemetry.example.com").strip(),
             telemetry_secret=telemetry_secret,
             admin_token=admin_token,
             stats_public=os.environ.get("STATS_PUBLIC", "false").strip().lower() == "true",

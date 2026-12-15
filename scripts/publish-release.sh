@@ -12,15 +12,15 @@ if [[ -f "$CONF_FILE" ]]; then
   source "$CONF_FILE"
 fi
 
-SERVER_URL="${NOTCHHUB_SERVER_URL:-https://notchhub.jclab.asia}"
+SERVER_URL="${NOTCHHUB_SERVER_URL:-}"
 ADMIN_TOKEN="${NOTCHHUB_ADMIN_TOKEN:-}"
 VERSION="${1:-$(grep 'CFBundleShortVersionString' project.yml | sed -E 's/.*"([^"]+)".*/\1/' | head -n1)}"
 BUILD="${2:-$(grep 'CFBundleVersion' project.yml | sed -E 's/.*"([^"]+)".*/\1/' | head -n1)}"
 NOTES="${3:-NotchHub v${VERSION} 更新发布}"
 ARTIFACT_PATH="${4:-$ROOT_DIR/dist/NotchHub-${VERSION}-arm64.zip}"
 
-if [[ -z "$ADMIN_TOKEN" ]]; then
-  echo "❌ 未检测到 NOTCHHUB_ADMIN_TOKEN，请在环境变量或 $CONF_FILE 中配置。" >&2
+if [[ -z "$SERVER_URL" || -z "$ADMIN_TOKEN" ]]; then
+  echo "❌ 未检测到 NOTCHHUB_SERVER_URL 或 NOTCHHUB_ADMIN_TOKEN，请在环境变量或 $CONF_FILE 中配置。" >&2
   exit 1
 fi
 

@@ -87,7 +87,7 @@
 
 - **采样防呆节能保护、在线升级与隐私匿名统计**
   - **采样防呆**：提供 **准确优先 / 均衡模式（推荐）/ 性能优先 / 省电优先** 四档策略与防呆自定义（自动禁止后台快于前台），拔掉电源或开启低电量模式自动降频，面板关闭时自动跳过全量进程扫描。
-  - **自动/手动检查更新 & 一键升级**：定期或手动检查 `https://notchhub.jclab.asia/v1/update/latest`，发现新版本时在面板顶部提示，支持实时进度下载、`SHA256` 校验并原地替换升级（完整保留现有 `config.json`）。
+  - **自动/手动检查更新 & 一键升级**：支持启动与定时自动检查更新，发现新版本时在面板顶部提示，支持实时进度下载、`SHA256` 校验并原地替换升级（完整保留现有 `config.json`）。
   - **隐私优先匿名统计**：参照 [Status Trio 隐私遥测规范](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，**默认关闭**（首次安装提供显式开关，老版本升级自动关闭，Debug 构建屏蔽），服务端使用 `HMAC-SHA256` 单向假名化且不落盘 IP。详见 [隐私与遥测说明](docs/privacy-telemetry.md)。
 
 ---
@@ -109,9 +109,7 @@
 
 ### 方式一：下载官方最新安装包（推荐）
 
-1. 下载最新 **`v1.0.0`** 安装包：
-   - **GitHub Releases**：前往 [**Releases 页面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下载 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）。
-   - **国内高速直链（仅存最新版）**：[`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest)（SHA256 清单见 [`/v1/update/latest`](https://notchhub.jclab.asia/v1/update/latest)）。
+1. 下载最新 **`v1.0.0`** 安装包：前往 [**GitHub Releases 页面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下载 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）。
 2. 将 `NotchHub.app` 拖入 `Applications`（应用程序）文件夹。
 3. **首次运行放行（未公证开源软件说明）**：
    本项目为个人开源自签应用。若首次启动提示“无法验证开发者”或“已损坏”，在终端执行一次即可：

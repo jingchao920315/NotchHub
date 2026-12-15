@@ -82,7 +82,7 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 
 - **Profils anti-erreur basse consommation · Mises à jour · Télémétrie privée**
   - Préréglages **Précision / Équilibré (recommandé) / Performance / Économie** + mode personnalisé contraint (`idle >= active`), ralentissement automatique sur batterie/Mode économie d'énergie.
-  - Vérification et mise à jour intégrée avec barre de progression et contrôle `SHA256` (`https://notchhub.jclab.asia/v1/update/latest`).
+  - Vérification et mise à jour intégrée avec barre de progression et contrôle `SHA256`.
   - Télémétrie **désactivée par défaut** conforme à [Status Trio](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### Sources de données IA & Confidentialité
@@ -100,7 +100,7 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 <a id="installation"></a>
 ## Installation (`v1.0.0`)
 
-1. Téléchargez **`NotchHub-1.0.0-arm64.dmg`** (ou `.zip`) depuis [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) ou [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
+1. Téléchargez **`NotchHub-1.0.0-arm64.dmg`** (ou `.zip`) depuis [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Glissez `NotchHub.app` dans `Applications`, puis au premier lancement exécutez `xattr -cr /Applications/NotchHub.app` (ou cliquez sur **Ouvrir quand même** dans Réglages Système).
 3. Compilation depuis les sources : `brew install xcodegen`, `cd Packages/NotchKit && swift test`, puis `./scripts/build-release.sh 1.0.0`.
 

@@ -80,7 +80,7 @@ En los MacBook con notch, el espacio en la barra de menús es muy limitado. **No
   - Soporte local para **Antigravity**, **Codex CLI** y **Claude Code**; indicadores de arco de 240°, lectura Bluetooth multipunto IOKit + HID y temporizadores de pantalla activa.
 
 - **Muestreo inteligente anti-errores · Actualización en un clic · Privacidad**
-  - Perfiles **Precisión / Equilibrado (recomendado) / Rendimiento / Ahorro** y ajuste personalizado con restricción (`idle >= active`), reducción automática con batería y verificación `SHA256` al actualizar desde `https://notchhub.jclab.asia/v1/update/latest`.
+  - Perfiles **Precisión / Equilibrado (recomendado) / Rendimiento / Ahorro** y ajuste personalizado con restricción (`idle >= active`), reducción automática con batería y verificación `SHA256` en cada actualización.
   - Telemetría anónima **desactivada por defecto** ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### Fuentes de datos IA y Privacidad
@@ -98,7 +98,7 @@ En los MacBook con notch, el espacio en la barra de menús es muy limitado. **No
 <a id="installation"></a>
 ## Instalación (`v1.0.0`)
 
-1. Descarga **`NotchHub-1.0.0-arm64.dmg`** (o `.zip`) desde [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) o directamente desde [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
+1. Descarga **`NotchHub-1.0.0-arm64.dmg`** (o `.zip`) desde [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Arrastra `NotchHub.app` a `Applications` y, la primera vez, ejecuta `xattr -cr /Applications/NotchHub.app` (o haz clic en **Abrir de todos modos**).
 3. Compilar desde código fuente: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.0.0`.
 

@@ -83,7 +83,7 @@
 
 - **フールプルーフ省電力サンプリング · アプリ内更新 · プライバシー優先統計**
   - **サンプリング保護**：精度優先 / バランス（推奨）/ パフォーマンス優先 / 省電力優先 + 誤設定防止カスタムモード。バッテリー駆動・低電力モード時の自動スロットリングとバックグラウンドプロセススキャン回避を搭載。
-  - **自動/手動アップデート**：`https://notchhub.jclab.asia/v1/update/latest` をチェックし、プログレス表示付きダウンロード、`SHA256` 検証、`config.json` 保持のままアプリ内自動置換・再起動を実行。
+  - **自動/手動アップデート**：最新リリースをチェックし、プログレス表示付きダウンロード、`SHA256` 検証、`config.json` 保持のままアプリ内自動置換・再起動を実行。
   - **オプトイン匿名テレメトリ**：[Status Trio 仕様](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) 準拠の**デフォルト無効**設計。詳細は [docs/privacy-telemetry.md](docs/privacy-telemetry.md) をご覧ください。
 
 ### AI データソースとプライバシー
@@ -103,7 +103,7 @@
 
 ### 方法 1：最新リリースをダウンロード（推奨）
 
-1. **`NotchHub-1.0.0-arm64.dmg`**（または `.zip`）を [**Releases ページ**](https://github.com/jingchao920315/NotchHub/releases/latest) または直リンク [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest) からダウンロードします。
+1. **`NotchHub-1.0.0-arm64.dmg`**（または `.zip`）を [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) からダウンロードします。
 2. `NotchHub.app` を `Applications` フォルダへドラッグします。
 3. **初回起動時の Gatekeeper 解除（未公証オープンソースビルド）**：
    ```bash

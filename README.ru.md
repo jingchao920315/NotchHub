@@ -81,7 +81,7 @@
 
 - **Энергосберегающее сэмплирование · Обновление в приложении · Приватность**
   - Профили **Точность / Баланс (рек.) / Производительность / Энергосбережение** и безопасный ручной режим (`idle >= active`), автозамедление от батареи.
-  - Проверка и установка обновлений с индикатором прогресса и проверкой `SHA256` (`https://notchhub.jclab.asia/v1/update/latest`).
+  - Проверка и установка обновлений с индикатором прогресса и проверкой `SHA256`.
   - Анонимная телеметрия **отключена по умолчанию** ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### Источники AI-данных и приватность
@@ -99,7 +99,7 @@
 <a id="installation"></a>
 ## Установка (`v1.0.0`)
 
-1. Скачайте **`NotchHub-1.0.0-arm64.dmg`** (или `.zip`) со страницы [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) или напрямую с [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
+1. Скачайте **`NotchHub-1.0.0-arm64.dmg`** (или `.zip`) со страницы [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Перетащите `NotchHub.app` в `Applications` и при первом запуске выполните `xattr -cr /Applications/NotchHub.app` (или нажмите **Подтвердить вход**).
 3. Сборка из исходников: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.0.0`.
 

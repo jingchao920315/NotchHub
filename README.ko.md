@@ -82,7 +82,7 @@
 
 - **오류 방지 절전 샘플링 · 인앱 업데이트 · 프라이버시 우선 통계**
   - **샘플링 가드레일**: 정확도 우선 / 균형(추천) / 성능 우선 / 절전 우선 및 안전 범위가 강제된 사용자 정의 모드를 제공하며, 배터리/저전력 모드 시 자동 감속 및 백그라운드 프로세스 스캔 생략으로 전력을 아낍니다.
-  - **원클릭 인앱 업데이트**: `https://notchhub.jclab.asia/v1/update/latest` 확인 후 진행률 표시 다운로드, `SHA256` 검증 및 `config.json`을 보존한 무중단 교체 업데이트를 지원합니다.
+  - **원클릭 인앱 업데이트**: 최신 버전 확인 후 진행률 표시 다운로드, `SHA256` 검증 및 `config.json`을 보존한 무중단 교체 업데이트를 지원합니다.
   - **선택형 익명 통계**: [Status Trio 개인정보 보호 규격](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)을 따르며 **기본적으로 꺼짐**, `HMAC-SHA256` 가명화 및 IP 비저장을 준수합니다([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### AI 데이터 출처 및 개인정보 보호
@@ -102,7 +102,7 @@
 
 ### 방법 1: 최신 릴리스 다운로드 (권장)
 
-1. [**Releases 페이지**](https://github.com/jingchao920315/NotchHub/releases/latest) 또는 직통 링크 [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest)에서 `NotchHub-1.0.0-arm64.dmg`(또는 `.zip`)를 다운로드합니다.
+1. [**GitHub Releases 페이지**](https://github.com/jingchao920315/NotchHub/releases/latest)에서 `NotchHub-1.0.0-arm64.dmg`(또는 `.zip`)를 다운로드합니다.
 2. `NotchHub.app`을 `Applications` 폴더로 드래그합니다.
 3. **최초 실행 시 Gatekeeper 허용(미공증 오픈소스 빌드 안내)**:
    ```bash
