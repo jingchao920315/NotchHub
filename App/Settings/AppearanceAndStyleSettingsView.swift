@@ -6,6 +6,7 @@ import SystemKit
 
 struct AppearanceAndStyleSettingsView: View {
     @Bindable var store: MetricsStore
+    var onOpenOnboarding: () -> Void = {}
     @Environment(\.colorScheme) private var colorScheme
 
     private let batteryItems: [(state: BatterySnapshot.State, title: String)] = [
@@ -53,6 +54,16 @@ struct AppearanceAndStyleSettingsView: View {
                         }
                     }
                     .padding(.vertical, 4)
+
+                    HStack {
+                        Text("随时重温菜单栏 / 程序坞图标说明与隐私选项（不会更改现有隐私授权）")
+                            .font(.caption)
+                            .foregroundStyle(Color.secondary)
+                        Spacer()
+                        Button("打开新手引导…") {
+                            onOpenOnboarding()
+                        }
+                    }
                 } header: {
                     Text("显示位置与程序坞")
                 } footer: {

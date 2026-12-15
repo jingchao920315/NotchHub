@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · **Español** · [Русский](README.ru.md)
 
-[Capturas](#screenshots) · [Características](#features) · [Instalación](#installation) · [FAQ](#faq) · [Star History](#star-history)
+[Capturas](#screenshots) · [Características](#features) · [Instalación](#installation) · [Privacidad](#privacy) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -101,6 +101,13 @@ En los MacBook con notch, el espacio en la barra de menús es muy limitado. **No
 1. Descarga **`NotchHub-1.0.0-arm64.dmg`** (o `.zip`) desde [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) o directamente desde [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
 2. Arrastra `NotchHub.app` a `Applications` y, la primera vez, ejecuta `xattr -cr /Applications/NotchHub.app` (o haz clic en **Abrir de todos modos**).
 3. Compilar desde código fuente: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.0.0`.
+
+---
+
+<a id="privacy"></a>
+## Privacidad
+
+NotchHub procesa la telemetría del sistema y los registros IA **localmente en tu Mac** y nunca lee ni envía conversaciones, código fuente ni contraseñas Wi‑Fi. Las estadísticas anónimas son **opcionales y están desactivadas por defecto**: las nuevas instalaciones eligen en la guía inicial (si cierras la ventana sin elegir, volverá a mostrarse en el próximo inicio), las actualizaciones se mantienen desactivadas y volver a abrir la guía desde Ajustes nunca las activa automáticamente. Consulta [**Telemetría y privacidad**](docs/privacy-telemetry.md).
 
 ---
 

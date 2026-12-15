@@ -16,7 +16,7 @@
 
 **简体中文** · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[界面预览](#screenshots) · [核心特性](#features) · [安装与升级](#installation) · [常见问题](#faq) · [Star History](#star-history)
+[界面预览](#screenshots) · [核心特性](#features) · [安装与升级](#installation) · [隐私与遥测](#privacy) · [常见问题](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -197,6 +197,16 @@ NotchHub/
     ├── Sources/{SystemKit,AIUsageKit,CoreModel,WidgetShared}/
     └── Tests/{SystemKitTests,AIUsageKitTests,CoreModelTests}/
 ```
+
+---
+
+<a id="privacy"></a>
+## 隐私与匿名统计
+
+NotchHub 始终坚持**本地读取、隐私优先**：
+- 所有硬件遥测与 AI 用量解析均在 **本机离线运行**，不读取或上传任何对话正文、源代码、账号信息、Wi‑Fi 密码或钥匙串凭据。定位权限仅用于可选读取当前 Wi‑Fi 名称，蓝牙与自动化权限仅在启用对应能力时请求。
+- **匿名活跃统计默认关闭**：全新安装会在首次引导窗口询问（默认关闭），只有当你主动开启开关并点击「完成并开始使用」或「自定义设置」后才会上报；直接关闭引导窗口则保留「未决定」状态，下次启动继续询问。从旧版本升级默认保持关闭；随时可在 **设置 → 外观与图标位置** 或 **隐私与匿名统计** 重新打开新手引导（重开引导绝不会自动开启统计）。
+- 心跳仅含随机 `install_id`、应用/系统版本、语言与图标位置，不含个人或硬件标识；服务端使用 `HMAC-SHA256` 假名化且不落盘 IP。完整说明见 [**遥测与隐私说明**](docs/privacy-telemetry.md)。
 
 ---
 

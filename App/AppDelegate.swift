@@ -10,7 +10,7 @@ import UserNotifications
 // MARK: - 应用生命周期协调器
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency CLLocationManagerDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, @preconcurrency CLLocationManagerDelegate {
     let store = MetricsStore()
     let telemetryService = TelemetryService()
     private(set) lazy var updateManager = UpdateManager(store: store)
@@ -122,7 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency CLLoca
             guard let self else { return }
             self.panelController?.open(anchor: self.preferredAnchor())
             if self.store.config.telemetryConsent == .undecided {
-                self.presentTelemetryOnboarding()
+                self.presentTelemetryOnboarding(isReopened: false)
             }
         }
     }
@@ -265,7 +265,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency CLLoca
                 onLaunchAtLoginChange: { [weak self] in self?.syncLaunchAtLogin($0) },
                 onHotKeyChange: { [weak self] in self?.syncHotKey($0) },
                 onEvaluateNotch: { [weak self] in self?.evaluateNotch() },
-                onSyncWidgets: { [weak self] in self?.widgetSyncController?.syncNow(forceReload: true) }
+                onSyncWidgets: { [weak self] in self?.widgetSyncController?.syncNow(forceReload: true) },
+                onOpenOnboarding: { [weak self] in self?.presentTelemetryOnboarding(isReopened: true) }
             )
             let win = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 920, height: 640),
@@ -342,39 +343,69 @@ final class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency CLLoca
         UNUserNotificationCenter.current().add(req)
     }
 
-    private func presentTelemetryOnboarding() {
-        if onboardingWindow == nil {
-            let view = TelemetryOnboardingView(
-                store: store,
-                onFinish: { [weak self] enabled in
-                    guard let self else { return }
-                    self.store.config.telemetryConsent = enabled ? .enabled : .disabled
-                    self.store.flushConfigSave()
-                    if enabled {
-                        self.telemetryService.triggerCheckIfNeeded(store: self.store)
-                    }
-                    self.onboardingWindow?.close()
-                    self.onboardingWindow = nil
-                },
-                onDefer: { [weak self] in
-                    self?.onboardingWindow?.close()
-                    self?.onboardingWindow = nil
-                }
-            )
-            let win = NSWindow(
-                contentRect: NSRect(x: 0, y: 0, width: 470, height: 340),
-                styleMask: [.titled, .closable],
-                backing: .buffered,
-                defer: false
-            )
-            win.title = "隐私与匿名统计设置"
-            win.isReleasedWhenClosed = false
-            win.contentView = NSHostingView(rootView: view)
-            win.center()
-            onboardingWindow = win
+    private func presentTelemetryOnboarding(isReopened: Bool) {
+        if let existing = onboardingWindow {
+            NSApp.activate(ignoringOtherApps: true)
+            existing.makeKeyAndOrderFront(nil)
+            existing.orderFrontRegardless()
+            return
         }
+
+        let commitConsent: (Bool) -> Void = { [weak self] enabled in
+            guard let self else { return }
+            self.store.config.telemetryConsent = enabled ? .enabled : .disabled
+            self.store.flushConfigSave()
+            if enabled {
+                self.telemetryService.triggerCheckIfNeeded(store: self.store)
+            }
+        }
+
+        let view = TelemetryOnboardingView(
+            store: store,
+            isReopened: isReopened,
+            onFinish: { [weak self] enabled in
+                guard let self else { return }
+                commitConsent(enabled)
+                let win = self.onboardingWindow
+                self.onboardingWindow = nil
+                win?.close()
+                if !isReopened {
+                    self.panelController?.open(anchor: self.preferredAnchor())
+                }
+            },
+            onCustomize: { [weak self] enabled in
+                guard let self else { return }
+                commitConsent(enabled)
+                let win = self.onboardingWindow
+                self.onboardingWindow = nil
+                win?.close()
+                self.openSettingsWindow(initialTab: .appearanceStyle)
+            }
+        )
+
+        let win = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 548, height: 500),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        win.title = isReopened ? "NotchHub 新手引导" : "欢迎使用 NotchHub"
+        win.isReleasedWhenClosed = false
+        win.delegate = self
+        win.collectionBehavior.insert(.moveToActiveSpace)
+        win.contentView = NSHostingView(rootView: view)
+        win.center()
+        onboardingWindow = win
+
         NSApp.activate(ignoringOtherApps: true)
-        onboardingWindow?.makeKeyAndOrderFront(nil)
-        onboardingWindow?.orderFrontRegardless()
+        win.makeKeyAndOrderFront(nil)
+        win.orderFrontRegardless()
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        // 直接点击引导窗口红叉关闭时，保持原 telemetryConsent（如 .undecided 下次启动再询问）
+        if let closing = notification.object as? NSWindow, closing === onboardingWindow {
+            onboardingWindow = nil
+        }
     }
 }

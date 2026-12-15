@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[スクリーンショット](#screenshots) · [主な機能](#features) · [インストール](#installation) · [FAQ](#faq) · [Star History](#star-history)
+[スクリーンショット](#screenshots) · [主な機能](#features) · [インストール](#installation) · [プライバシー](#privacy) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -138,6 +138,13 @@ cd Packages/NotchKit && swift test && cd ../..
 | `Esc` | パネル表示中 | ワークベンチを閉じる |
 
 位置情報（Wi‑Fi SSID のみ）、Bluetooth、Automation（ダークモード切替）、管理者権限（`pmset` 操作時のみ）はすべて任意です。
+
+---
+
+<a id="privacy"></a>
+## プライバシー
+
+NotchHub はシステムテレメトリおよび AI ログを **ローカルのみで解析** し、会話本文やソースコード、アカウント情報、Wi‑Fi パスワードを読み取ることは一切ありません。匿名利用統計は **オプトイン方式（デフォルト無効）** です。新規インストール時は初回ガイドで選択でき（ウィンドウを直接閉じた場合は未決定のまま次回再表示）、旧版からのアップデートでは無効のまま維持され、設定からガイドを再表示しても自動的に有効になることはありません。詳細は [**テレメトリとプライバシー説明**](docs/privacy-telemetry.md) をご覧ください。
 
 ---
 

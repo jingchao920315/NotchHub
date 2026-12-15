@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · **Русский**
 
-[Скриншоты](#screenshots) · [Возможности](#features) · [Установка](#installation) · [FAQ](#faq) · [Star History](#star-history)
+[Скриншоты](#screenshots) · [Возможности](#features) · [Установка](#installation) · [Приватность](#privacy) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -102,6 +102,13 @@
 1. Скачайте **`NotchHub-1.0.0-arm64.dmg`** (или `.zip`) со страницы [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) или напрямую с [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
 2. Перетащите `NotchHub.app` в `Applications` и при первом запуске выполните `xattr -cr /Applications/NotchHub.app` (или нажмите **Подтвердить вход**).
 3. Сборка из исходников: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.0.0`.
+
+---
+
+<a id="privacy"></a>
+## Приватность
+
+NotchHub считывает системную телеметрию и логи AI **исключительно локально на вашем Mac** и никогда не читает переписку, исходный код или пароли Wi‑Fi. Анонимная статистика **отключена по умолчанию (opt-in)**: при новой установке выбор делается в окне приветствия (закрытие окна оставляет выбор нерешённым до следующего запуска), при обновлении с прошлых версий остаётся выключенной, а повторное открытие руководства в Настройках никогда не включает её автоматически. Подробности: [**Телеметрия и приватность**](docs/privacy-telemetry.md).
 
 ---
 

@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[스크린샷](#screenshots) · [주요 기능](#features) · [설치 및 업데이트](#installation) · [자주 묻는 질문](#faq) · [Star History](#star-history)
+[스크린샷](#screenshots) · [주요 기능](#features) · [설치 및 업데이트](#installation) · [개인정보 보호](#privacy) · [자주 묻는 질문](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -135,6 +135,13 @@ cd Packages/NotchKit && swift test && cd ../..
 | `⌘R` | 패널 열림 | 모든 지표 즉시 새로고침 |
 | `⌘,` | 패널 열림 | 설정 열기 |
 | `Esc` | 패널 열림 | 워크벤치 닫기 |
+
+---
+
+<a id="privacy"></a>
+## 개인정보 보호
+
+NotchHub는 모든 시스템 상태와 AI 로그를 **기기 로컬에서만 오프라인으로 분석**하며 대화 내용, 소스 코드, 계정 정보, Wi‑Fi 비밀번호를 수집하지 않습니다. 익명 통계는 **기본적으로 꺼져 있으며(옵트인)**, 신규 설치 시 온보딩 가이드에서 선택할 수 있습니다(선택 없이 창을 닫으면 다음 실행 시 다시 안내). 이전 버전에서 업그레이드 시에도 꺼짐 상태가 유지되며 설정에서 가이드를 다시 열어도 자동으로 켜지지 않습니다. 자세한 내용은 [**텔레메트리 및 개인정보 보호**](docs/privacy-telemetry.md)를 참조하세요.
 
 ---
 

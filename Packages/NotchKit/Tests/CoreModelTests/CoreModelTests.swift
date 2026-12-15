@@ -259,9 +259,12 @@ import Foundation
         #expect(upgraded.autoCheckUpdates == true)
         #expect(upgraded.serviceBaseURL == "https://notchhub.jclab.asia")
 
-        // 全新配置默认未决定（由首次引导决定）
+        // 全新配置默认未决定（由首次引导决定），未确认前绝不发送；直接关闭窗口保持未决定
         let fresh = AppConfig()
         #expect(fresh.telemetryConsent == .undecided)
+        #expect(TelemetryService.shouldSend(consent: .undecided, isEligible: true, lastSentAt: nil, lastFailedAt: nil, now: Date()) == false)
+        // 重新开启引导时若之前为 .disabled，初始值依然应保持关闭状态
+        #expect((upgraded.telemetryConsent == .enabled) == false)
 
         // 20h 成功间隔与 6h 失败冷却 + 非生产构建拦截
         let now = Date()

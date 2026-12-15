@@ -54,6 +54,7 @@ struct SettingsView: View {
     let onHotKeyChange: (Bool) -> Void
     let onEvaluateNotch: () -> Void
     let onSyncWidgets: () -> Void
+    var onOpenOnboarding: () -> Void = {}
     var solidSidebarForExport: Bool = false
 
     @State private var isSidebarVisible = true
@@ -128,7 +129,7 @@ struct SettingsView: View {
     private var detailContent: some View {
         switch router.selectedTab {
         case .appearanceStyle:
-            AppearanceAndStyleSettingsView(store: store)
+            AppearanceAndStyleSettingsView(store: store, onOpenOnboarding: onOpenOnboarding)
         case .desktopWidgets:
             DesktopWidgetsSettingsView(
                 store: store,
@@ -148,7 +149,8 @@ struct SettingsView: View {
                 telemetryService: telemetryService,
                 onLaunchAtLoginChange: onLaunchAtLoginChange,
                 onHotKeyChange: onHotKeyChange,
-                onEvaluateNotch: onEvaluateNotch
+                onEvaluateNotch: onEvaluateNotch,
+                onOpenOnboarding: onOpenOnboarding
             )
         }
     }

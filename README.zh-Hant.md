@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[介面預覽](#screenshots) · [核心特色](#features) · [安裝與升級](#installation) · [常見問題](#faq) · [Star History](#star-history)
+[介面預覽](#screenshots) · [核心特色](#features) · [安裝與升級](#installation) · [隱私與遙測](#privacy) · [常見問題](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -148,6 +148,13 @@ NotchHub 僅在使用對應功能時請求最小系統權限（皆可略過）�
 - **藍牙權限**：用於讀取已配對藍牙周邊與耳機電量。
 - **自動化權限（System Events）**：僅於點擊「深色模式」快捷開關時使用。
 - **管理員授權**：僅於主動點擊「闔蓋不休眠」「低電量/高電量模式」時透過系統對話框呼叫 `pmset`。
+
+---
+
+<a id="privacy"></a>
+## 隱私與匿名統計
+
+NotchHub 在本機離線讀取系統與 AI 用量資訊，**絕不讀取或上傳任何對話內容、原始碼、帳號或 Wi‑Fi 密碼**；所有權限皆為可選。匿名使用統計**預設關閉**：全新安裝會於新手引導中由你明確選擇（直接關閉視窗將維持未決定並於下次再詢問），舊版升級預設關閉；可隨時在 **設定** 中調整或重新檢視新手引導（不會自動開啟統計）。完整欄位與假名化處理原則請見 [**遙測與隱私說明**](docs/privacy-telemetry.md)。
 
 ---
 

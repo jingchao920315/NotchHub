@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[Screenshots](#screenshots) · [Features](#features) · [Installation & Updates](#installation) · [FAQ](#faq) · [Star History](#star-history)
+[Screenshots](#screenshots) · [Features](#features) · [Installation & Updates](#installation) · [Privacy](#privacy) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -172,6 +172,13 @@ flowchart LR
     Sys & AI --> Core --> Bar & Panel & Settings
     Core --> WShared --> Ext
 ```
+
+---
+
+<a id="privacy"></a>
+## Privacy
+
+NotchHub reads system telemetry and AI usage logs **locally on your Mac** and never reads or uploads conversation bodies, source code, accounts, or Wi‑Fi passwords. Anonymous usage statistics are **opt-in and off by default**: new installs choose in the onboarding guide (closing the guide leaves the choice undecided for the next launch), upgrades from earlier versions stay off, and reopening the onboarding guide from **Settings** never turns telemetry on. Sent pings include only a random install ID, app/macOS versions, languages, and icon location (server-side `HMAC-SHA256` pseudonymized, no IPs persisted). Full contract: [**Telemetry and Privacy**](docs/privacy-telemetry.md).
 
 ---
 

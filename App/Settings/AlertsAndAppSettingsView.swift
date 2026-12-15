@@ -11,6 +11,7 @@ struct AlertsAndAppSettingsView: View {
     let onLaunchAtLoginChange: (Bool) -> Void
     let onHotKeyChange: (Bool) -> Void
     let onEvaluateNotch: () -> Void
+    var onOpenOnboarding: () -> Void = {}
 
     @State private var autoClampedTip: String?
     @State private var showTelemetryDetails = false
@@ -264,6 +265,20 @@ struct AlertsAndAppSettingsView: View {
                     .font(.caption)
                     .foregroundStyle(Color.secondary)
                     .padding(.vertical, 4)
+                }
+
+                HStack {
+                    Link(
+                        "完整隐私与遥测文档 ↗",
+                        destination: URL(string: "https://github.com/jingchao920315/NotchHub/blob/main/docs/privacy-telemetry.md")!
+                    )
+                    .font(.caption)
+
+                    Spacer()
+
+                    Button("重新查看新手引导…") {
+                        onOpenOnboarding()
+                    }
                 }
             }
 
