@@ -147,6 +147,6 @@ Sí, siempre desactivada por defecto y tras actualizar desde versiones previas (
 
 ---
 
-## Licencia y Atribución
+## Licencia
 
-- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE)) · Inspirado en [Status Trio](https://github.com/lingyired/status-trio) y [ccusage](https://github.com/ryoppippi/ccusage).
+- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE))

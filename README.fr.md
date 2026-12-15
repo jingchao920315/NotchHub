@@ -83,7 +83,7 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 - **Profils anti-erreur basse consommation · Mises à jour · Télémétrie privée**
   - Préréglages **Précision / Équilibré (recommandé) / Performance / Économie** + mode personnalisé contraint (`idle >= active`), ralentissement automatique sur batterie/Mode économie d'énergie.
   - Vérification et mise à jour intégrée avec barre de progression et contrôle `SHA256`.
-  - Télémétrie **désactivée par défaut** conforme à [Status Trio](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
+  - Télémétrie **désactivée par défaut**, pseudonymisée via `HMAC-SHA256` sans stockage d'IP ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### Sources de données IA & Confidentialité
 
@@ -149,6 +149,6 @@ Oui, strictement désactivée par défaut et après mise à niveau ([docs/privac
 
 ---
 
-## Licence & Attribution
+## Licence
 
-- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE)) · Inspiré par [Status Trio](https://github.com/lingyired/status-trio) et [ccusage](https://github.com/ryoppippi/ccusage).
+- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE))

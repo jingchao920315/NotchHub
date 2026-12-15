@@ -87,7 +87,7 @@
 - **取樣防呆節能保護、線上更新與隱私匿名統計**
   - **取樣防呆**：內建 **準確優先 / 均衡模式（推薦）/ 效能優先 / 省電優先** 四檔預設與防呆自訂，拔除電源或低電量模式自動降頻並跳過背景行程掃描。
   - **版本檢查與一鍵升級**：支援自動與手動檢查更新，提供下載進度、強制 `SHA256` 校驗與原地替換升級（完整保留 `config.json`）。
-  - **隱私優先匿名統計**：對齊 [Status Trio 隱私規範](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，**預設關閉**（首次引導明確可選、舊版升級自動關閉、Debug 建置屏蔽），服務端以 `HMAC-SHA256` 假名化且不儲存 IP，詳見 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
+  - **隱私優先匿名統計**：**預設關閉**（首次引導明確可選、舊版升級自動關閉、Debug 建置屏蔽），服務端以 `HMAC-SHA256` 假名化且不儲存 IP，詳見 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
 
 ### AI 資料來源與隱私說明
 
@@ -213,7 +213,6 @@ NotchHub 為開源專案，尚未加入付費 Apple 公證流程。拖入 `/Appl
 
 ---
 
-## 開源授權與致謝
+## 開源授權
 
 - 本專案採用 [**Apache License 2.0**](LICENSE) 授權，附加聲明請見 [NOTICE](NOTICE)。
-- 靈感致謝：[Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）、[ccusage](https://github.com/ryoppippi/ccusage)，以及 Linear / Raycast / Nord 視覺設計規範。

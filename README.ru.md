@@ -148,6 +148,6 @@ NotchHub считывает системную телеметрию и логи 
 
 ---
 
-## Лицензия и благодарности
+## Лицензия
 
-- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE)) · Вдохновлено [Status Trio](https://github.com/lingyired/status-trio) и [ccusage](https://github.com/ryoppippi/ccusage).
+- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE))

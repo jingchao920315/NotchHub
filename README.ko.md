@@ -83,7 +83,7 @@
 - **오류 방지 절전 샘플링 · 인앱 업데이트 · 프라이버시 우선 통계**
   - **샘플링 가드레일**: 정확도 우선 / 균형(추천) / 성능 우선 / 절전 우선 및 안전 범위가 강제된 사용자 정의 모드를 제공하며, 배터리/저전력 모드 시 자동 감속 및 백그라운드 프로세스 스캔 생략으로 전력을 아낍니다.
   - **원클릭 인앱 업데이트**: 최신 버전 확인 후 진행률 표시 다운로드, `SHA256` 검증 및 `config.json`을 보존한 무중단 교체 업데이트를 지원합니다.
-  - **선택형 익명 통계**: [Status Trio 개인정보 보호 규격](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)을 따르며 **기본적으로 꺼짐**, `HMAC-SHA256` 가명화 및 IP 비저장을 준수합니다([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
+  - **선택형 익명 통계**: **기본적으로 꺼짐** 상태로 동작하며 `HMAC-SHA256` 가명화 및 IP 비저장을 준수합니다([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### AI 데이터 출처 및 개인정보 보호
 
@@ -181,7 +181,6 @@ NotchHub는 모든 시스템 상태와 AI 로그를 **기기 로컬에서만 오
 
 ---
 
-## 라이선스 및 감사의 글
+## 라이선스
 
 - [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE))
-- 참고 프로젝트: [Status Trio](https://github.com/lingyired/status-trio), [ccusage](https://github.com/ryoppippi/ccusage), Linear / Raycast / Nord.

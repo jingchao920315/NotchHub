@@ -84,7 +84,7 @@
 - **フールプルーフ省電力サンプリング · アプリ内更新 · プライバシー優先統計**
   - **サンプリング保護**：精度優先 / バランス（推奨）/ パフォーマンス優先 / 省電力優先 + 誤設定防止カスタムモード。バッテリー駆動・低電力モード時の自動スロットリングとバックグラウンドプロセススキャン回避を搭載。
   - **自動/手動アップデート**：最新リリースをチェックし、プログレス表示付きダウンロード、`SHA256` 検証、`config.json` 保持のままアプリ内自動置換・再起動を実行。
-  - **オプトイン匿名テレメトリ**：[Status Trio 仕様](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) 準拠の**デフォルト無効**設計。詳細は [docs/privacy-telemetry.md](docs/privacy-telemetry.md) をご覧ください。
+  - **オプトイン匿名テレメトリ**：**デフォルト無効**設計（初回ガイドで選択可、アップグレード時は無効維持、Debug ビルド除外）。詳細は [docs/privacy-telemetry.md](docs/privacy-telemetry.md) をご覧ください。
 
 ### AI データソースとプライバシー
 
@@ -184,7 +184,6 @@ NotchHub はシステムテレメトリおよび AI ログを **ローカルの�
 
 ---
 
-## ライセンス＆謝辞
+## ライセンス
 
 - [**Apache License 2.0**](LICENSE)（追加表記：[NOTICE](NOTICE)）
-- 謝辞：[Status Trio](https://github.com/lingyired/status-trio)、[ccusage](https://github.com/ryoppippi/ccusage)、Linear / Raycast / Nord。

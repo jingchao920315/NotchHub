@@ -88,7 +88,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 - **Foolproof Energy-Aware Sampling, In-App Updates & Opt-In Telemetry**
   - **Foolproof Sampling Profiles**: **Accurate**, **Balanced (Recommended)**, **Performance**, **Power Saver**, and constrained **Custom** mode (`idle >= active` enforced), plus automatic battery/Low Power Mode step-down and idle process-scan skipping.
   - **Built-In Update Checker & Installer**: Checks for updates automatically or manually, shows a top banner in the workbench, streams downloads with live progress, verifies `SHA256`, and atomically replaces `/Applications/NotchHub.app` while preserving `config.json`.
-  - **Privacy-First Telemetry**: Following [Status Trio's privacy specification](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md), telemetry is **off by default** (explicit onboarding choice, stays off on upgrades, disabled on Debug builds), pseudonymous via server-side `HMAC-SHA256`, and never stores raw IPs. See [docs/privacy-telemetry.md](docs/privacy-telemetry.md).
+  - **Privacy-First Telemetry**: Telemetry is **off by default** (explicit onboarding choice, stays off on upgrades, disabled on Debug builds), pseudonymous via server-side `HMAC-SHA256`, and never stores raw IPs. See [docs/privacy-telemetry.md](docs/privacy-telemetry.md).
 
 ### AI Data Sources & Privacy
 
@@ -245,7 +245,6 @@ Issues and Pull Requests are welcome!
 
 ---
 
-## License & Attribution
+## License
 
 - Licensed under the [**Apache License 2.0**](LICENSE). See [NOTICE](NOTICE) for attribution details.
-- Inspired by [Status Trio](https://github.com/lingyired/status-trio) (Apache-2.0), [ccusage](https://github.com/ryoppippi/ccusage), and Linear / Raycast / Nord visual design systems.

@@ -88,7 +88,7 @@
 - **采样防呆节能保护、在线升级与隐私匿名统计**
   - **采样防呆**：提供 **准确优先 / 均衡模式（推荐）/ 性能优先 / 省电优先** 四档策略与防呆自定义（自动禁止后台快于前台），拔掉电源或开启低电量模式自动降频，面板关闭时自动跳过全量进程扫描。
   - **自动/手动检查更新 & 一键升级**：支持启动与定时自动检查更新，发现新版本时在面板顶部提示，支持实时进度下载、`SHA256` 校验并原地替换升级（完整保留现有 `config.json`）。
-  - **隐私优先匿名统计**：参照 [Status Trio 隐私遥测规范](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，**默认关闭**（首次安装提供显式开关，老版本升级自动关闭，Debug 构建屏蔽），服务端使用 `HMAC-SHA256` 单向假名化且不落盘 IP。详见 [隐私与遥测说明](docs/privacy-telemetry.md)。
+  - **隐私优先匿名统计**：**默认关闭**（首次安装提供显式开关，老版本升级自动关闭，Debug 构建屏蔽），服务端使用 `HMAC-SHA256` 单向假名化且不落盘 IP。详见 [隐私与遥测说明](docs/privacy-telemetry.md)。
 
 ---
 
@@ -271,10 +271,6 @@ xattr -cr /Applications/NotchHub.app
 
 ---
 
-## 开源协议与致谢
+## 开源协议
 
 - 本项目基于 [**Apache License 2.0**](LICENSE) 开源，附加声明见 [NOTICE](NOTICE)。
-- 灵感致谢：
-  - 状态栏/程序坞双栖图标、匿名隐私遥测规范与多语言文档排版参考了开源项目 [Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）。
-  - Claude Code 5 小时会话块切分启发自 [ccusage](https://github.com/ryoppippi/ccusage)。
-  - 界面分层与低饱和配色参考了 Linear、Raycast 与 Nord 视觉规范。
