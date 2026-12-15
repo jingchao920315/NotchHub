@@ -1,0 +1,17 @@
+[Unit]
+Description=NotchHub 匿名统计与最新安装包发布服务
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/notchhub-server
+EnvironmentFile=/opt/notchhub-server/.env
+ExecStart=/usr/bin/python3 /opt/notchhub-server/notchhub_server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

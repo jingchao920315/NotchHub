@@ -4,7 +4,7 @@
 
 # NotchHub
 
-**Native macOS Menu Bar Telemetry & AI Coding Quota Workbench for Notched MacBooks**
+**Native macOS Menu Bar & Dock Telemetry, Desktop Widgets, and AI Coding Quota Workbench for Notched MacBooks**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[Screenshots](#screenshots) · [Features](#features) · [Installation](#installation) · [FAQ](#faq) · [Star History](#star-history)
+[Screenshots](#screenshots) · [Features](#features) · [Installation & Updates](#installation) · [FAQ](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 ## Overview
 
-On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a native **Swift 6 + SwiftUI + AppKit** menu bar utility (zero external SPM dependencies, ~0.2% idle CPU) that consolidates essential hardware telemetry, quick system controls, and **AI coding assistant 5-hour / weekly quota tracking** into a compact menu bar indicator and a clean `424×620` macOS HIG workbench.
+On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a native **Swift 6 + SwiftUI + AppKit + WidgetKit** utility (zero external SPM dependencies, ~0.2% idle CPU) that consolidates essential hardware telemetry, native desktop widgets, quick system controls, and **AI coding assistant 5-hour / weekly quota tracking** into a live indicator you can place in the **menu bar or Dock**, paired with a clean `424×620` macOS HIG workbench, smart battery-aware sampling, built-in updates, and opt-in anonymous telemetry.
 
 ---
 
@@ -35,11 +35,11 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/overview.png" width="380" alt="Overview Workbench" /><br/>
-      <sub><b>Overview</b>: Live CPU/GPU Sparkline · AI Quota Pulse · Quick Controls & Keep-Awake Timer</sub>
+      <sub><b>Overview</b>: Live CPU/GPU Sparkline · AI Quota Pills · Quick Controls & Keep-Awake Timer</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/performance.png" width="380" alt="Performance Pie Charts" /><br/>
-      <sub><b>Performance</b>: Solid Pie Charts for CPU P/E & GPU · 3-Segment RAM Bar · Top Processes</sub>
+      <img src="docs/assets/performance.png" width="380" alt="Performance Arc Gauges" /><br/>
+      <sub><b>Performance</b>: 240° Open-Arc CPU P/E & GPU Gauges · Per-Core Bars · Top Processes</sub>
     </td>
   </tr>
   <tr>
@@ -49,14 +49,19 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
     </td>
     <td align="center" width="50%">
       <img src="docs/assets/devices.png" width="380" alt="Devices & Power" /><br/>
-      <sub><b>Devices</b>: Battery Telemetry · Wi‑Fi / VPN Tunnel · AirPods L/R/Case & Audio</sub>
+      <sub><b>Devices</b>: Battery Telemetry · Wi‑Fi / VPN Tunnel · IOKit Bluetooth/AirPods & Audio</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
+  <img src="docs/assets/widgets-dock.png" width="780" alt="Live Dock Icon & macOS Desktop Widgets" /><br/>
+  <sub><b>Desktop Widgets & Dock Icon</b>: 4 Native WidgetKit Desktop Widgets (native grid alignment & repulsion) + Live Dock Squircle Icon</sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/settings.png" width="780" alt="macOS Settings Center" /><br/>
-  <sub><b>Settings</b>: Live Menu Bar Preview · 3 Icon Styles Gallery · 5 Muted Color Themes</sub>
+  <sub><b>Settings</b>: Fixed Titleless Toolbar · Live Menu Bar Preview · Placement, Sampling & Update Center</sub>
 </p>
 
 ---
@@ -64,29 +69,26 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 <a id="features"></a>
 ## Features
 
-- **3 Menu Bar Icon Styles + Custom Token Strips**
-  - **Classic Compact** (default): Top battery arc + center Wi‑Fi/AirPods icon (high-contrast dark-mode palette) + bottom volume bar.
-  - **Modern Capsule**: Rounded pill combining battery bar, percentage, status glyph, and AI quota indicator dot.
-  - **Dual Ring**: Outer ring for Mac battery + inner ring for the highest active AI 5-hour quota.
-  - Build custom status bar strips (single-line, double-line, top-large, bottom-large) with 23 system & AI tokens, plus JSON import/export.
+- **Menu Bar & Dock Dual Placement + Custom Token Strips**
+  - Choose **Menu Bar Only**, **Dock Only** (frees up both sides of the notch), or **Both**.
+  - Native squircle **live Dock icon** with system/dark/light appearance, alert badge, right-click quick actions, and adaptive top/bottom popover tails (compatible with auto-hidden Dock).
+  - 3 core menu bar styles (**Classic Compact**, **Modern Capsule**, **Dual Ring**) plus custom multi-line strips using 23 system & AI tokens with JSON import/export.
+
+- **4 Official macOS WidgetKit Desktop Widgets**
+  - Includes **Device Battery Rings (2×2)**, **AI Quota Dashboard (2×2)**, **System Performance Rings (2×2)**, and **All-in-One Dashboard (4×2)**.
+  - Built as a native `WidgetKit` extension (`NotchHubWidgets.appex`) supporting native macOS selection outlines, grid alignment, repulsion with Calendar/Batteries widgets, and deep-link navigation into workbench tabs.
 
 - **AI Coding Quota & Token Analytics**
-  - Tracks **Antigravity**, **Codex CLI**, and **Claude Code** locally.
-  - Displays **5-hour window**, **weekly quota**, reset countdowns, 30-minute burn rate, estimated exhaustion, 24-hour hourly bars, and per-model/project cost estimates.
-  - Built with zero-allocation byte scanning and incremental `mtime + size` file caching.
+  - Tracks **Antigravity**, **Codex CLI**, and **Claude Code** locally with pill-style **5-hour window**, **weekly quota**, reset countdowns, 30-minute burn rate, estimated exhaustion, 24h hourly charts, and per-model/project cost estimates.
 
-- **4-Tab Bento Workbench (macOS HIG)**
-  - **Overview**: CPU/GPU sparkline card, RAM/SSD linear bars, AI quota summary, and 2-column quick actions with inline Keep-Awake timer (`30m` / `1h` / `2h` / `Always`).
-  - **Performance**: Solid pie charts for CPU P/E cores and GPU Renderer/Tiler/Shared Memory, 3-segment RAM breakdown bar, and 60s sliding-window top energy consumers (hover to quit / force-quit).
-  - **AI Quota**: Daily/weekly totals, provider segmented switcher, 24h chart, and model/project breakdowns.
-  - **Devices**: Battery power draw, health, cycle count, Wi‑Fi & TUN/VPN tunnel detection, Bluetooth & AirPods L/R/Case levels, and dual-channel CoreAudio controls.
-  - Supports **Pin-on-Top** mode so the workbench stays open on secondary displays.
+- **240° Open-Arc Performance Workbench & Hardware Telemetry**
+  - **Performance**: 240° open-arc gauges and per-core P/E activity bars for CPU and GPU Renderer/Tiler/Shared Memory, 3-segment RAM breakdown bar, and 60s sliding-window top energy consumers.
+  - **Devices**: Multi-source IOKit (`Accessory Source`) + HID + Bluetooth report battery readings (matching macOS native Batteries widget and AirPods L/R/Case split rings), Wi‑Fi/VPN detection, dual-channel CoreAudio, and Keep-Awake timers (`30m` / `1h` / `2h` / `Always`) & Clamshell No-Sleep.
 
-- **5 Curated Muted Palettes**
-  - Choose from **Linear Indigo** (default), **Champagne Gold**, **Sage Emerald**, **Nord Frost**, and **Minimal Slate** over layered dark/light HUD surfaces.
-
-- **Notch Guard & Threshold Alerts**
-  - Monitors `NSScreen.auxiliaryTopRightArea` for menu bar crowding and sends local notifications for high CPU temperature, critical memory pressure, low disk space, low Bluetooth battery, and AI quota thresholds/resets.
+- **Foolproof Energy-Aware Sampling, In-App Updates & Opt-In Telemetry**
+  - **Foolproof Sampling Profiles**: **Accurate**, **Balanced (Recommended)**, **Performance**, **Power Saver**, and constrained **Custom** mode (`idle >= active` enforced), plus automatic battery/Low Power Mode step-down and idle process-scan skipping.
+  - **Built-In Update Checker & Installer**: Checks `https://notchhub.jclab.asia/v1/update/latest` automatically or manually, shows a top banner in the workbench, streams downloads with live progress, verifies `SHA256`, and atomically replaces `/Applications/NotchHub.app` while preserving `config.json`.
+  - **Privacy-First Telemetry**: Following [Status Trio's privacy specification](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md), telemetry is **off by default** (explicit onboarding choice, stays off on upgrades, disabled on Debug builds), pseudonymous via server-side `HMAC-SHA256`, and never stores raw IPs. See [docs/privacy-telemetry.md](docs/privacy-telemetry.md).
 
 ### AI Data Sources & Privacy
 
@@ -96,16 +98,16 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 | :--- | :--- | :--- | :--- |
 | **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h session blocks + rolling 7d (Free / Pro / Ultra) | Skips `transcript_full.jsonl` and `scratch/` |
 | **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **Official** (`rate_limits.primary/secondary`) | Splits `cached_input_tokens` to prevent double counting |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h block estimation (Pro / Max 5x / Max 20x) | Deduplicates streaming `message.id` by max tokens; optional OAuth endpoint disabled by default |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h block estimation (Pro / Max 5x / Max 20x) | Deduplicates streaming `message.id` by max tokens; optional OAuth disabled by default |
 
 ---
 
 <a id="installation"></a>
-## Installation
+## Installation & Updates
 
-### Option 1: Download DMG (Recommended)
+### Option 1: Download Latest Release (`v1.0.0`, Recommended)
 
-1. Download `NotchHub-<version>-arm64.dmg` (or `.zip`) from [**Releases**](https://github.com/jingchao920315/NotchHub/releases).
+1. Download **`NotchHub-1.0.0-arm64.dmg`** (or `.zip`) from [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) or directly from [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
 2. Open the DMG and drag `NotchHub.app` into `Applications`.
 3. **First-launch Gatekeeper clearance (unnotarized open-source build)**:
    ```bash
@@ -113,6 +115,7 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
    open /Applications/NotchHub.app
    ```
    Or click **Open Anyway** in **System Settings → Privacy & Security**.
+4. **Future updates**: Click **Check for Updates…** in the menu bar / Dock context menu, workbench banner, or **Settings → Monitoring, Alerts & General → Software Update** for SHA256-verified in-app upgrading.
 
 ### Option 2: Build from Source
 
@@ -127,7 +130,7 @@ cd NotchHub
 cd Packages/NotchKit && swift test && cd ../..
 
 # Build Release .app, .dmg, and .zip into dist/
-./scripts/build-release.sh
+./scripts/build-release.sh 1.0.0
 ```
 
 ---
@@ -154,17 +157,20 @@ NotchHub requests minimal permissions only when you use the corresponding featur
 
 ```mermaid
 flowchart LR
-    subgraph App["NotchHub.app (Unsandboxed · SwiftUI + AppKit)"]
-        Bar["StatusItemController<br/>Native NSImage Menu Bar"]
-        Panel["PanelController<br/>424×620 Workbench + Pin"]
-        Settings["SettingsView<br/>Grouped Form + Live Preview"]
+    subgraph App["NotchHub.app (SwiftUI + AppKit)"]
+        Bar["StatusItem & Dock<br/>Menu Bar + Live Dock Icon"]
+        Panel["PanelController<br/>Adaptive Bubble + Update Banner"]
+        Settings["SettingsView<br/>Titleless Bar + Sampling Guardrails"]
+        Ext["NotchHubWidgets.appex<br/>4 Official WidgetKit Widgets"]
     end
     subgraph Kit["NotchKit (Zero-Dependency SPM)"]
-        Sys["SystemKit<br/>IOKit / CoreWLAN / CoreAudio / rusage"]
+        Sys["SystemKit<br/>IOKit / CoreWLAN / CoreAudio"]
         AI["AIUsageKit<br/>Antigravity / Codex / Claude Parsers"]
-        Core["CoreModel<br/>MetricsStore / ConfigStore / AlertEngine"]
+        Core["CoreModel<br/>MetricsStore / Telemetry / Updater"]
+        WShared["WidgetShared<br/>Cross-Process Snapshot & Views"]
     end
     Sys & AI --> Core --> Bar & Panel & Settings
+    Core --> WShared --> Ext
 ```
 
 ---
@@ -175,7 +181,7 @@ flowchart LR
 <details>
 <summary><b>macOS says "NotchHub is damaged" or "developer cannot be verified" on first launch</b></summary>
 <br/>
-Release builds are ad-hoc signed without paid Apple notarization. After moving `NotchHub.app` to `/Applications`, clear the quarantine attribute once:
+Release builds are self-signed without paid Apple notarization. After moving `NotchHub.app` to `/Applications`, clear the quarantine attribute once:
 
 ```bash
 xattr -cr /Applications/NotchHub.app
@@ -185,15 +191,21 @@ Or approve it under **System Settings → Privacy & Security → Open Anyway**.
 </details>
 
 <details>
-<summary><b>Does AI quota tracking read or upload my prompts or source code?</b></summary>
+<summary><b>How do I add the native macOS desktop widgets?</b></summary>
 <br/>
-No. Parsing happens 100% locally and extracts only metadata fields (`model`, `timestamp`, `usage`, `rate_limits`). Conversation bodies and source code are never read or persisted.
+Right-click anywhere on your macOS Desktop → **Edit Widgets…** → search `NotchHub`, and drag any of the 4 widgets onto your desktop. They align and repel naturally alongside Apple's Calendar and Batteries widgets.
 </details>
 
 <details>
-<summary><b>Why does showing the Wi‑Fi network name require Location Services?</b></summary>
+<summary><b>Is anonymous telemetry enabled by default?</b></summary>
 <br/>
-Starting with macOS 14 (Sonoma), Apple requires Location Services authorization to access `CoreWLAN` `SSID()`. If declined, NotchHub still displays connection status and live throughput without showing the network name.
+**No.** Anonymous telemetry is opt-in and off by default on fresh installs, remains off when upgrading from earlier builds, and is disabled in Debug builds. Details are documented in [docs/privacy-telemetry.md](docs/privacy-telemetry.md).
+</details>
+
+<details>
+<summary><b>Does AI quota tracking read or upload my prompts or source code?</b></summary>
+<br/>
+No. Parsing happens 100% locally and extracts only metadata fields (`model`, `timestamp`, `usage`, `rate_limits`). Conversation bodies and source code are never read or persisted.
 </details>
 
 <details>
@@ -209,6 +221,7 @@ Prebuilt Releases target **Apple Silicon (`arm64`)** and **macOS 14.0+** only. I
 Issues and Pull Requests are welcome!
 - Contributing Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Release History: [CHANGELOG.md](CHANGELOG.md)
+- Privacy & Telemetry Contract: [docs/privacy-telemetry.md](docs/privacy-telemetry.md)
 
 ---
 

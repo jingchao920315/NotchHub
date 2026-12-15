@@ -4,7 +4,7 @@
 
 # NotchHub
 
-**ノッチ付き MacBook 向けのネイティブ macOS メニューバー統合＆AI コーディング枠ワークベンチ**
+**ノッチ付き MacBook 向けのネイティブ macOS メニューバー / Dock・ウィジェット＆AI クォータワークベンチ**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
@@ -24,7 +24,7 @@
 
 ## NotchHub について
 
-ノッチ付き MacBook ではメニューバーの空きスペースが限られており、ユーティリティを少し並べるだけですぐにノッチに隠れてしまいます。**NotchHub** は **Swift 6 + SwiftUI + AppKit** でゼロから開発された外部依存なしのネイティブアプリ（待機時 CPU 約 **0.2%**）で、システムテレメトリ、クイック操作、そして **AI コーディングツールの 5時間 / 週間クォータ** を 1 つのメニューバーアイコンと `424×620` のワークベンチに集約します。
+ノッチ付き MacBook ではメニューバーの空きスペースが限られています。**NotchHub** は **Swift 6 + SwiftUI + AppKit + WidgetKit** で開発された外部依存なしのネイティブアプリ（待機時 CPU 約 **0.2%**）で、ハードウェアテレメトリ、システム標準デスクトップウィジェット、クイック操作、**AI コーディングツール（5時間 / 週間クォータ）** を **メニューバーまたは Dock** に自由に配置できるアイコンと `424×620` ワークベンチに統合し、アプリ内アップデートとオプトイン型匿名統計も備えています。
 
 ---
 
@@ -35,28 +35,33 @@
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/overview.png" width="380" alt="概要ワークベンチ" /><br/>
-      <sub><b>概要</b>：CPU/GPU スパークライン · AI 枠バー · クイック操作とスリープ防止タイマー</sub>
+      <sub><b>概要</b>：CPU/GPU スパークライン · AI 枠ピル · クイック操作とスリープ防止タイマー</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/performance.png" width="380" alt="パフォーマンス円グラフ" /><br/>
-      <sub><b>パフォーマンス</b>：CPU P/E コア＆GPU 円グラフ · 3分割メモリバー · プロセス管理</sub>
+      <img src="docs/assets/performance.png" width="380" alt="240° アークゲージ" /><br/>
+      <sub><b>パフォーマンス</b>：CPU P/E＆GPU 240° アークゲージ · コア別バー · プロセス管理</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/ai-quota.png" width="380" alt="AI クォータ分析" /><br/>
-      <sub><b>AI 枠</b>：5時間/週間ウィンドウ · 消費予測 · 24時間バーチャート</sub>
+      <sub><b>AI 枠</b>：5時間/週間ピル · 消費予測 · 24時間バーチャート</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/assets/devices.png" width="380" alt="デバイスと電源" /><br/>
-      <sub><b>デバイス</b>：バッテリー統計 · Wi‑Fi / VPN · AirPods 個別残量とオーディオ</sub>
+      <sub><b>デバイス</b>：バッテリー統計 · Wi‑Fi / VPN · IOKit Bluetooth/AirPods 残量</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
+  <img src="docs/assets/widgets-dock.png" width="780" alt="Dock ライブアイコン＆macOS デスクトップウィジェット" /><br/>
+  <sub><b>デスクトップウィジェット＆Dock</b>：4種類の WidgetKit ウィジェット（システム標準の整列・回避に対応）+ ライブ Dock アイコン</sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/settings.png" width="780" alt="ネイティブ macOS 設定" /><br/>
-  <sub><b>設定</b>：ライト/ダーク メニューバー ライブプレビュー · 3種類のアイコン · 5種類のテーマ</sub>
+  <sub><b>設定</b>：タイトルなし固定ツールバー · ライブプレビュー · 表示位置・省電力サンプリング・更新センター</sub>
 </p>
 
 ---
@@ -64,21 +69,22 @@
 <a id="features"></a>
 ## 主な機能
 
-- **3種類のメニューバーアイコン＋カスタムトークンバー**
-  - **クラシック 3-in-1**（標準）：上部バッテリーアーク + 中央 Wi‑Fi/イヤホンアイコン（ダークモード高視認性対応）+ 下部音量バー。
-  - **モダンカプセル**：バッテリーバー、残量%、ステータスシンボル、AI 枠ドットを 1 つのカプセルに集約。
-  - **デュアルリング**：外周で Mac バッテリー、内周で最も消費率の高い AI 5時間枠を表示。
-  - 23 種類のトークンと 4 種類のレイアウト（1行 / 2行 / 上大下小 / 上小下大）で複数インスタンスを自由構成（JSON インポート/エクスポート対応）。
+- **メニューバー & Dock の両対応 + カスタムトークンバー**
+  - **メニューバーのみ / Dock のみ / 両方表示** をワンクリックで切り替え可能。
+  - システム/ダーク/ライト外観、警告バッジ、右クリックメニュー、自動非表示 Dock 対応のアダプティブ吹出し矢印を備えたネイティブ Squircle Dock アイコン。
+  - **クラシック 3-in-1** / **モダンカプセル** / **デュアルリング** の3種類に加え、23種類のトークンで自由構成（JSON インポート/エクスポート対応）。
 
-- **AI コーディングツール 5時間 / 週間クォータ＆トークン分析**
-  - **Antigravity**、**Codex CLI**、**Claude Code** にローカル対応。
-  - **5時間枠**、**週間枠**、リセットカウントダウン、直近 30 分間の消費ペースと枯渇予測、24時間チャート、モデル/プロジェクト別換算コストを表示。
+- **4種類の公式 macOS WidgetKit デスクトップウィジェット**
+  - **デバイスバッテリー (2×2)**、**AI クォータ (2×2)**、**システムパフォーマンス (2×2)**、**オールインワンダッシュボード (4×2)**。カレンダーやバッテリー等の標準ウィジェットと自然に整列・回避します。
 
-- **macOS HIG 準拠の 4 タブ Bento ワークベンチ**
-  - **概要 / パフォーマンス / AI 枠 / デバイス** の 4 タブ構成。CPU P/E コア・GPU 円グラフ、60 秒間の高負荷プロセス一覧（終了 / 強制終了）、画面常時オンタイマー（`30m` / `1h` / `2h` / `無期限`）、最前面ピン留めに対応。
+- **AI コーディングツール 5時間 / 週間クォータ＆240° ハードウェア監視**
+  - **Antigravity**、**Codex CLI**、**Claude Code** にローカル対応。5時間/週間ウィンドウ、消費ペース、24時間チャート、換算コストを表示。
+  - 240° オープンアークゲージ + コア別バー、IOKit + HID 統合 Bluetooth/AirPods 個別残量、画面常時オンタイマー（`30m` / `1h` / `2h` / `無期限`）。
 
-- **5種類の落ち着いたカラーテーマ & ノッチ監視**
-  - **Linear Indigo**（標準）、**Champagne Gold**、**Sage Emerald**、**Nord Frost**、**Minimal Slate** を収録。`NSScreen.auxiliaryTopRightArea` を監視してメニューバーの混雑を通知します。
+- **フールプルーフ省電力サンプリング · アプリ内更新 · プライバシー優先統計**
+  - **サンプリング保護**：精度優先 / バランス（推奨）/ パフォーマンス優先 / 省電力優先 + 誤設定防止カスタムモード。バッテリー駆動・低電力モード時の自動スロットリングとバックグラウンドプロセススキャン回避を搭載。
+  - **自動/手動アップデート**：`https://notchhub.jclab.asia/v1/update/latest` をチェックし、プログレス表示付きダウンロード、`SHA256` 検証、`config.json` 保持のままアプリ内自動置換・再起動を実行。
+  - **オプトイン匿名テレメトリ**：[Status Trio 仕様](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) 準拠の**デフォルト無効**設計。詳細は [docs/privacy-telemetry.md](docs/privacy-telemetry.md) をご覧ください。
 
 ### AI データソースとプライバシー
 
@@ -88,17 +94,17 @@
 | :--- | :--- | :--- | :--- |
 | **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5時間ブロック + ローリング 7日間（Free / Pro / Ultra 推定） | `transcript_full.jsonl` と `scratch/` は除外 |
 | **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **公式値**（`rate_limits.primary/secondary`） | `cached_input_tokens` の重複計上を自動分離 |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5時間ブロック推定（Pro / Max 5x / Max 20x） | ストリーミングの同一 `message.id` を最大値で重複排除（OAuth 連携はデフォルト無効） |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5時間ブロック推定（Pro / Max 5x / Max 20x） | `message.id` で重複排除（OAuth 連携はデフォルト無効） |
 
 ---
 
 <a id="installation"></a>
-## インストール
+## インストール（`v1.0.0`）
 
-### 方法 1：DMG をダウンロード（推奨）
+### 方法 1：最新リリースをダウンロード（推奨）
 
-1. [**Releases ページ**](https://github.com/jingchao920315/NotchHub/releases) から最新の `NotchHub-<version>-arm64.dmg`（または `.zip`）をダウンロードします。
-2. DMG を開き、`NotchHub.app` を `Applications` フォルダへドラッグします。
+1. **`NotchHub-1.0.0-arm64.dmg`**（または `.zip`）を [**Releases ページ**](https://github.com/jingchao920315/NotchHub/releases/latest) または直リンク [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest) からダウンロードします。
+2. `NotchHub.app` を `Applications` フォルダへドラッグします。
 3. **初回起動時の Gatekeeper 解除（未公証オープンソースビルド）**：
    ```bash
    xattr -cr /Applications/NotchHub.app
@@ -116,59 +122,45 @@ git clone https://github.com/jingchao920315/NotchHub.git
 cd NotchHub
 
 cd Packages/NotchKit && swift test && cd ../..
-./scripts/build-release.sh
+./scripts/build-release.sh 1.0.0
 ```
 
 ---
 
-## ショートカット & 権限
+## ショートカット＆アクセス権限
 
-| ショートカット | 対象 | 機能 |
+| ショートカット | 範囲 | 機能 |
 | :--- | :--- | :--- |
-| `⌥⌘S` | グローバル（設定で変更可） | ワークベンチの表示 / 非表示 |
-| `⌘1` ~ `⌘4` | ワークベンチ表示中 | 概要 / パフォーマンス / AI 枠 / デバイスの切り替え |
-| `⌘R` | ワークベンチ表示中 | 全データを即時更新 |
-| `⌘,` | ワークベンチ表示中 | 設定ウィンドウを開く |
-| `Esc` | ワークベンチ表示中 | ワークベンチを閉じる |
+| `⌥⌘S` | グローバル（設定で切替可） | ワークベンチの表示 / 非表示 |
+| `⌘1` ～ `⌘4` | パネル表示中 | タブ切替（概要 / パフォーマンス / AI 枠 / デバイス） |
+| `⌘R` | パネル表示中 | すべての指標を今すぐ更新 |
+| `⌘,` | パネル表示中 | 設定を開く |
+| `Esc` | パネル表示中 | ワークベンチを閉じる |
 
-位置情報（Wi‑Fi SSID 取得用・macOS 14+）、Bluetooth、System Events（ダークモード切替）、管理者権限（`pmset` 操作時のみ）の最小限の権限のみを該当操作時にリクエストします。
+位置情報（Wi‑Fi SSID のみ）、Bluetooth、Automation（ダークモード切替）、管理者権限（`pmset` 操作時のみ）はすべて任意です。
 
 ---
 
 <a id="faq"></a>
-## よくある質問（FAQ）
+## FAQ
 
 <details>
 <summary><b>初回起動時に「壊れているため開けません」「開発元を検証できません」と表示されます</b></summary>
 <br/>
-本リリースは個人による Ad-hoc 署名ビルドのため Apple 公証を取得していません。`/Applications` へ移動後、ターミナルで `xattr -cr /Applications/NotchHub.app` を実行してください。
+有料の Apple 公証がない自己署名ビルドのためです。`/Applications` へコピー後、`xattr -cr /Applications/NotchHub.app` を実行してください。
 </details>
 
 <details>
-<summary><b>AI クォータ解析でプロンプトやコードが外部送信されることはありますか？</b></summary>
+<summary><b>デスクトップウィジェットの追加方法は？</b></summary>
 <br/>
-ありません。ローカルログのメタデータのみをオフライン解析します。Claude Code の公式 OAuth 取得もデフォルトで無効です。
+デスクトップの空白部分を右クリック → **「ウィジェットを編集…」** → `NotchHub` を検索してドラッグするだけで追加できます。
 </details>
 
 <details>
-<summary><b>なぜ Wi‑Fi 名の取得に位置情報権限が必要なのですか？</b></summary>
+<summary><b>匿名統計はデフォルトでオフですか？</b></summary>
 <br/>
-macOS 14 以降の OS 仕様により、`CoreWLAN` の `SSID()` 取得には位置情報権限が必須となっています。拒否した場合でも接続状態と通信速度は表示されます。
+はい、初回・アップグレード後ともに**デフォルトで無効**です。詳細は [docs/privacy-telemetry.md](docs/privacy-telemetry.md) をご参照ください。
 </details>
-
-<details>
-<summary><b>Intel Mac や macOS 13 以前はサポートされていますか？</b></summary>
-<br/>
-配布中の公式ビルドは **Apple Silicon (`arm64`)** および **macOS 14.0+** 専用です。
-</details>
-
----
-
-## コントリビュート
-
-Issue や Pull Request を歓迎しています：
-- コントリビュートガイド：[CONTRIBUTING.md](CONTRIBUTING.md)
-- 更新履歴：[CHANGELOG.md](CHANGELOG.md)
 
 ---
 
@@ -185,7 +177,7 @@ Issue や Pull Request を歓迎しています：
 
 ---
 
-## ライセンスと謝辞
+## ライセンス＆謝辞
 
-- 本プロジェクトは [**Apache License 2.0**](LICENSE) のもとで公開されています（詳細は [NOTICE](NOTICE) を参照）。
-- クレジット：[Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）、[ccusage](https://github.com/ryoppippi/ccusage)、Linear / Raycast / Nord デザインシステム。
+- [**Apache License 2.0**](LICENSE)（追加表記：[NOTICE](NOTICE)）
+- 謝辞：[Status Trio](https://github.com/lingyired/status-trio)、[ccusage](https://github.com/ryoppippi/ccusage)、Linear / Raycast / Nord。

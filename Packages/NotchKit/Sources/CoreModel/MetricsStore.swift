@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import SystemKit
 import AIUsageKit
+import WidgetShared
 
 // MARK: - 后台采样器（将 IOKit / sysctl / shell 采集与主线程隔离）
 
@@ -24,7 +25,8 @@ actor SystemSamplerWorker {
     struct MediumPayload: Sendable {
         let battery: BatterySnapshot
         let connectivity: ConnectivitySnapshot
-        let processes: [ProcessUsage]
+        let processes: [ProcessUsage]?
+        let accessories: [BluetoothDevice]
     }
 
     func warmUp() {
@@ -45,7 +47,7 @@ actor SystemSamplerWorker {
         )
     }
 
-    func sampleMedium() -> MediumPayload {
+    func sampleMedium(includeProcesses: Bool = true) -> MediumPayload {
         var bat = BatterySampler.sample()
         let pm = PowerMode.read()
         if let low = pm.low { bat.lowPowerMode = low }
@@ -54,7 +56,8 @@ actor SystemSamplerWorker {
         return MediumPayload(
             battery: bat,
             connectivity: ConnectivitySampler.sample(),
-            processes: procSampler.sample(limit: 8)
+            processes: includeProcesses ? procSampler.sample(limit: 8) : nil,
+            accessories: BluetoothSampler.sampleAccessories()
         )
     }
 
@@ -117,7 +120,9 @@ public final class MetricsStore {
         didSet {
             scheduleConfigSave()
             if oldValue.sampleIntervalIdle != config.sampleIntervalIdle ||
-                oldValue.sampleIntervalActive != config.sampleIntervalActive {
+                oldValue.sampleIntervalActive != config.sampleIntervalActive ||
+                oldValue.samplingProfile != config.samplingProfile ||
+                oldValue.autoPowerSaveOnBattery != config.autoPowerSaveOnBattery {
                 rescheduleFastTimer()
             }
             if oldValue.aiClaudePlan != config.aiClaudePlan ||
@@ -144,10 +149,19 @@ public final class MetricsStore {
 
     private var fastTimer: DispatchSourceTimer?
     private var saveWorkItem: DispatchWorkItem?
-    private var tickCount = 0
+    private var lastMediumRefresh: Date = .distantPast
+    private var lastBluetoothRefresh: Date = .distantPast
+    private var lastAIRefresh: Date = .distantPast
     private var started = false
     private var isRefreshingBT = false
     private var isRefreshingAI = false
+
+    public var currentSamplingPolicy: EffectiveSamplingPolicy {
+        config.effectiveSamplingPolicy(
+            onBattery: battery.hasBattery && !battery.isPluggedIn,
+            lowPowerMode: battery.lowPowerMode
+        )
+    }
 
     public init(config: AppConfig = ConfigStore.load()) {
         self.config = config
@@ -178,6 +192,7 @@ public final class MetricsStore {
     }
 
     public func stop() {
+        flushConfigSave()
         fastTimer?.cancel()
         fastTimer = nil
         displayAssertion.disable()
@@ -187,14 +202,21 @@ public final class MetricsStore {
         started = false
     }
 
+    public func flushConfigSave() {
+        saveWorkItem?.cancel()
+        saveWorkItem = nil
+        ConfigStore.save(config)
+    }
+
     // MARK: - 定时调度
 
     private func rescheduleFastTimer() {
         fastTimer?.cancel()
         guard started else { return }
-        let interval = isPanelOpen ? config.sampleIntervalActive : config.sampleIntervalIdle
+        let policy = currentSamplingPolicy
+        let interval = isPanelOpen ? policy.activeInterval : policy.idleInterval
         let timer = DispatchSource.makeTimerSource(queue: .main)
-        let leewayMs = Int(max(50, interval * 150))
+        let leewayMs = Int(max(80, interval * 1000.0 * policy.leewayRatio))
         timer.schedule(deadline: .now() + interval, repeating: interval, leeway: .milliseconds(leewayMs))
         timer.setEventHandler { [weak self] in
             Task { @MainActor [weak self] in
@@ -207,21 +229,20 @@ public final class MetricsStore {
 
     private func onFastTick() async {
         guard !isScreenAsleep else { return }
-        tickCount += 1
         await refreshFast()
 
-        let mediumMod = isPanelOpen ? 2 : 5
-        if tickCount % mediumMod == 0 {
+        let now = Date()
+        let policy = currentSamplingPolicy
+        let mediumTarget = isPanelOpen ? policy.mediumIntervalActive : policy.mediumIntervalIdle
+        if now.timeIntervalSince(lastMediumRefresh) >= mediumTarget {
             await refreshMedium()
         }
 
-        let btTicks = max(5, Int(30.0 / max(1.0, isPanelOpen ? config.sampleIntervalActive : config.sampleIntervalIdle)))
-        if tickCount % btTicks == 0 {
+        if now.timeIntervalSince(lastBluetoothRefresh) >= policy.bluetoothInterval {
             await refreshBluetooth()
         }
 
-        let aiTicks = max(5, Int(config.aiRefreshInterval / max(1.0, isPanelOpen ? config.sampleIntervalActive : config.sampleIntervalIdle)))
-        if tickCount % aiTicks == 0 {
+        if now.timeIntervalSince(lastAIRefresh) >= policy.aiInterval {
             await refreshAIUsage()
         }
     }
@@ -241,19 +262,39 @@ public final class MetricsStore {
     }
 
     public func refreshMedium() async {
-        let p = await worker.sampleMedium()
+        lastMediumRefresh = Date()
+        let includeProcesses = isPanelOpen || !currentSamplingPolicy.skipProcessScanWhenIdle
+        let p = await worker.sampleMedium(includeProcesses: includeProcesses)
+        let wasOnBattery = battery.hasBattery && !battery.isPluggedIn
+        let wasLowPower = battery.lowPowerMode
+
         battery = p.battery
         connectivity = p.connectivity
-        topProcesses = p.processes
+        if let procs = p.processes {
+            topProcesses = procs
+        }
+        if !p.accessories.isEmpty {
+            var snap = bluetooth
+            snap.powered = true
+            snap.devices = BluetoothSampler.merge(btDevices: snap.devices, accessories: p.accessories)
+            bluetooth = snap
+        }
         if let pw = p.battery.systemPower {
             appendHistory(&powerHistory, value: pw)
         }
         refreshQuickActionStates()
+
+        let isOnBattery = battery.hasBattery && !battery.isPluggedIn
+        let isLowPower = battery.lowPowerMode
+        if wasOnBattery != isOnBattery || wasLowPower != isLowPower {
+            rescheduleFastTimer()
+        }
     }
 
     public func refreshBluetooth() async {
         guard !isRefreshingBT else { return }
         isRefreshingBT = true
+        lastBluetoothRefresh = Date()
         defer { isRefreshingBT = false }
         bluetooth = await Task.detached(priority: .utility) { [worker] in
             await worker.sampleBluetooth()
@@ -263,6 +304,7 @@ public final class MetricsStore {
     public func refreshAIUsage() async {
         guard !isRefreshingAI else { return }
         isRefreshingAI = true
+        lastAIRefresh = Date()
         defer { isRefreshingAI = false }
         aiUsage = await aiMonitor.refresh(config: config.aiConfig)
         evaluateAlerts()
@@ -303,7 +345,7 @@ public final class MetricsStore {
         let snapshot = config
         let work = DispatchWorkItem { ConfigStore.save(snapshot) }
         saveWorkItem = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
     }
 
     // MARK: - 音频与网络交互
@@ -632,5 +674,92 @@ public final class MetricsStore {
             .codex: codex,
             .claudeCode: claude,
         ])
+    }
+
+    // MARK: - 生成供官方 WidgetKit 小组件消费的轻量快照
+
+    public func makeWidgetSnapshot() -> WidgetSnapshot {
+        var btList: [WidgetBluetoothDevice] = []
+        for dev in bluetooth.devices where dev.connected {
+            let warn = dev.lowWarnLevel ?? 20
+            if dev.isAirPods, (dev.batteryLeft != nil || dev.batteryRight != nil) {
+                let budsPct = [dev.batteryLeft, dev.batteryRight].compactMap { $0 }.min() ?? 0
+                btList.append(WidgetBluetoothDevice(
+                    id: "\(dev.id)-buds",
+                    name: dev.name,
+                    symbol: dev.symbol,
+                    batteryPercent: budsPct,
+                    isCharging: dev.isCharging,
+                    lowWarnLevel: warn
+                ))
+                if let casePct = dev.batteryCase {
+                    let caseSym = dev.name.localizedCaseInsensitiveContains("pro")
+                        ? "airpodspro.chargingcase.wireless.fill"
+                        : "airpods.chargingcase.wireless.fill"
+                    btList.append(WidgetBluetoothDevice(
+                        id: "\(dev.id)-case",
+                        name: "\(dev.name) 充电盒",
+                        symbol: caseSym,
+                        batteryPercent: casePct,
+                        isCharging: dev.isCharging,
+                        lowWarnLevel: warn
+                    ))
+                }
+            } else if let pct = dev.batteryMain
+                ?? [dev.batteryLeft, dev.batteryRight].compactMap({ $0 }).min()
+                ?? dev.batteryCase {
+                btList.append(WidgetBluetoothDevice(
+                    id: dev.id,
+                    name: dev.name,
+                    symbol: dev.symbol,
+                    batteryPercent: pct,
+                    isCharging: dev.isCharging,
+                    lowWarnLevel: warn
+                ))
+            }
+            if btList.count >= 4 { break }
+        }
+        btList = Array(btList.prefix(4))
+
+        func providerCard(_ id: AIProviderID, defaultName: String, symbol: String) -> WidgetAIProvider {
+            let s = aiUsage.providers[id]
+            return WidgetAIProvider(
+                name: defaultName,
+                symbol: symbol,
+                installed: s?.installed == true,
+                fiveHourPercent: s?.fiveHour?.usedPercent ?? 0,
+                weeklyPercent: s?.weekly?.usedPercent
+            )
+        }
+
+        let wifiDesc = connectivity.wifiConnected
+            ? (connectivity.ssid ?? "Wi‑Fi")
+            : (connectivity.wifiPowered ? "未连接 Wi‑Fi" : "Wi‑Fi 已关闭")
+
+        return WidgetSnapshot(
+            updatedAt: Date(),
+            accentHex: config.accentTheme.hex ?? "#818CF8",
+            showRingLabels: config.desktopWidgets.showRingLabels,
+            hasBattery: battery.hasBattery,
+            batteryPercent: battery.percent,
+            isCharging: battery.isCharging,
+            bluetoothDevices: btList,
+            cpuPercent: cpu.total * 100,
+            gpuPercent: gpu.device * 100,
+            memoryPercent: memory.usage * 100,
+            memoryUsedText: ByteFormat.size(memory.used),
+            diskPercent: disk.usage * 100,
+            cpuTemp: sensors.cpuTemp,
+            netDownText: ByteFormat.rateString(network.downPerSec),
+            wifiLabel: wifiDesc,
+            displayAwake: displayAwake,
+            todayTokensText: TokenFormat.compact(aiUsage.todayTokens),
+            todayCostUSD: aiUsage.todayCostUSD,
+            todayCostText: TokenFormat.usd(aiUsage.todayCostUSD),
+            peakWeeklyPercent: aiUsage.providers.values.compactMap { $0.weekly?.usedPercent }.max() ?? 0,
+            antigravity: providerCard(.antigravity, defaultName: "Antigravity", symbol: "atom"),
+            codex: providerCard(.codex, defaultName: "Codex", symbol: "terminal.fill"),
+            claude: providerCard(.claudeCode, defaultName: "Claude", symbol: "sparkles")
+        )
     }
 }

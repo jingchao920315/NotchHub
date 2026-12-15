@@ -4,7 +4,7 @@
 
 # NotchHub
 
-**專為瀏海螢幕 MacBook 打造的原生選單列狀態聚合與 AI 程式設計額度工作台**
+**專為瀏海螢幕 MacBook 打造的原生選單列 / 程式塢狀態聚合、桌面小工具與 AI 程式設計額度工作台**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
@@ -16,7 +16,7 @@
 
 [简体中文](README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[介面預覽](#screenshots) · [核心特色](#features) · [安裝指南](#installation) · [常見問題](#faq) · [Star History](#star-history)
+[介面預覽](#screenshots) · [核心特色](#features) · [安裝與升級](#installation) · [常見問題](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 ## 為什麼需要 NotchHub？
 
-具備瀏海的 MacBook 選單列空間極為有限，多安裝幾個常用工具圖示便容易被瀏海遮蔽。**NotchHub** 採用原生 **Swift 6 + SwiftUI + AppKit** 開發，無任何外部第三方套件依賴，平時駐留僅約 **0.2% CPU**，將高頻系統狀態、硬體遙測、系統快捷控制以及 **AI 程式設計工具 5 小時 / 週額度** 整合進單一緊湊圖示與 `424×620` 工作台。
+具備瀏海的 MacBook 選單列空間極為有限，多安裝幾個常用工具圖示便容易被瀏海遮蔽。**NotchHub** 採用原生 **Swift 6 + SwiftUI + AppKit + WidgetKit** 開發，無任何外部第三方套件依賴，平時駐留僅約 **0.2% CPU**，將高頻系統狀態、硬體遙測、原生桌面小工具、快捷控制以及 **AI 程式設計工具 5 小時 / 週額度** 整合進可自由安放於 **選單列或程式塢** 的即時圖示與 `424×620` 工作台，並支援線上檢查更新與隱私優先的匿名活躍統計。
 
 ---
 
@@ -35,28 +35,33 @@
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/overview.png" width="380" alt="概覽工作台" /><br/>
-      <sub><b>概覽</b>：算力即時折線 · AI 額度條 · 2 欄快捷控制與螢幕恆亮定時</sub>
+      <sub><b>概覽</b>：算力即時折線 · AI 額度膠囊進度條 · 快捷控制與螢幕恆亮定時</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/performance.png" width="380" alt="效能圓餅圖" /><br/>
-      <sub><b>效能</b>：CPU P/E 核心與 GPU 圓餅圖 · 三段式記憶體結構 · 行程管理</sub>
+      <img src="docs/assets/performance.png" width="380" alt="效能 240° 弧形儀表板" /><br/>
+      <sub><b>效能</b>：CPU P/E 核心與 GPU 240° 弧形儀表板 · 逐核長條圖 · 行程排行</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/ai-quota.png" width="380" alt="AI 額度詳情" /><br/>
-      <sub><b>AI 額度</b>：5h / 週額度 · 耗盡預測 · 24 小時消耗長條圖</sub>
+      <sub><b>AI 額度</b>：5h / 週額度膠囊 · 耗盡預測 · 24 小時消耗長條圖</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/assets/devices.png" width="380" alt="裝置與電源" /><br/>
-      <sub><b>裝置</b>：電池功耗與健康度 · Wi‑Fi / VPN · AirPods 三段電量與音訊</sub>
+      <sub><b>裝置</b>：電池功耗與健康度 · Wi‑Fi / VPN · 多源藍牙/AirPods 電量與音訊</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
+  <img src="docs/assets/widgets-dock.png" width="780" alt="程式塢即時圖示與系統桌面小工具" /><br/>
+  <sub><b>桌面小工具與程式塢</b>：4 款官方 WidgetKit 桌面小工具（支援原生長按/避讓）+ 程式塢即時動態圖示</sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/settings.png" width="780" alt="原生 macOS 設定中心" /><br/>
-  <sub><b>設定中心</b>：頂部淺/深色選單列即時預覽 · 3 種主圖示樣式 · 5 套低飽和主題色盤</sub>
+  <sub><b>設定中心</b>：固定無遮蔽頂欄 · 淺/深色選單列即時預覽 · 顯示位置與取樣防護</sub>
 </p>
 
 ---
@@ -64,29 +69,25 @@
 <a id="features"></a>
 ## 核心特色
 
-- **三種選單列主圖示樣式 + 自訂擴充條**
-  - **經典緊湊三合一**（預設）：頂部電量圓弧 + 中央 Wi‑Fi/耳機訊號（深色模式高對比配色）+ 底部音量微條。
-  - **現代膠囊**：圓角膠囊整合電量豎條、百分比、狀態符號與 AI 額度指示圓點。
-  - **電量 + AI 雙環**：外環顯示即時系統電量，內環對應目前最高活躍 AI 工具的 5 小時額度。
-  - 支援自由編排多個擴充條（單行 / 雙行 / 上大下小 / 上小下大）及 23 種系統與 AI Token，設定支援 JSON 匯入與匯出。
+- **選單列 & 程式塢雙棲顯示 + 自訂擴充條**
+  - 支援 **僅選單列 / 僅程式塢 / 兩處同時**，選擇「僅程式塢」可徹底釋放瀏海兩側空間。
+  - 原生程式塢 Squircle 即時圖示（跟隨系統 / 深色 / 淺色與告警角標），面板支援頂部與底部（含自動隱藏程式塢）氣泡箭頭。
+  - 選單列主圖示提供 **經典緊湊三合一**、**現代膠囊** 與 **電量 + AI 雙環**，支援 23 種系統/AI Token 擴充條與 JSON 匯入匯出。
+
+- **4 款 macOS 官方桌面小工具（WidgetKit Extension）**
+  - 提供 **裝置電量圓環 (2×2)**、**AI 額度看板 (2×2)**、**系統效能圓環 (2×2)** 與 **全能聚合看板 (4×2)**，與系統原生「行事曆」「電池」小工具完全相容互斥讓位，並支援點擊深度連結直達分頁。
 
 - **AI 程式設計工具 5h / 週額度與 Token 統計**
-  - 原生支援 **Antigravity**、**Codex CLI** 與 **Claude Code**。
-  - 即時追蹤 **5 小時額度**、**週額度**、重置倒數、近 30 分鐘消耗速率與預估耗盡時間、24 小時分布與依模型/專案費用估算。
-  - 採用零配置逐位元組串流掃描與檔案 `mtime+size` 增量快取，數百份工作階段記錄僅需數秒完成掃描。
+  - 本機追蹤 **Antigravity**、**Codex CLI** 與 **Claude Code** 的 **5 小時額度**、**週額度**、重置倒數、近 30 分鐘消耗速率與預估耗盡時間、24 小時分布與依模型/專案費用估算。
 
-- **符合 macOS HIG 的 4 分頁 Bento 工作台**
-  - **概覽**：CPU/GPU 即時折線、記憶體與儲存空間進度、AI 額度摘要、2 欄快捷控制膠囊（內建 **螢幕恆亮 30m / 1h / 2h / 永久** 定時條）。
-  - **效能**：CPU `P核 / E核` 實心圓餅圖、GPU `算圖器 / 分塊器 / 共享顯存` 實心圓餅圖、三段式記憶體結構條、60 秒高耗電行程排行（懸停可一鍵結束或強制結束）。
-  - **AI 額度**：今日/本週總覽、三工具分段看板、24 小時長條圖與模型分布。
-  - **裝置**：電池電壓/電流/溫度/循環次數/健康度/系統功耗、Wi‑Fi 與 TUN/VPN 通道狀態、藍牙與 AirPods 三段電量、雙通道音訊控制台。
-  - 支援 **釘選置頂（Pin）** 停駐於副螢幕長期監看。
+- **240° 弧形硬體儀表板 & 快捷系統控制**
+  - **效能**：CPU `P核/E核`（含逐核即時柱圖）與 GPU 240° 開放弧形儀表板、三段式記憶體結構條、60 秒高耗電行程排行。
+  - **裝置**：融合 IOKit 附件電源 + HID + 系統藍牙電量（與系統小工具及 AirPods 左/右耳/充電盒電量一致）、Wi‑Fi/VPN、雙通道 CoreAudio 及螢幕恆亮（`30m`/`1h`/`2h`/`永久`）、闔蓋不休眠開關。
 
-- **5 套 Linear / Raycast / Nord 低飽和主題色盤**
-  - 內建 **Linear 暮藍**（預設）、**香檳暖金**、**鼠尾草綠**、**北歐冰藍**、**極簡石墨**，搭配分層深曜石/瓷白毛玻璃表面。
-
-- **瀏海防遮蔽偵測 & 智慧通知**
-  - 自動偵測 `NSScreen.auxiliaryTopRightArea` 剩餘空間並在擁擠時提醒；支援 CPU 高溫、嚴重記憶體壓力、低磁碟空間、藍牙低電量及 AI 額度達閾值 / 重置通知。
+- **取樣防呆節能保護、線上更新與隱私匿名統計**
+  - **取樣防呆**：內建 **準確優先 / 均衡模式（推薦）/ 效能優先 / 省電優先** 四檔預設與防呆自訂，拔除電源或低電量模式自動降頻並跳過背景行程掃描。
+  - **版本檢查與一鍵升級**：支援自動與手動檢查 `https://notchhub.jclab.asia/v1/update/latest`，提供下載進度、強制 `SHA256` 校驗與原地替換升級（完整保留 `config.json`）。
+  - **隱私優先匿名統計**：對齊 [Status Trio 隱私規範](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，**預設關閉**（首次引導明確可選、舊版升級自動關閉、Debug 建置屏蔽），服務端以 `HMAC-SHA256` 假名化且不儲存 IP，詳見 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
 
 ### AI 資料來源與隱私說明
 
@@ -94,26 +95,28 @@
 
 | 工具 | 本機資料路徑 | 額度計算方式 | 說明 |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 工作階段區塊 + 滾動 7 天（Free / Pro / Ultra 估算） | 略過 `transcript_full.jsonl` 與 `scratch/`，含 Gemini / Claude 模型等值費用 |
+| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 工作階段區塊 + 滾動 7 天（Free / Pro / Ultra 估算） | 略過 `transcript_full.jsonl` 與 `scratch/` |
 | **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（讀取 `rate_limits.primary/secondary`） | 自動拆分 `cached_input_tokens` 避免重複計算 |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 區塊本機估算（Pro / Max 5x / Max 20x） | 對串流同 `message.id` 保留最大 token 值；可於設定選用鑰匙圈 OAuth 官方介面（預設關閉） |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 區塊本機估算（Pro / Max 5x / Max 20x） | 同 `message.id` 去重；OAuth 官方介面預設關閉 |
 
 ---
 
 <a id="installation"></a>
-## 安裝指南
+## 安裝與升級指南
 
-### 方式一：直接下載 DMG 安裝檔（推薦）
+### 方式一：下載最新正式版（`v1.0.0`，推薦）
 
-1. 前往 [**Releases 頁面**](https://github.com/jingchao920315/NotchHub/releases) 下載最新的 `NotchHub-<version>-arm64.dmg`（或 `.zip`）。
-2. 開啟 DMG，將 `NotchHub.app` 拖入 `Applications`（應用程式）資料夾。
+1. 下載最新的 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）：
+   - [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest)
+   - **高速直鏈（僅保留最新版）**：[`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest)
+2. 將 `NotchHub.app` 拖入 `Applications`（應用程式）資料夾。
 3. **首次啟動放行（未公證開源軟體說明）**：
-   本專案為開源免費自簽應用，若首次開啟出現「無法驗證開發者」或「已損毀」，請於終端機執行：
    ```bash
    xattr -cr /Applications/NotchHub.app
    open /Applications/NotchHub.app
    ```
    或前往 **系統設定 → 隱私權與安全性** 點擊 **「強制打開」**。
+4. **後續升級**：透過面板頂部通知條、右鍵選單「檢查更新…」或 **設定 → 監控、告警與通用 → 軟體更新** 即可一鍵校驗升級。
 
 ### 方式二：從原始碼編譯
 
@@ -124,11 +127,8 @@ brew install xcodegen
 git clone https://github.com/jingchao920315/NotchHub.git
 cd NotchHub
 
-# 執行單元測試
 cd Packages/NotchKit && swift test && cd ../..
-
-# 建置 Release 版 .app、.dmg 與 .zip（輸出至 dist/）
-./scripts/build-release.sh
+./scripts/build-release.sh 1.0.0
 ```
 
 ---
@@ -157,19 +157,25 @@ NotchHub 僅在使用對應功能時請求最小系統權限（皆可略過）�
 <details>
 <summary><b>首次開啟提示「已損毀」或「無法驗證開發者」怎麼辦？</b></summary>
 <br/>
-NotchHub 為開源專案，採用本機 Ad-hoc 簽章打包，尚未進行付費 Apple 公證。拖入 `/Applications` 後於終端機執行 `xattr -cr /Applications/NotchHub.app` 即可正常開啟。
+NotchHub 為開源專案，尚未加入付費 Apple 公證流程。拖入 `/Applications` 後於終端機執行 `xattr -cr /Applications/NotchHub.app` 即可正常開啟。
+</details>
+
+<details>
+<summary><b>如何在桌面加入 NotchHub 的官方桌面小工具？</b></summary>
+<br/>
+在 macOS 桌面空白處點擊右鍵 → **「編輯小工具…」** → 搜尋 `NotchHub`，即可把 4 款官方小工具拖放至桌面並與原生小工具自動對齊讓位。
+</details>
+
+<details>
+<summary><b>匿名活躍統計會預設開啟或收集隱私嗎？</b></summary>
+<br/>
+**不會。** 預設為關閉且從舊版升級亦保持關閉；詳細欄位與 `HMAC-SHA256` 假名化說明請參閱 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
 </details>
 
 <details>
 <summary><b>AI 額度統計會上傳對話內容或程式碼嗎？</b></summary>
 <br/>
 不會。所有記錄解析皆於本機離線進行，僅萃取時間戳、模型名稱、Token 用量與 `rate_limits` 欄位，不會讀取或傳送任何對話正文。
-</details>
-
-<details>
-<summary><b>為何讀取 Wi‑Fi 名稱需要定位權限？</b></summary>
-<br/>
-自 macOS 14 起，Apple 將 `CoreWLAN` 的 `SSID()` 納入定位權限保護。即使不授權，NotchHub 依然可顯示連線狀態與即時網速，僅隱藏 SSID 名稱。
 </details>
 
 <details>
@@ -185,6 +191,7 @@ NotchHub 為開源專案，採用本機 Ad-hoc 簽章打包，尚未進行付費
 歡迎提交 Issue 或 Pull Request：
 - 貢獻指南：[CONTRIBUTING.md](CONTRIBUTING.md)
 - 更新日誌：[CHANGELOG.md](CHANGELOG.md)
+- 隱私與遙測說明：[docs/privacy-telemetry.md](docs/privacy-telemetry.md)
 
 ---
 

@@ -74,9 +74,18 @@ struct AIUsageSettingsView: View {
             Section("采样与解析诊断") {
                 Picker("日志刷新间隔", selection: $store.config.aiRefreshInterval) {
                     Text("15 秒").tag(15.0)
+                    Text("20 秒").tag(20.0)
                     Text("30 秒").tag(30.0)
                     Text("60 秒").tag(60.0)
+                    Text("120 秒").tag(120.0)
                     Text("5 分钟").tag(300.0)
+                }
+
+                let policy = store.currentSamplingPolicy
+                if policy.isAutoThrottled && policy.aiInterval > store.config.aiRefreshInterval + 0.5 {
+                    Text("节能保护生效中，当前实际 AI 刷新间隔已自动调整为 \(Int(policy.aiInterval)) 秒。")
+                        .font(.caption)
+                        .foregroundStyle(Color.green)
                 }
 
                 LabeledContent("数据状态") {

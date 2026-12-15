@@ -4,7 +4,7 @@
 
 # NotchHub
 
-**Barre de menus native macOS & poste de suivi de quotas IA pour MacBook à encoche**
+**Barre de menus / Dock macOS, widgets bureau natifs & suivi de quotas IA pour MacBook à encoche**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
@@ -24,7 +24,7 @@
 
 ## À propos de NotchHub
 
-Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très limité. **NotchHub** est une application native développée en **Swift 6 + SwiftUI + AppKit** sans aucune dépendance externe (~0,2 % de CPU au repos) qui regroupe la télémétrie matérielle, des commandes système rapides et le suivi des **quotas de codage IA (5 heures / hebdomadaire)** dans une seule icône compacte et un panneau `424×620` conforme aux guidelines macOS.
+Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très limité. **NotchHub** est une application native développée en **Swift 6 + SwiftUI + AppKit + WidgetKit** sans aucune dépendance externe (~0,2 % de CPU au repos) qui regroupe la télémétrie matérielle, des widgets bureau officiels, des commandes système rapides et le suivi des **quotas de codage IA (5h / 7j)** dans une icône plaçable en **barre de menus ou dans le Dock**, accompagnée d'un panneau `424×620`, de profils d'économie d'énergie, de mises à jour intégrées et d'une télémétrie anonyme optionnelle.
 
 ---
 
@@ -38,14 +38,14 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
       <sub><b>Vue d'ensemble</b> : Courbe CPU/GPU · Quotas IA · Actions rapides & minuteur d'éveil</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/performance.png" width="380" alt="Graphiques de performance" /><br/>
-      <sub><b>Performance</b> : Camemberts CPU P/E & GPU · Mémoire en 3 segments · Processus</sub>
+      <img src="docs/assets/performance.png" width="380" alt="Jauges en arc 240°" /><br/>
+      <sub><b>Performance</b> : Jauges 240° CPU P/E & GPU · Barres par cœur · Processus</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/ai-quota.png" width="380" alt="Analyse des quotas IA" /><br/>
-      <sub><b>Quotas IA</b> : Fenêtres 5h / 7j · Estimation d'épuisement · Histogramme 24h</sub>
+      <sub><b>Quotas IA</b> : Fenêtres 5h / 7j · Rythme d'utilisation · Histogramme 24h</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/assets/devices.png" width="380" alt="Appareils et alimentation" /><br/>
@@ -55,8 +55,13 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 </table>
 
 <p align="center">
+  <img src="docs/assets/widgets-dock.png" width="780" alt="Icône Dock en direct et Widgets macOS" /><br/>
+  <sub><b>Widgets bureau & Dock</b> : 4 widgets WidgetKit natifs (alignement et répulsion système) + icône Dock temps réel</sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/settings.png" width="780" alt="Réglages macOS" /><br/>
-  <sub><b>Réglages</b> : Aperçu en direct clair/sombre · 3 styles d'icônes · 5 thèmes sobres</sub>
+  <sub><b>Réglages</b> : Barre fixe sans titre · Aperçu en direct · Emplacement, échantillonnage & mises à jour</sub>
 </p>
 
 ---
@@ -64,18 +69,21 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 <a id="features"></a>
 ## Fonctionnalités principales
 
-- **3 styles d'icônes + bandes personnalisées**
-  - **Compact classique** (par défaut) : arc de batterie en haut + icône Wi‑Fi/écouteurs au centre (contraste optimisé en mode sombre) + barre de volume en bas.
-  - **Capsule moderne** : pilule arrondie combinant batterie, pourcentage, icône d'état et point de quota IA.
-  - **Double anneau** : anneau externe pour la batterie Mac, anneau interne pour le quota IA 5h le plus élevé.
-  - 23 jetons de télémétrie et 4 dispositions configurables, avec import/export JSON.
+- **Barre de menus & Dock + Bandes personnalisées**
+  - Affichez l'icône en **Barre de menus uniquement**, **Dock uniquement** ou **Les deux**.
+  - Icône Squircle Dock temps réel (clair/sombre/système, badge d'alerte, menu contextuel et flèche adaptative haut/bas compatible avec le masquage automatique du Dock).
+  - 3 styles (**Compact classique**, **Capsule moderne**, **Double anneau**) et 23 jetons avec import/export JSON.
 
-- **Suivi des quotas & jetons de codage IA (5h / 7j)**
-  - Prend en charge **Antigravity**, **Codex CLI** et **Claude Code** localement.
-  - Suit les fenêtres de **5 heures** et **hebdomadaires**, comptes à rebours de réinitialisation, rythme sur 30 minutes, graphiques sur 24h et coûts estimés.
+- **4 Widgets Bureau Officiels macOS (WidgetKit)**
+  - **Batteries des appareils (2×2)**, **Quotas IA (2×2)**, **Performances système (2×2)** et **Tableau complet (4×2)**, alignés nativement avec les widgets Apple.
 
-- **Panneau Bento à 4 onglets & Garde d'encoche**
-  - Diagrammes circulaires CPU P/E et GPU, processus énergivores sur 60s (quitter / forcer à quitter), maintien en éveil temporisé (`30m` / `1h` / `2h` / `Toujours`), épinglage au premier plan, 5 palettes inspirées de Linear / Raycast / Nord et détection d'encombrement via `NSScreen.auxiliaryTopRightArea`.
+- **Quotas IA (5h / 7j) & Jauges Matérielles 240°**
+  - Suivi local pour **Antigravity**, **Codex CLI** et **Claude Code**, jauges 240° CPU P/E et GPU, lecture Bluetooth IOKit + HID multi-sources, et maintien en éveil temporisé (`30m` / `1h` / `2h` / `Toujours`).
+
+- **Profils anti-erreur basse consommation · Mises à jour · Télémétrie privée**
+  - Préréglages **Précision / Équilibré (recommandé) / Performance / Économie** + mode personnalisé contraint (`idle >= active`), ralentissement automatique sur batterie/Mode économie d'énergie.
+  - Vérification et mise à jour intégrée avec barre de progression et contrôle `SHA256` (`https://notchhub.jclab.asia/v1/update/latest`).
+  - Télémétrie **désactivée par défaut** conforme à [Status Trio](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md) ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 
 ### Sources de données IA & Confidentialité
 
@@ -85,50 +93,16 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 | :--- | :--- | :--- | :--- |
 | **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | Blocs 5h + 7j glissants (Free / Pro / Ultra) | Ignore `transcript_full.jsonl` et `scratch/` |
 | **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **Officiel** (`rate_limits.primary/secondary`) | Sépare `cached_input_tokens` pour éviter les doublons |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | Estimation par blocs de 5h (Pro / Max 5x / Max 20x) | Déduplique `message.id` par maximum ; OAuth officiel désactivé par défaut |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | Estimation par blocs de 5h (Pro / Max 5x / Max 20x) | Déduplique `message.id` ; OAuth désactivé par défaut |
 
 ---
 
 <a id="installation"></a>
-## Installation
+## Installation (`v1.0.0`)
 
-### Option 1 : Télécharger le DMG (Recommandé)
-
-1. Téléchargez `NotchHub-<version>-arm64.dmg` (ou `.zip`) depuis [**Releases**](https://github.com/jingchao920315/NotchHub/releases).
-2. Ouvrez le DMG et glissez `NotchHub.app` dans `Applications`.
-3. **Premier lancement (build open-source non notarié par Apple)** :
-   ```bash
-   xattr -cr /Applications/NotchHub.app
-   open /Applications/NotchHub.app
-   ```
-   Ou cliquez sur **Ouvrir quand même** dans **Réglages Système → Confidentialité et sécurité**.
-
-### Option 2 : Compiler depuis les sources
-
-Prérequis : macOS 14.0+ (`Apple Silicon arm64`), Xcode 16+ / Swift 6+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-
-```bash
-brew install xcodegen
-git clone https://github.com/jingchao920315/NotchHub.git
-cd NotchHub
-
-cd Packages/NotchKit && swift test && cd ../..
-./scripts/build-release.sh
-```
-
----
-
-## Raccourcis & Autorisations
-
-| Raccourci | Portée | Action |
-| :--- | :--- | :--- |
-| `⌥⌘S` | Global (configurable) | Afficher / masquer le panneau NotchHub |
-| `⌘1` – `⌘4` | Panneau ouvert | Changer d'onglet (Vue d'ensemble / Performance / Quotas IA / Appareils) |
-| `⌘R` | Panneau ouvert | Actualiser toutes les données |
-| `⌘,` | Panneau ouvert | Ouvrir les réglages |
-| `Esc` | Panneau ouvert | Fermer le panneau |
-
-Les autorisations minimales (Localisation pour le SSID Wi‑Fi sous macOS 14+, Bluetooth, Automation pour le mode sombre, invite administrateur pour `pmset`) ne sont demandées qu'au moment de l'utilisation.
+1. Téléchargez **`NotchHub-1.0.0-arm64.dmg`** (ou `.zip`) depuis [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest) ou [`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest).
+2. Glissez `NotchHub.app` dans `Applications`, puis au premier lancement exécutez `xattr -cr /Applications/NotchHub.app` (ou cliquez sur **Ouvrir quand même** dans Réglages Système).
+3. Compilation depuis les sources : `brew install xcodegen`, `cd Packages/NotchKit && swift test`, puis `./scripts/build-release.sh 1.0.0`.
 
 ---
 
@@ -136,36 +110,22 @@ Les autorisations minimales (Localisation pour le SSID Wi‑Fi sous macOS 14+, B
 ## FAQ
 
 <details>
-<summary><b>macOS affiche « est endommagé » ou « développeur non vérifié » au premier lancement</b></summary>
+<summary><b>macOS affiche « endommagé » ou « développeur non vérifié »</b></summary>
 <br/>
-Les versions publiées utilisent une signature ad-hoc locale sans notarisation Apple payante. Exécutez `xattr -cr /Applications/NotchHub.app` dans le Terminal après installation dans `/Applications`.
+Build open-source auto-signé : exécutez <code>xattr -cr /Applications/NotchHub.app</code> après l'installation.
 </details>
 
 <details>
-<summary><b>Le suivi des quotas IA envoie-t-il mes conversations ou mon code ?</b></summary>
+<summary><b>Comment ajouter les widgets sur le bureau ?</b></summary>
 <br/>
-Non. Tout est analysé hors ligne en local à partir des seules métadonnées d'usage.
+Clic droit sur le bureau → <b>Modifier les widgets…</b> → recherchez <code>NotchHub</code>.
 </details>
 
 <details>
-<summary><b>Pourquoi afficher le nom du réseau Wi‑Fi demande-t-il la localisation ?</b></summary>
+<summary><b>La télémétrie anonyme est-elle désactivée par défaut ?</b></summary>
 <br/>
-Depuis macOS 14, Apple exige l'autorisation de localisation pour lire le `SSID()` via `CoreWLAN`. En cas de refus, le statut et le débit réseau restent affichés.
+Oui, strictement désactivée par défaut et après mise à niveau ([docs/privacy-telemetry.md](docs/privacy-telemetry.md)).
 </details>
-
-<details>
-<summary><b>Les Mac Intel ou versions antérieures de macOS sont-ils pris en charge ?</b></summary>
-<br/>
-Les binaires précompilés ciblent uniquement **Apple Silicon (`arm64`)** sous **macOS 14.0+**.
-</details>
-
----
-
-## Contribuer
-
-Les Issues et Pull Requests sont les bienvenues :
-- Guide de contribution : [CONTRIBUTING.md](CONTRIBUTING.md)
-- Journal des modifications : [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
@@ -182,7 +142,6 @@ Les Issues et Pull Requests sont les bienvenues :
 
 ---
 
-## Licence et remerciements
+## Licence & Attribution
 
-- Distribué sous licence [**Apache License 2.0**](LICENSE). Voir [NOTICE](NOTICE).
-- Inspiré par [Status Trio](https://github.com/lingyired/status-trio) (Apache-2.0), [ccusage](https://github.com/ryoppippi/ccusage), et les systèmes visuels Linear / Raycast / Nord.
+- [**Apache License 2.0**](LICENSE) ([NOTICE](NOTICE)) · Inspiré par [Status Trio](https://github.com/lingyired/status-trio) et [ccusage](https://github.com/ryoppippi/ccusage).

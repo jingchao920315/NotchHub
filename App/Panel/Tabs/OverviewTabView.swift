@@ -2,6 +2,7 @@ import AIUsageKit
 import CoreModel
 import SwiftUI
 import SystemKit
+import WidgetShared
 
 // MARK: - 标签 1：Bento 概览仪表盘（低饱和 Linear 配色）
 
@@ -148,54 +149,52 @@ struct OverviewTabView: View {
                     .foregroundStyle(palette.textMuted)
             }
 
-            VStack(spacing: 7) {
+            VStack(spacing: 4) {
                 if store.config.aiAntigravityEnabled, let agy = store.aiUsage.antigravitySummary {
-                    aiCompactRow(summary: agy)
+                    aiCompactRow(summary: agy, highlight: true)
                 }
                 if store.config.aiClaudeEnabled, let claude = store.aiUsage.claudeSummary {
-                    aiCompactRow(summary: claude)
+                    aiCompactRow(summary: claude, highlight: false)
                 }
                 if store.config.aiCodexEnabled, let codex = store.aiUsage.codexSummary {
-                    aiCompactRow(summary: codex)
+                    aiCompactRow(summary: codex, highlight: false)
                 }
             }
         }
     }
 
-    private func aiCompactRow(summary: ProviderUsageSummary) -> some View {
-        HStack(spacing: 8) {
-            HStack(spacing: 5) {
-                Image(systemName: summary.provider.symbol)
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(palette.textSecondary)
-                Text(summary.provider.displayName)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(palette.textPrimary)
-            }
-            .frame(width: 94, alignment: .leading)
-
-            quotaPill(title: "5h", percent: summary.fiveHour?.usedPercent ?? 0)
-            quotaPill(title: "周", percent: summary.weekly?.usedPercent ?? 0)
-
-            Text(summary.fiveHour?.source == .official ? "官" : "估")
-                .font(.system(size: 9, weight: .medium))
-                .foregroundStyle(palette.textMuted)
-                .frame(width: 14)
-        }
-    }
-
-    private func quotaPill(title: String, percent: Double) -> some View {
-        HStack(spacing: 4) {
-            Text(title)
-                .font(.system(size: 9.5))
-                .foregroundStyle(palette.textSecondary)
-            LinearProgressBar(progress: percent / 100.0, tint: palette.quotaColor(for: percent), height: 4.5)
-            Text("\(Int(percent.rounded()))%")
-                .font(.system(size: 10, weight: .semibold))
+    private func aiCompactRow(summary: ProviderUsageSummary, highlight: Bool) -> some View {
+        let pillBlue = Color(red: 0.24, green: 0.52, blue: 0.96)
+        return HStack(spacing: 8) {
+            Text(summary.provider.displayName)
+                .font(.system(size: 12.5, weight: .semibold))
                 .foregroundStyle(palette.textPrimary)
-                .monospacedDigit()
-                .frame(width: 28, alignment: .trailing)
+                .lineLimit(1)
+
+            Spacer(minLength: 6)
+
+            QuotaWindowBadge(
+                label: "5h",
+                percent: summary.installed ? summary.fiveHour?.usedPercent : nil,
+                barColor: pillBlue,
+                height: 26
+            )
+            .frame(width: 82)
+
+            QuotaWindowBadge(
+                label: "周",
+                percent: summary.installed ? summary.weekly?.usedPercent : nil,
+                barColor: pillBlue,
+                height: 26
+            )
+            .frame(width: 82)
         }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(highlight ? palette.controlFill : .clear)
+        )
     }
 
     // MARK: - 2 列克制微光快捷控制胶囊（未开启纯中性银灰；已开启半透明微光底+细描边）

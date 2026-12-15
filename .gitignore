@@ -24,3 +24,7 @@ NotchHub.xcodeproj/xcuserdata/
 dist/
 *.dmg
 *.zip
+
+# Python
+__pycache__/
+*.pyc

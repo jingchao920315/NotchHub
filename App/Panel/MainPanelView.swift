@@ -7,6 +7,7 @@ import SystemKit
 
 struct MainPanelView: View {
     @Bindable var store: MetricsStore
+    @Bindable var updateManager: UpdateManager
     @Bindable var viewModel: PanelViewModel
     let onOpenSettings: () -> Void
     let onRequestLocation: () -> Void
@@ -35,6 +36,10 @@ struct MainPanelView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     if let warning = store.notchWarning, store.config.notchGuardEnabled {
                         notchWarningBanner(warning, palette: p)
+                    }
+
+                    if updateManager.hasVisibleUpdateBanner {
+                        updateBanner(palette: p)
                     }
 
                     if let err = store.lastActionError {
@@ -116,6 +121,13 @@ struct MainPanelView: View {
 
             Menu {
                 Button("立即刷新全部数据", action: store.refreshAllNow)
+                Button(updateManager.availableRelease.map { "发现新版本 v\($0.version) · 立即查看" } ?? "检查更新…") {
+                    if updateManager.availableRelease != nil {
+                        onOpenSettings()
+                    } else {
+                        updateManager.checkForUpdatesNow(manual: true)
+                    }
+                }
                 Button("打开设置…", action: onOpenSettings)
                 Divider()
                 Button("退出 NotchHub") { NSApp.terminate(nil) }
@@ -289,5 +301,113 @@ struct MainPanelView: View {
         .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(p.warning.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    @ViewBuilder
+    private func updateBanner(palette p: ResolvedPalette) -> some View {
+        switch updateManager.state {
+        case .available(let manifest):
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    Image(systemName: "arrow.down.circle.fill")
+                        .foregroundStyle(p.accent)
+                        .font(.system(size: 13))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("发现新版本 v\(manifest.version)")
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(p.textPrimary)
+                        Text(manifest.release_notes.isEmpty ? "已有可用更新，建议立即下载升级。" : manifest.release_notes)
+                            .font(.system(size: 10))
+                            .foregroundStyle(p.textSecondary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 4)
+                    Button("忽略") {
+                        updateManager.skipAvailableVersion()
+                    }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(p.textSecondary)
+
+                    Button("立即升级") {
+                        updateManager.downloadAndInstallLatest()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.mini)
+                }
+            }
+            .padding(9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(p.accent.opacity(0.13), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(p.accent.opacity(0.32), lineWidth: 0.8)
+            )
+
+        case .downloading(let manifest, let progress, let received, let total):
+            VStack(alignment: .leading, spacing: 5) {
+                HStack {
+                    Text("正在下载 v\(manifest.version)…")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(p.textPrimary)
+                    Spacer()
+                    Text("\(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true)) (\(Int((progress * 100).rounded()))%)")
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundStyle(p.textSecondary)
+                }
+                ProgressView(value: progress)
+                    .progressViewStyle(.linear)
+            }
+            .padding(9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(p.accent.opacity(0.11), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+        case .verifying(let manifest), .installing(let manifest):
+            HStack(spacing: 8) {
+                ProgressView()
+                    .controlSize(.small)
+                Text(updateManager.state == .verifying(manifest) ? "正在校验 SHA256 完整性…" : "正在覆盖安装并重启 v\(manifest.version)…")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(p.textPrimary)
+            }
+            .padding(9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(p.accent.opacity(0.11), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+        case .completedPrompt(let message):
+            HStack(spacing: 6) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(p.success)
+                Text(message)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(p.textPrimary)
+            }
+            .padding(9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(p.success.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+        case .failed(let message):
+            HStack(spacing: 8) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(p.danger)
+                    .font(.system(size: 11))
+                Text(message)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(p.danger)
+                    .lineLimit(2)
+                Spacer(minLength: 4)
+                Button("重试") {
+                    updateManager.downloadAndInstallLatest()
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.mini)
+            }
+            .padding(9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(p.danger.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+        default:
+            EmptyView()
+        }
     }
 }

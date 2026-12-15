@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
 VERSION="${1:-$(grep 'CFBundleShortVersionString' project.yml | sed -E 's/.*"([^"]+)".*/\1/' | head -n1)}"
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-1.0.0}"
 
 DIST_DIR="$ROOT_DIR/dist"
 DERIVED_DIR="$ROOT_DIR/.derived-release"
@@ -28,6 +28,25 @@ APP_PATH="$DERIVED_DIR/Build/Products/Release/NotchHub.app"
 if [[ ! -d "$APP_PATH" ]]; then
   echo "未找到 Release 构建产物: $APP_PATH" >&2
   exit 1
+fi
+
+# 标记该产物为正式发布构建，仅此类构建允许在用户授权后发送匿名活跃心跳
+/usr/libexec/PlistBuddy -c "Delete :NotchHubTelemetryProduction" "$APP_PATH/Contents/Info.plist" >/dev/null 2>&1 || true
+/usr/libexec/PlistBuddy -c "Add :NotchHubTelemetryProduction bool true" "$APP_PATH/Contents/Info.plist"
+
+SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+if [[ -n "$SIGN_IDENTITY" && "$SIGN_IDENTITY" != "-" ]]; then
+  echo "==> 使用固定签名证书重签（保障覆盖安装后免重复系统授权）: $SIGN_IDENTITY"
+  if [[ -d "$APP_PATH/Contents/PlugIns/NotchHubWidgets.appex" ]]; then
+    codesign --force --sign "$SIGN_IDENTITY" \
+      --entitlements "$ROOT_DIR/Widgets/NotchHubWidgets.entitlements" \
+      --timestamp=none \
+      "$APP_PATH/Contents/PlugIns/NotchHubWidgets.appex"
+  fi
+  codesign --force --sign "$SIGN_IDENTITY" --timestamp=none "$APP_PATH"
+else
+  # 修改 Info.plist 后需重新执行 ad-hoc 签名以保持密封有效
+  codesign --force --deep --sign - --timestamp=none "$APP_PATH"
 fi
 
 rm -rf "$DIST_DIR"

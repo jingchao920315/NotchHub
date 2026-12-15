@@ -2,6 +2,22 @@
 
 All notable changes to **NotchHub** will be documented in this file.
 
+## [1.0.0] - 2026-12-15
+
+### Added
+- **菜单栏 / 程序坞双栖显示与 Dock 实时图标**：支持「仅菜单栏」「仅程序坞」「两处同时」切换，释放刘海屏两侧菜单栏空间；原生程序坞 Squircle 图标随设备状态实时重绘，内置深/浅色跟随、异常角标、右键快捷操作与自动隐藏程序坞自适应下气泡箭头。
+- **macOS 原生桌面小组件（WidgetKit Extension）**：新增 4 款官方系统桌面小组件——**设备电量圆环 (2×2)**、**AI 额度看板 (2×2)**、**系统性能圆环 (2×2)** 与 **全能聚合看板 (4×2)**，支持桌面自由摆放并与系统原生小组件自动对齐、互斥让位，支持深度链接直达对应标签页。
+- **采样频率防呆与自动节能保护**：新增 4 档防呆预设（`准确优先`、`均衡模式`、`性能优先`、`省电优先`）与带合法范围约束的自定义模式（强制后台间隔不快于前台）；支持拔掉电源或开启低电量模式自动降频、后台关闭面板自动跳过进程扫描。
+- **版本更新判断与一键原子升级**：对接独立自托管服务 `https://notchhub.jclab.asia`，支持启动与定时自动检查更新、主面板新版本升级横幅、菜单栏/程序坞/设置页手动检查更新，以及应用内下载进度、SHA256 强制校验、原地替换升级并保留 `config.json`。
+- **隐私优先的匿名活跃统计**：参考 [Status Trio 隐私与遥测规范](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，首次启动引导明确可选且默认关闭、旧版升级用户自动保持关闭、Debug 构建禁止发送；服务端使用密钥 `HMAC-SHA256` 单向假名化 `install_id`、不落盘来源 IP、365 天自动清理日活记录，详见 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
+- **发布同步脚本**：新增 `scripts/publish-release.sh` 与独立 Python 3.11 + SQLite 后端 `server/notchhub_server.py`（仅保留最新一版安装包）。
+
+### Changed
+- **硬件仪表盘视觉升级**：CPU `P核/E核` 与 GPU `渲染器/分块器/共享显存` 升级为 **240° 开放弧形仪表盘 + 逐核心柱状图**。
+- **AI 额度视觉升级**：概览页、AI 额度页与桌面小组件统一采用带底边进度条的圆角胶囊徽章（`QuotaWindowBadge`）。
+- **蓝牙电量精度提升**：融合 IOKit 电源附件源（`IOPSCopyPowerSourcesByType`）、HID 外设电量与系统蓝牙报告，与系统「电池」小组件读数保持一致，支持 AirPods 左/右耳/充电盒独立电量。
+- **设置窗口体验重构**：采用无标题 38pt 固定顶栏、最左侧 `sidebar.left` 折叠按钮与内容区独立裁剪，消除滚动遮挡与重叠。
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

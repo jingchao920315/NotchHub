@@ -22,8 +22,46 @@ struct AppearanceAndStyleSettingsView: View {
             MenuBarPreviewBar(store: store)
 
             Form {
-                Section("菜单栏主图标样式") {
+                Section {
+                    Picker("实时图标显示位置", selection: $store.config.iconPlacement) {
+                        ForEach(DisplayPlacement.allCases) { place in
+                            Text(place.title).tag(place)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    HStack(spacing: 16) {
+                        let dockState = DockIconRenderer.state(from: store, systemIsDark: colorScheme == .dark)
+                        DockIconPreviewView(state: dockState, size: 64)
+                            .padding(8)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(Color.primary.opacity(0.06))
+                            )
+
+                        VStack(alignment: .leading, spacing: 10) {
+                            Picker("程序坞图标外观", selection: $store.config.dockAppearance) {
+                                ForEach(DockAppearanceMode.allCases) { mode in
+                                    Text(mode.title).tag(mode)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .disabled(!store.config.iconPlacement.showsInDock)
+
+                            Toggle("程序坞图标显示告警角标（AI ≥ 80% / 低电）", isOn: $store.config.dockShowBadge)
+                                .disabled(!store.config.iconPlacement.showsInDock)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                } header: {
+                    Text("显示位置与程序坞")
+                } footer: {
+                    Text("选择「仅程序坞」可完全释放刘海屏两侧菜单栏空间；右键程序坞图标即可随时打开工作台或切换常亮。")
+                }
+
+                Section("主图标样式（菜单栏与程序坞共用内核）") {
                     Toggle("显示菜单栏主图标", isOn: $store.config.showTrioIcon)
+                        .disabled(!store.config.iconPlacement.showsInMenuBar)
 
                     HStack(spacing: 10) {
                         ForEach(MenuBarStyle.allCases) { style in
@@ -112,6 +150,7 @@ struct AppearanceAndStyleSettingsView: View {
                 }
             }
             .formStyle(.grouped)
+            .clipped()
         }
     }
 

@@ -4,7 +4,7 @@
 
 # NotchHub
 
-**专为刘海屏 MacBook 打造的原生菜单栏状态聚合与 AI 编程额度工作台**
+**专为刘海屏 MacBook 打造的原生菜单栏 / 程序坞状态聚合、桌面小组件与 AI 编程额度工作台**
 
 [![macOS](https://img.shields.io/badge/macOS-14.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-6366F1?style=flat-square)](https://support.apple.com/116943)
@@ -16,7 +16,7 @@
 
 **简体中文** · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
-[界面预览](#screenshots) · [核心特性](#features) · [安装指南](#installation) · [常见问题](#faq) · [Star History](#star-history)
+[界面预览](#screenshots) · [核心特性](#features) · [安装与升级](#installation) · [常见问题](#faq) · [Star History](#star-history)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 ## 为什么做 NotchHub？
 
-带刘海的 MacBook 菜单栏空间寸土寸金，装几个常用工具图标就会被刘海遮挡。**NotchHub** 使用原生 **Swift 6 + SwiftUI + AppKit** 构建，零外部第三方包依赖，稳态驻留仅约 **0.2% CPU**，将高频系统状态、硬件遥测、系统快捷控制以及 **AI 编程工具 5 小时 / 周额度** 全部收纳进一个紧凑图标与 `424×620` 宽幅工作台。
+带刘海的 MacBook 菜单栏空间寸土寸金，装几个常用工具图标就会被刘海遮挡。**NotchHub** 使用原生 **Swift 6 + SwiftUI + AppKit + WidgetKit** 构建，零外部第三方包依赖，稳态驻留仅约 **0.2% CPU**，将高频系统状态、硬件遥测、官方桌面小组件、快捷控制以及 **AI 编程工具 5 小时 / 周额度** 全部收纳进可自由安放于 **菜单栏或程序坞** 的实时图标与 `424×620` 宽幅工作台，并支持在线检查更新与隐私优先的匿名活跃统计。
 
 ---
 
@@ -35,28 +35,33 @@
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/overview.png" width="380" alt="概览工作台" /><br/>
-      <sub><b>概览</b>：算力实时折线 · AI 额度条 · 2 列快捷控制与常亮定时</sub>
+      <sub><b>概览</b>：算力实时折线 · AI 额度胶囊进度条 · 快捷控制与常亮定时</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/performance.png" width="380" alt="性能饼图" /><br/>
-      <sub><b>性能</b>：CPU P/E 核与 GPU 饼状图 · 三段式内存结构 · 进程管理</sub>
+      <img src="docs/assets/performance.png" width="380" alt="性能 240° 弧形仪表盘" /><br/>
+      <sub><b>性能</b>：CPU P/E 核与 GPU 240° 弧形仪表盘 · 逐核柱图 · 进程排行</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/assets/ai-quota.png" width="380" alt="AI 额度详情" /><br/>
-      <sub><b>AI 额度</b>：5h / 周额度 · 耗尽预测 · 24 小时消耗柱状图</sub>
+      <sub><b>AI 额度</b>：5h / 周额度胶囊 · 耗尽预测 · 24 小时消耗柱状图</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/assets/devices.png" width="380" alt="设备与电源" /><br/>
-      <sub><b>设备</b>：电池功耗与健康 · Wi‑Fi / VPN · AirPods 三段电量与音频</sub>
+      <sub><b>设备</b>：电池功耗与健康 · Wi‑Fi / VPN · 多源蓝牙/AirPods 电量与音频</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
+  <img src="docs/assets/widgets-dock.png" width="780" alt="程序坞实时图标与 macOS 系统桌面小组件" /><br/>
+  <sub><b>桌面小组件与程序坞</b>：4 款官方 WidgetKit 桌面小组件（兼容系统原生长按/避让）+ 程序坞实时动态图标</sub>
+</p>
+
+<p align="center">
   <img src="docs/assets/settings.png" width="780" alt="原生 macOS 设置中心" /><br/>
-  <sub><b>设置中心</b>：顶部浅/深色菜单栏实时预览 · 3 种主图标画廊 · 5 套低饱和主题色盘</sub>
+  <sub><b>设置中心</b>：固定无遮挡顶栏 · 顶部浅/深色菜单栏实时预览 · 图标位置与主题定制</sub>
 </p>
 
 ---
@@ -64,74 +69,73 @@
 <a id="features"></a>
 ## 核心特性
 
-- **三种菜单栏主图标样式 + 自定义扩展条**
-  - **经典紧凑三合一**（默认）：顶部电量圆弧 + 中心 Wi‑Fi/耳机信号（夜间模式高对比配色）+ 底部音量微条。
-  - **现代胶囊**：圆角胶囊内含电量竖条、百分比、状态符号与 AI 额度指示圆点。
-  - **电量 + AI 双环**：外环实时系统电量，内环映射当前最高活跃 AI 工具的 5 小时额度。
-  - 支持自由编排多个扩展条（单行 / 双行 / 上大下小 / 上小下大）及 `{CPU 占用}` `{AGY 5h}` `{Codex 5h}` `{Claude 5h}` 等 23 种 Token，配置可导入/导出。
+- **菜单栏 & 程序坞双栖显示 + 自定义扩展条**
+  - 支持 **仅菜单栏 / 仅程序坞 / 两处同时** 三种显示模式，选「仅程序坞」即可彻底释放刘海屏两侧菜单栏空间。
+  - 原生程序坞 Squircle 实时图标（支持跟随系统 / 深色 / 浅色外观与异常告警角标），弹出面板智能适配顶部与底部（含自动隐藏程序坞）气泡箭头。
+  - 菜单栏主图标支持 **经典紧凑三合一**、**现代胶囊** 与 **电量 + AI 双环** 3 种内核，支持自由编排多个自定义扩展条（23 种系统/AI Token，JSON 导入/导出）。
+
+- **4 款 macOS 官方桌面小组件（WidgetKit Extension）**
+  - 提供 **设备电量圆环 (2×2)**、**AI 额度看板 (2×2)**、**系统性能圆环 (2×2)** 与 **全能聚合看板 (4×2)**。
+  - 与 macOS 原生「日历」「电池」等桌面小组件共享统一系统框架，支持拖动选中框、自动网格对齐与互斥避让，点击小组件可深度链接直达对应标签页。
 
 - **AI 编程工具 5h / 周额度与 Token 统计**
-  - 支持 **Antigravity**、**Codex CLI** 与 **Claude Code**。
-  - 实时追踪 **5 小时额度**、**周额度**、重置倒计时、最近 30 分钟消耗速率与预计耗尽时间、24 小时柱状分布以及按模型/项目费用估算。
-  - 采用零数组分配按字节流式扫描与文件 `mtime+size` 增量缓存，数百个会话日志冷扫描仅数秒完成。
+  - 本地零依赖追踪 **Antigravity**、**Codex CLI** 与 **Claude Code**，统一展示带底边进度条的 **5 小时额度**、**周额度**、重置倒计时、最近 30 分钟消耗速率与预计耗尽时间、24 小时柱状分布及按模型/项目费用估算。
 
-- **符合 macOS HIG 的 4 标签 Bento 工作台**
-  - **概览**：CPU/GPU 实时折线、内存与存储进度、AI 额度脉冲条、2 列快捷控制胶囊（内置 **屏幕常亮 30m / 1h / 2h / 一直** 定时条）。
-  - **性能**：CPU `P核 / E核` 实心饼状图、GPU `渲染器 / 分块器 / 共享显存` 实心饼状图、三段式内存结构条、60 秒「电老虎」高占用进程排行（悬停可一键退出/强退）。
-  - **AI 额度**：今日/本周汇总、三工具分段看板、24h 柱状图与模型分布。
-  - **设备**：电池电压/电流/温度/循环次数/健康度/系统功耗、Wi‑Fi 与 TUN/VPN 隧道状态、蓝牙与 AirPods 三段电量、双通道音频控制台。
-  - 支持 **钉住置顶（Pin）** 挂在副屏长期盯盘。
+- **240° 弧形硬件工作台 & 快捷系统控制**
+  - **性能**：CPU `P核/E核`（含逐核实时柱状图）与 GPU `渲染器/分块器/共享显存` 240° 开放弧形仪表盘、三段式内存结构条、60 秒「电老虎」高占用进程排行。
+  - **设备**：多源融合 IOKit 附件电源 + HID + 系统蓝牙报表（与系统自带蓝牙外设及 AirPods 左/右耳/充电盒电量一致）、Wi‑Fi/VPN、双通道 CoreAudio 与屏幕常亮（`30m` / `1h` / `2h` / `一直`）、合盖不睡等快捷开关。
 
-- **5 套 Linear / Raycast / Nord 低饱和主题色盘**
-  - 内置 **Linear 暮蓝**（默认）、**香槟暖金**、**鼠尾草绿**、**北欧冰蓝**、**极简石墨**，配合分层深曜石/瓷白毛玻璃表面，告别刺眼默认系统蓝。
+- **采样防呆节能保护、在线升级与隐私匿名统计**
+  - **采样防呆**：提供 **准确优先 / 均衡模式（推荐）/ 性能优先 / 省电优先** 四档策略与防呆自定义（自动禁止后台快于前台），拔掉电源或开启低电量模式自动降频，面板关闭时自动跳过全量进程扫描。
+  - **自动/手动检查更新 & 一键升级**：定期或手动检查 `https://notchhub.jclab.asia/v1/update/latest`，发现新版本时在面板顶部提示，支持实时进度下载、`SHA256` 校验并原地替换升级（完整保留现有 `config.json`）。
+  - **隐私优先匿名统计**：参照 [Status Trio 隐私遥测规范](https://github.com/lingyired/status-trio/blob/main/docs/privacy-telemetry.md)，**默认关闭**（首次安装提供显式开关，老版本升级自动关闭，Debug 构建屏蔽），服务端使用 `HMAC-SHA256` 单向假名化且不落盘 IP。详见 [隐私与遥测说明](docs/privacy-telemetry.md)。
 
-- **刘海防遮挡感知 & 智能告警**
-  - 自动检测 `NSScreen.auxiliaryTopRightArea` 剩余空间并在紧张时提醒；支持 CPU 高温、严重内存压力、磁盘低空间、蓝牙外设低电量及 AI 额度到达阈值 / 重置时的桌面通知。
+---
 
 ### AI 数据来源与隐私说明
 
-> **本地优先原则**：所有解析均在 **本机离线完成**，仅读取 `model`、`timestamp`、`usage`、`rate_limits` 等统计元数据，**绝不读取或保存任何对话正文与代码内容**。
+> **本地优先原则**：所有 AI 日志解析均在 **本机离线完成**，仅读取 `model`、`timestamp`、`usage`、`rate_limits` 等统计元数据，**绝不读取或保存任何对话正文与代码内容**。
 
 | 工具 | 本地数据路径 | 额度计算方式 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 会话块 + 滚动 7 天（Free / Pro / Ultra 估算） | 跳过 `transcript_full.jsonl` 与 `scratch/`，包含 Gemini / Claude 模型等值费用 |
-| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（读取 `rate_limits.primary/secondary`） | 自动拆分 `cached_input_tokens` 防止重复计入，忽略 `null` 空样本 |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 块本地估算（Pro / Max 5x / Max 20x） | 对流式同 `message.id` 保留最大 token 值；可选在设置中开启读取钥匙串调用 OAuth 官方接口（默认关闭） |
+| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 会话块 + 滚动 7 天（Free / Pro / Ultra 估算） | 跳过 `transcript_full.jsonl` 与 `scratch/`，含模型等值费用 |
+| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（读取 `rate_limits.primary/secondary`） | 自动拆分 `cached_input_tokens` 防止重复计入 |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 块本地估算（Pro / Max 5x / Max 20x） | 同 `message.id` 去重；官方 OAuth 接口默认关闭 |
 
 ---
 
 <a id="installation"></a>
-## 安装指南
+## 安装与升级指南
 
-### 方式一：直接下载 DMG 安装包（推荐）
+### 方式一：下载官方最新安装包（推荐）
 
-1. 前往 [**Releases 页面**](https://github.com/jingchao920315/NotchHub/releases) 下载最新的 `NotchHub-<version>-arm64.dmg`（或 `.zip`）。
-2. 双击打开 DMG，将 `NotchHub.app` 拖入 `Applications`（应用程序）文件夹。
+1. 下载最新 **`v1.0.0`** 安装包：
+   - **GitHub Releases**：前往 [**Releases 页面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下载 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）。
+   - **国内高速直链（仅存最新版）**：[`https://notchhub.jclab.asia/v1/update/download/latest`](https://notchhub.jclab.asia/v1/update/download/latest)（SHA256 清单见 [`/v1/update/latest`](https://notchhub.jclab.asia/v1/update/latest)）。
+2. 将 `NotchHub.app` 拖入 `Applications`（应用程序）文件夹。
 3. **首次运行放行（未公证开源软件说明）**：
-   本项目为开源免费自签应用（未购买 Apple 开发者公证证书）。如果首次打开提示“无法验证开发者”或“已损坏”，请在终端执行一次：
+   本项目为个人开源自签应用。若首次启动提示“无法验证开发者”或“已损坏”，在终端执行一次即可：
    ```bash
    xattr -cr /Applications/NotchHub.app
    open /Applications/NotchHub.app
    ```
    或在 **系统设置 → 隐私与安全性** 底部点击 **“仍要打开”**。
+4. **后续版本升级**：安装 `v1.0.0+` 后，可通过面板顶部更新横幅、右键菜单「检查更新…」或 **设置 → 监控、告警与通用 → 软件更新** 一键在线校验升级。
 
 ### 方式二：从源码编译与本地打包
 
 前置要求：macOS 14.0+ (`Apple Silicon arm64`)、Xcode 16+ / Swift 6+、[XcodeGen](https://github.com/yonaskolb/XcodeGen)。
 
 ```bash
-# 安装 XcodeGen（如尚未安装）
 brew install xcodegen
-
-# 克隆仓库
 git clone https://github.com/jingchao920315/NotchHub.git
 cd NotchHub
 
-# 运行核心单元测试
+# 运行全套单元测试
 cd Packages/NotchKit && swift test && cd ../..
 
-# 一键构建 Release 版 .app、.dmg 与 .zip（输出至 dist/）
-./scripts/build-release.sh
+# 一键构建 Release 版 .app（自动注入生产标并打包 DMG / ZIP / SHA256）
+./scripts/build-release.sh 1.0.0
 ```
 
 ---
@@ -146,11 +150,11 @@ cd Packages/NotchKit && swift test && cd ../..
 | `⌘,` | 工作台打开时 | 打开设置窗口 |
 | `Esc` | 工作台打开时 | 收起工作台（含置顶状态） |
 
-NotchHub 仅在你使用对应功能时向系统申请最小权限（全部可跳过）：
+NotchHub 仅在启用对应能力时向系统申请最小权限（全部可选）：
 - **定位权限**：仅用于读取当前连接的 Wi‑Fi SSID（macOS 14+ 系统限制）。
-- **蓝牙权限**：用于读取已配对蓝牙外设与耳机电量。
+- **蓝牙权限**：读取已配对蓝牙外设与 AirPods 耳机电量。
 - **自动化权限（System Events）**：仅在点击「深色模式」快捷开关时使用。
-- **管理员授权**：仅在主动点击「合盖不睡」「低电量/高电量模式」时通过系统标准弹窗调用 `pmset`。
+- **管理员授权**：仅在主动触发「合盖不睡」「低电量/高电量模式」时通过系统标准弹窗调用 `pmset`。
 
 ---
 
@@ -158,31 +162,39 @@ NotchHub 仅在你使用对应功能时向系统申请最小权限（全部可�
 
 ```mermaid
 flowchart LR
-    subgraph App["NotchHub.app（不沙盒 · SwiftUI + AppKit）"]
-        Bar["StatusItemController<br/>原生 NSImage 菜单栏渲染"]
-        Panel["PanelController<br/>424×620 四标签工作台 + Pin"]
-        Settings["SettingsView<br/>Grouped Form + 实时预览"]
+    subgraph App["NotchHub.app（SwiftUI + AppKit）"]
+        Bar["StatusItem & Dock<br/>菜单栏与程序坞双栖图标"]
+        Panel["PanelController<br/>自适应气泡工作台 + 升级横幅"]
+        Settings["SettingsView<br/>无标题顶栏 + 采样防呆设置"]
+        Ext["NotchHubWidgets.appex<br/>4 款官方 WidgetKit 桌面小组件"]
     end
     subgraph Kit["NotchKit（零第三方依赖 SPM）"]
-        Sys["SystemKit<br/>IOKit / CoreWLAN / CoreAudio / rusage"]
-        AI["AIUsageKit<br/>Antigravity / Codex / Claude 解析聚合"]
-        Core["CoreModel<br/>MetricsStore / ConfigStore / AlertEngine"]
+        Sys["SystemKit<br/>IOKit / CoreWLAN / CoreAudio"]
+        AI["AIUsageKit<br/>Antigravity / Codex / Claude 解析"]
+        Core["CoreModel<br/>MetricsStore / Telemetry / Updater"]
+        WShared["WidgetShared<br/>跨进程小组件快照与视图"]
     end
     Sys & AI --> Core --> Bar & Panel & Settings
+    Core --> WShared --> Ext
 ```
 
 ```text
 NotchHub/
-├── project.yml                         # XcodeGen 工程描述
-├── scripts/build-release.sh            # 一键编译 Release + 生成 DMG / ZIP / SHA256
-├── .github/workflows/                  # CI 与打 Tag 自动发布 Release 工作流
+├── project.yml                         # XcodeGen 工程与 WidgetKit 扩展描述
+├── scripts/
+│   ├── build-release.sh                # 一键构建 Release + DMG / ZIP / SHA256
+│   └── publish-release.sh              # 一键上传最新版安装包至更新服务端
+├── server/                             # 独立 Python 3.11 + SQLite 遥测与发版服务
 ├── App/
-│   ├── MenuBar/                        # 3 种菜单栏主图标与自定义 Token 实例绘制
-│   ├── Panel/                          # DesignSystem、PanelController 与 4 个 Bento 标签页
-│   ├── Settings/                       # 原生 macOS Grouped Form 设置页与实时预览条
-│   └── Support/                        # 全局热键（Carbon）与刘海空间感知
+│   ├── Dock/                           # 原生 Squircle 程序坞图标渲染与控制器
+│   ├── MenuBar/                        # 3 种菜单栏主图标与自定义 Token 实例
+│   ├── Panel/                          # DesignSystem、自适应气泡面板与 4 标签页
+│   ├── Settings/                       # 原生 Grouped Form 设置中心与小组件画廊
+│   ├── Widgets/                        # WidgetSyncController（原子快照同步）
+│   └── Support/                        # 全局热键、刘海检测与首次隐私引导
+├── Widgets/                            # macOS 系统桌面小组件扩展（WidgetKit）
 └── Packages/NotchKit/
-    ├── Sources/{SystemKit,AIUsageKit,CoreModel}/
+    ├── Sources/{SystemKit,AIUsageKit,CoreModel,WidgetShared}/
     └── Tests/{SystemKitTests,AIUsageKitTests,CoreModelTests}/
 ```
 
@@ -194,7 +206,7 @@ NotchHub/
 <details>
 <summary><b>首次打开提示“已损坏，无法打开”或“无法验证开发者”怎么办？</b></summary>
 <br/>
-NotchHub 为个人开源项目，目前使用本地 Ad-hoc 签名打包，尚未加入付费 Apple Developer 公证流程。下载解压或拖入 `/Applications` 后，在终端执行：
+NotchHub 为个人开源项目，尚未接入付费 Apple Developer 公证。下载解压或拖入 `/Applications` 后，在终端执行一次：
 
 ```bash
 xattr -cr /Applications/NotchHub.app
@@ -204,21 +216,27 @@ xattr -cr /Applications/NotchHub.app
 </details>
 
 <details>
-<summary><b>AI 额度统计会上传我的对话内容或源代码吗？</b></summary>
+<summary><b>如何在桌面添加 NotchHub 的官方桌面小组件？</b></summary>
 <br/>
-不会。所有解析均在本机离线运行，只提取会话日志中的时间戳、模型名称、Token 用量与 `rate_limits` 数值，绝不读取、保存或上传任何对话正文及代码片段。Claude Code 的 OAuth 官方额度开关默认关闭，仅在用户主动启用时才访问官方接口。
+安装运行 `NotchHub.app` 后，在 macOS 桌面空白处点击鼠标右键 → 选择 **「编辑小组件…」** → 搜索 `NotchHub`，即可将 **设备电量圆环**、**AI 额度看板**、**系统性能圆环** 或 **全能聚合看板** 拖放至桌面，并能与系统原生小组件自动对齐让位。
 </details>
 
 <details>
-<summary><b>为什么读取 Wi‑Fi 名称（SSID）会请求“定位”权限？</b></summary>
+<summary><b>匿名活跃统计会默认开启或上传我的隐私信息吗？</b></summary>
 <br/>
-自 macOS 14 (Sonoma) 起，Apple 出于隐私策略将 `CoreWLAN` 的 `SSID()` 与 `BSSID()` 纳入定位权限管控。如果拒绝授权，NotchHub 仍会正常显示网络连接状态与实时网速，仅隐藏具体 Wi‑Fi 名称。
+**不会。** 匿名统计默认处于关闭状态；老版本升级后也会保持关闭。开启后每 20 小时最多仅发送一次随机 UUID、版本、macOS 版本、架构、语言和图标位置，服务端采用 `HMAC-SHA256` 假名化且不落盘 IP。完整规范见 [docs/privacy-telemetry.md](docs/privacy-telemetry.md)。
+</details>
+
+<details>
+<summary><b>AI 额度统计会上传我的对话内容或源代码吗？</b></summary>
+<br/>
+不会。所有解析均在本机离线运行，只提取会话日志中的时间戳、模型名称、Token 用量与 `rate_limits` 数值，绝不读取、保存或上传任何对话正文及代码片段。
 </details>
 
 <details>
 <summary><b>是否支持 Intel 芯片 Mac 或旧版 macOS？</b></summary>
 <br/>
-当前预编译 Release 版本仅针对 **Apple Silicon (`arm64`)** 与 **macOS 14.0+** 构建（依赖 P/E 核心拓扑、Apple Silicon 功耗传感器与 SwiftUI 新特性）。Intel Mac 或旧版系统可自行参考 `project.yml` 调整部署目标测试编译。
+当前预编译 Release 版本仅针对 **Apple Silicon (`arm64`)** 与 **macOS 14.0+** 构建（依赖 P/E 核心拓扑、Apple Silicon 功耗传感器与桌面 WidgetKit 特性）。Intel Mac 或旧版系统可自行参考 `project.yml` 调整部署目标测试编译。
 </details>
 
 ---
@@ -228,6 +246,7 @@ xattr -cr /Applications/NotchHub.app
 欢迎提交 Issue 或 Pull Request 完善功能、修复问题或补充更多语言本地化文档：
 - 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
 - 更新日志：[CHANGELOG.md](CHANGELOG.md)
+- 隐私与遥测说明：[docs/privacy-telemetry.md](docs/privacy-telemetry.md)
 
 ---
 
@@ -248,6 +267,6 @@ xattr -cr /Applications/NotchHub.app
 
 - 本项目基于 [**Apache License 2.0**](LICENSE) 开源，附加声明见 [NOTICE](NOTICE)。
 - 灵感致谢：
-  - 状态栏图标多维聚合思路与多语言文档排版参考了开源项目 [Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）。
+  - 状态栏/程序坞双栖图标、匿名隐私遥测规范与多语言文档排版参考了开源项目 [Status Trio](https://github.com/lingyired/status-trio)（Apache-2.0）。
   - Claude Code 5 小时会话块切分启发自 [ccusage](https://github.com/ryoppippi/ccusage)。
   - 界面分层与低饱和配色参考了 Linear、Raycast 与 Nord 视觉规范。

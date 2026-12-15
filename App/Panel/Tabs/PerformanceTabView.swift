@@ -20,7 +20,16 @@ struct PerformanceTabView: View {
     }
 
     private var cpuSection: some View {
-        BentoCard(palette: palette, padding: 12) {
+        let cores = store.cpu.perCore
+        let eCount = min(store.cpu.eCoreCount, cores.count)
+        let eSlice = (eCount > 0 && !cores.isEmpty)
+            ? Array(cores.prefix(eCount))
+            : Array(repeating: store.cpu.eUsage, count: max(1, store.cpu.eCoreCount))
+        let pSlice = (eCount < cores.count && !cores.isEmpty)
+            ? Array(cores.dropFirst(eCount))
+            : Array(repeating: store.cpu.pUsage, count: max(1, store.cpu.pCoreCount))
+
+        return BentoCard(palette: palette, padding: 12) {
             HStack(alignment: .firstTextBaseline) {
                 Label("CPU 处理器", systemImage: "cpu")
                     .font(.system(size: 12, weight: .semibold))
@@ -36,14 +45,18 @@ struct PerformanceTabView: View {
             }
 
             HStack(spacing: 10) {
-                cpuPieCard(
+                cpuGaugeCard(
+                    badge: "P",
                     title: "性能核 (\(store.cpu.pCoreCount)P)",
                     usage: store.cpu.pUsage,
+                    coreValues: pSlice,
                     tint: palette.metricGPU
                 )
-                cpuPieCard(
+                cpuGaugeCard(
+                    badge: "E",
                     title: "能效核 (\(store.cpu.eCoreCount)E)",
                     usage: store.cpu.eUsage,
+                    coreValues: eSlice,
                     tint: palette.success
                 )
             }
@@ -61,20 +74,30 @@ struct PerformanceTabView: View {
         }
     }
 
-    private func cpuPieCard(title: String, usage: Double, tint: Color) -> some View {
+    private func cpuGaugeCard(badge: String, title: String, usage: Double, coreValues: [Double], tint: Color) -> some View {
         HStack(spacing: 10) {
-            PieChartView(progress: usage, tint: tint, palette: palette, size: 46)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(Int((usage * 100).rounded()))%")
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
-                    .foregroundStyle(palette.textPrimary)
-                    .monospacedDigit()
-                Text(title)
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(palette.textSecondary)
-                    .lineLimit(1)
+            ArcGaugeView(
+                progress: usage,
+                tint: tint,
+                palette: palette,
+                size: 46,
+                lineWidth: 4.8,
+                centerText: badge,
+                centerFontSize: 12.5
+            )
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("\(Int((usage * 100).rounded()))%")
+                        .font(.system(size: 15.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(palette.textPrimary)
+                        .monospacedDigit()
+                    Text(title)
+                        .font(.system(size: 10))
+                        .foregroundStyle(palette.textSecondary)
+                        .lineLimit(1)
+                }
+                MiniCoreBarsView(values: coreValues, tint: tint, palette: palette)
             }
-            Spacer(minLength: 0)
         }
         .padding(9)
         .background(palette.controlFill, in: RoundedRectangle(cornerRadius: 10))
@@ -82,7 +105,7 @@ struct PerformanceTabView: View {
 
     private var gpuSection: some View {
         let memRatio = store.memory.total > 0 ? (store.gpu.memoryInUse / store.memory.total) : 0
-        let memPieProgress = store.gpu.memoryInUse > 0 ? max(0.02, memRatio) : 0
+        let memArcProgress = store.gpu.memoryInUse > 0 ? max(0.04, memRatio) : 0
 
         return BentoCard(palette: palette, padding: 12) {
             HStack(alignment: .firstTextBaseline) {
@@ -97,40 +120,43 @@ struct PerformanceTabView: View {
             }
 
             HStack(spacing: 10) {
-                gpuPieCard(
+                gpuGaugeCard(
                     title: "渲染器",
                     value: "\(Int((store.gpu.renderer * 100).rounded()))%",
                     progress: store.gpu.renderer,
                     tint: palette.metricGPU
                 )
-                gpuPieCard(
+                gpuGaugeCard(
                     title: "分块器",
                     value: "\(Int((store.gpu.tiler * 100).rounded()))%",
                     progress: store.gpu.tiler,
                     tint: palette.accent
                 )
-                gpuPieCard(
+                gpuGaugeCard(
                     title: "共享显存",
-                    value: ByteFormat.size(store.gpu.memoryInUse, spaced: true),
-                    progress: memPieProgress,
+                    value: ByteFormat.size(store.gpu.memoryInUse),
+                    progress: memArcProgress,
                     tint: palette.metricRAM
                 )
             }
         }
     }
 
-    private func gpuPieCard(title: String, value: String, progress: Double, tint: Color) -> some View {
-        VStack(spacing: 6) {
-            PieChartView(progress: progress, tint: tint, palette: palette, size: 44)
-            VStack(spacing: 1) {
-                Text(value)
-                    .font(.system(size: 12.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(palette.textPrimary)
-                    .monospacedDigit()
-                Text(title)
-                    .font(.system(size: 10))
-                    .foregroundStyle(palette.textSecondary)
-            }
+    private func gpuGaugeCard(title: String, value: String, progress: Double, tint: Color) -> some View {
+        VStack(spacing: 2) {
+            ArcGaugeView(
+                progress: progress,
+                tint: tint,
+                palette: palette,
+                size: 56,
+                lineWidth: 5.2,
+                centerText: value,
+                centerFontSize: 12
+            )
+            Text(title)
+                .font(.system(size: 10.5, weight: .medium))
+                .foregroundStyle(palette.textSecondary)
+                .offset(y: -2)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)

@@ -89,13 +89,13 @@ struct DevicesTabView: View {
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(palette.textPrimary)
                 Spacer()
-                Toggle("", isOn: Binding(
-                    get: { store.connectivity.wifiPowered },
-                    set: { _ in store.toggleWiFi() }
-                ))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.mini)
+                AccentSwitchToggle(
+                    isOn: Binding(
+                        get: { store.connectivity.wifiPowered },
+                        set: { _ in store.toggleWiFi() }
+                    ),
+                    palette: palette
+                )
             }
 
             HStack {
@@ -138,13 +138,13 @@ struct DevicesTabView: View {
                 }
                 .buttonStyle(.plain)
 
-                Toggle("", isOn: Binding(
-                    get: { store.bluetooth.powered },
-                    set: { _ in store.toggleBluetooth() }
-                ))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.mini)
+                AccentSwitchToggle(
+                    isOn: Binding(
+                        get: { store.bluetooth.powered },
+                        set: { _ in store.toggleBluetooth() }
+                    ),
+                    palette: palette
+                )
             }
 
             if store.bluetooth.connected.isEmpty {

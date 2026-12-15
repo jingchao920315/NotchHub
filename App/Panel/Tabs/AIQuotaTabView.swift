@@ -3,6 +3,7 @@ import Charts
 import CoreModel
 import SwiftUI
 import SystemKit
+import WidgetShared
 
 // MARK: - 标签 3：AI 额度与消耗分析工作台
 
@@ -87,11 +88,13 @@ struct AIQuotaTabView: View {
                 }
             }
 
-            if let fh = s.fiveHour {
-                quotaRow(title: "5 小时窗口", window: fh)
-            }
-            if let wk = s.weekly {
-                quotaRow(title: "周额度窗口", window: wk)
+            HStack(spacing: 10) {
+                if let fh = s.fiveHour {
+                    quotaWindowCard(label: "5h", title: "5 小时窗口", window: fh)
+                }
+                if let wk = s.weekly {
+                    quotaWindowCard(label: "周", title: "周额度窗口", window: wk)
+                }
             }
 
             HStack {
@@ -110,30 +113,30 @@ struct AIQuotaTabView: View {
         }
     }
 
-    private func quotaRow(title: String, window: QuotaWindow) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                Text(title)
-                    .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(palette.textPrimary)
-                StatusBadge(
-                    text: window.source == .official ? "官方" : "估算",
-                    tint: window.source == .official ? palette.info : palette.textSecondary
-                )
+    private func quotaWindowCard(label: String, title: String, window: QuotaWindow) -> some View {
+        let pillBlue = Color(red: 0.24, green: 0.52, blue: 0.96)
+        return VStack(alignment: .leading, spacing: 5) {
+            QuotaWindowBadge(
+                label: label,
+                percent: window.usedPercent,
+                barColor: pillBlue,
+                height: 30
+            )
+            HStack(spacing: 4) {
+                Text(window.source == .official ? "官方" : "估算")
+                    .font(.system(size: 9.5, weight: .medium))
+                    .foregroundStyle(window.source == .official ? palette.info : palette.textMuted)
                 Spacer()
                 if let r = window.resetsAt, r.timeIntervalSinceNow > 0 {
                     Text("\(TimeFormat.compact(r.timeIntervalSinceNow))后重置")
-                        .font(.system(size: 10))
+                        .font(.system(size: 9.5))
                         .foregroundStyle(palette.textSecondary)
                         .monospacedDigit()
                 }
-                Text("\(Int(window.usedPercent.rounded()))%")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(palette.quotaColor(for: window.usedPercent))
-                    .monospacedDigit()
             }
-            LinearProgressBar(progress: window.usedPercent / 100.0, tint: palette.quotaColor(for: window.usedPercent), height: 6)
+            .padding(.horizontal, 2)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func hourlyChartCard(_ s: ProviderUsageSummary) -> some View {

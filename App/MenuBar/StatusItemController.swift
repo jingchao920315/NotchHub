@@ -7,15 +7,20 @@ import Observation
 @MainActor
 final class StatusItemController: NSObject {
     private let store: MetricsStore
+    private let updateManager: UpdateManager
     private var trioItem: NSStatusItem?
     private var instanceItems: [UUID: NSStatusItem] = [:]
     nonisolated(unsafe) private var themeObserver: NSObjectProtocol?
 
     var onTogglePanel: ((NSView?) -> Void)?
     var onOpenSettings: (() -> Void)?
+    var onOpenWidgetSettings: (() -> Void)?
+    var onOpenUpdateSettings: (() -> Void)?
+    var onSyncWidgets: (() -> Void)?
 
-    init(store: MetricsStore) {
+    init(store: MetricsStore, updateManager: UpdateManager) {
         self.store = store
+        self.updateManager = updateManager
         super.init()
         syncItems()
         observeStore()
@@ -64,8 +69,10 @@ final class StatusItemController: NSObject {
     }
 
     private func syncItems() {
+        let showInMenuBar = store.config.iconPlacement.showsInMenuBar
+
         // 1. 三合一图标
-        if store.config.showTrioIcon {
+        if showInMenuBar && store.config.showTrioIcon {
             if trioItem == nil {
                 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
                 item.autosaveName = "NotchHub.Trio"
@@ -78,7 +85,7 @@ final class StatusItemController: NSObject {
         }
 
         // 2. 自定义实例
-        let enabledInstances = store.config.instances.filter(\.enabled)
+        let enabledInstances = showInMenuBar ? store.config.instances.filter(\.enabled) : []
         let wantedIDs = Set(enabledInstances.map(\.id))
 
         for (id, item) in instanceItems where !wantedIDs.contains(id) {
@@ -148,6 +155,19 @@ final class StatusItemController: NSObject {
         refreshAI.target = self
         menu.addItem(refreshAI)
 
+        let syncWidgets = NSMenuItem(title: "刷新桌面小组件", action: #selector(menuSyncWidgets), keyEquivalent: "")
+        syncWidgets.target = self
+        menu.addItem(syncWidgets)
+
+        let widgetSettings = NSMenuItem(title: "桌面小组件指南与设置…", action: #selector(menuOpenWidgetSettings), keyEquivalent: "")
+        widgetSettings.target = self
+        menu.addItem(widgetSettings)
+
+        let updateTitle = updateManager.availableRelease.map { "发现新版本 v\($0.version) · 前往升级…" } ?? "检查更新…"
+        let checkUpdate = NSMenuItem(title: updateTitle, action: #selector(menuCheckUpdates), keyEquivalent: "")
+        checkUpdate.target = self
+        menu.addItem(checkUpdate)
+
         menu.addItem(.separator())
 
         let settingsItem = NSMenuItem(title: "设置…", action: #selector(menuOpenSettings), keyEquivalent: ",")
@@ -163,6 +183,12 @@ final class StatusItemController: NSObject {
 
     @objc private func menuTogglePanel() { onTogglePanel?(primaryAnchorButton()) }
     @objc private func menuRefreshAI() { store.refreshAIUsageNow() }
+    @objc private func menuSyncWidgets() { onSyncWidgets?() }
+    @objc private func menuOpenWidgetSettings() { onOpenWidgetSettings?() }
+    @objc private func menuCheckUpdates() {
+        updateManager.checkForUpdatesNow(manual: true)
+        onOpenUpdateSettings?()
+    }
     @objc private func menuOpenSettings() { onOpenSettings?() }
     @objc private func menuQuit() { NSApp.terminate(nil) }
 }

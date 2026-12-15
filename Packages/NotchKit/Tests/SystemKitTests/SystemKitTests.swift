@@ -37,6 +37,65 @@ import Foundation
         #expect(devices.first { $0.kind == .keyboard }?.connected == false)
     }
 
+    @Test func accessoryMergeAndGrouping() throws {
+        // 1. 模拟 SPBluetoothDataType 中的 BLE 鼠标（无电量字段）
+        let sp = [
+            BluetoothDevice(name: "MX Master 4", address: "D4:0A:11:CB:15:40", kind: .mouse, connected: true),
+        ]
+        // 2. 模拟 IOPSCopyPowerSourcesByType(4) 返回的鼠标电量 + AirPods L/R/Case + 独立键盘
+        let iopsDescriptions: [[String: Any]] = [
+            [
+                "Name": "MX Master 4",
+                "Accessory Category": "Mouse",
+                "Accessory Identifier": "9B5391E6-27FD-5AE2-5ED5-AE91BFCA1EA2",
+                "Current Capacity": 35,
+                "Max Capacity": 100,
+                "Low Warn Level": 20,
+                "Type": "Accessory Source",
+            ],
+            [
+                "Name": "AirPods Pro",
+                "Accessory Category": "Headphones",
+                "Group Identifier": "grp-pods",
+                "Part Identifier": "Left",
+                "Current Capacity": 90,
+                "Max Capacity": 100,
+                "Type": "Accessory Source",
+            ],
+            [
+                "Name": "AirPods Pro",
+                "Accessory Category": "Headphones",
+                "Group Identifier": "grp-pods",
+                "Part Identifier": "Right",
+                "Current Capacity": 85,
+                "Max Capacity": 100,
+                "Type": "Accessory Source",
+            ],
+            [
+                "Name": "AirPods Pro",
+                "Accessory Category": "Headphones",
+                "Group Identifier": "grp-pods",
+                "Part Identifier": "Case",
+                "Current Capacity": 60,
+                "Max Capacity": 100,
+                "Is Charging": true,
+                "Type": "Accessory Source",
+            ],
+        ]
+
+        let accessories = BluetoothSampler.parseIOPSAccessoryDescriptions(iopsDescriptions)
+        #expect(accessories.count == 2)
+
+        let merged = BluetoothSampler.merge(btDevices: sp, accessories: accessories)
+        #expect(merged.count == 2)
+
+        let mouse = try #require(merged.first { $0.name == "MX Master 4" })
+        #expect(mouse.batteryMain == 35 && mouse.lowWarnLevel == 20 && mouse.symbol == "computermouse.fill")
+
+        let pods = try #require(merged.first { $0.name == "AirPods Pro" })
+        #expect(pods.isAirPods && pods.batteryLeft == 90 && pods.batteryRight == 85 && pods.batteryCase == 60 && pods.isCharging)
+    }
+
     @Test func slidingWindow() {
         var w = SlidingWindow(window: 60)
         w.add(time: 0, values: [1: (0, 0), 2: (0, 0)])
@@ -78,7 +137,9 @@ import Foundation
         let n = net.sample()
         let w = ConnectivitySampler.sample()
         let a = AudioController.shared.snapshot()
+        let bt = BluetoothSampler.sample()
         let top = proc.sample()
+        let btDesc = bt.connected.map { "\($0.name)(\($0.symbol))=\($0.batteryMain.map(String.init) ?? "-")%" }.joined(separator: ", ")
         print("""
         [探测] CPU \(Int(c.total*100))% P\(c.pCoreCount)=\(Int(c.pUsage*100))% E\(c.eCoreCount)=\(Int(c.eUsage*100))%
         [探测] 内存 \(ByteFormat.size(m.used))/\(ByteFormat.size(m.total)) 压力 \(m.pressure)
@@ -89,7 +150,7 @@ import Foundation
         [探测] 网速 ↓\(ByteFormat.rateString(n.downPerSec)) ↑\(ByteFormat.rateString(n.upPerSec))
         [探测] Wi‑Fi 开 \(w.wifiPowered) 连 \(w.wifiConnected) SSID \(w.ssid ?? "nil") RSSI \(w.rssi) 主接口 \(w.primaryInterface ?? "-") VPN \(w.vpnInterface ?? "无")
         [探测] 音频 输出 \(a.output.name) \(Int(a.output.volume*100))% 蓝牙 \(a.output.isBluetooth) 输入 \(a.input.name) \(Int(a.input.volume*100))%
-        [探测] 蓝牙 开 \(BluetoothSampler.isPowered)
+        [探测] 蓝牙 开 \(bt.powered) 已连: \(btDesc)
         [探测] 夜览支持 \(SystemActions.nightShiftSupported) 当前 \(SystemActions.isNightShiftOn) 深色 \(SystemActions.isDarkMode)
         [探测] Top: \(top.prefix(5).map { "\($0.name) \(String(format: "%.1f", $0.cpuPercent))%" }.joined(separator: ", "))
         """)

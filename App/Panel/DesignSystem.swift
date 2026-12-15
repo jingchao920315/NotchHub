@@ -251,60 +251,122 @@ struct KeyValueRow: View {
     }
 }
 
-/// 实心扇形路径（从正上方 12 点顺时针绘制）
-struct PieSlice: Shape {
-    var progress: Double
-
-    var animatableData: Double {
-        get { progress }
-        set { progress = newValue }
-    }
-
-    func path(in rect: CGRect) -> Path {
-        let clamped = min(1.0, max(0.0, progress))
-        var path = Path()
-        guard clamped > 0 else { return path }
-        let center = CGPoint(x: rect.midX, y: rect.midY)
-        let radius = min(rect.width, rect.height) / 2
-        if clamped >= 0.999 {
-            path.addEllipse(in: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
-            return path
-        }
-        let start = Angle.degrees(-90)
-        let end = Angle.degrees(-90 + 360 * clamped)
-        path.move(to: center)
-        path.addArc(center: center, radius: radius, startAngle: start, endAngle: end, clockwise: false)
-        path.closeSubpath()
-        return path
-    }
-}
-
-/// 实心饼状图（圆底 + 渐变扇区 + 微边框）
-struct PieChartView: View {
+/// 240° 开放弧形微光仪表盘（替代生硬实心饼图，居中内嵌读数或标识）
+struct ArcGaugeView: View {
     let progress: Double
     let tint: Color
     let palette: ResolvedPalette
-    var size: CGFloat = 44
+    var size: CGFloat = 52
+    var lineWidth: CGFloat = 5.0
+    var centerText: String? = nil
+    var centerFontSize: CGFloat = 12
+
+    private let sweepFraction: Double = 240.0 / 360.0
 
     var body: some View {
+        let clamped = min(1.0, max(0.0, progress))
+        let visibleRatio = clamped > 0 ? max(0.04, clamped) : 0
+        let trackColor = palette.isDark ? Color.white.opacity(0.09) : Color.black.opacity(0.08)
+
         ZStack {
             Circle()
-                .fill(palette.controlFill)
-                .overlay(Circle().strokeBorder(palette.cardBorder, lineWidth: 0.75))
+                .trim(from: 0, to: sweepFraction)
+                .stroke(trackColor, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(150))
 
-            PieSlice(progress: progress)
-                .fill(
-                    LinearGradient(
-                        colors: [tint, tint.opacity(0.75)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+            if visibleRatio > 0 {
+                Circle()
+                    .trim(from: 0, to: sweepFraction * visibleRatio)
+                    .stroke(
+                        AngularGradient(
+                            gradient: Gradient(colors: [tint.opacity(0.75), tint]),
+                            center: .center,
+                            startAngle: .degrees(0),
+                            endAngle: .degrees(240)
+                        ),
+                        style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
                     )
-                )
-                .animation(.easeOut(duration: 0.25), value: progress)
+                    .rotationEffect(.degrees(150))
+                    .shadow(color: tint.opacity(palette.isDark ? 0.34 : 0.22), radius: 3.5)
+                    .animation(.easeOut(duration: 0.28), value: visibleRatio)
+            }
 
-            Circle()
-                .strokeBorder(palette.cardBorder, lineWidth: 0.6)
+            if let centerText {
+                Text(centerText)
+                    .font(.system(size: centerFontSize, weight: .bold, design: .rounded))
+                    .foregroundStyle(palette.textPrimary)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .padding(.horizontal, lineWidth + 3)
+            }
         }
         .frame(width: size, height: size)
+    }
+}
+
+/// Apple Silicon 分核实时微柱图（直观呈现 P / E 核调度负载）
+struct MiniCoreBarsView: View {
+    let values: [Double]
+    let tint: Color
+    let palette: ResolvedPalette
+
+    var body: some View {
+        let track = palette.isDark ? Color.white.opacity(0.08) : Color.black.opacity(0.07)
+        HStack(alignment: .bottom, spacing: 2.5) {
+            ForEach(Array(values.enumerated()), id: \.offset) { _, val in
+                let clamped = min(1.0, max(0.08, val))
+                GeometryReader { geo in
+                    ZStack(alignment: .bottom) {
+                        Capsule(style: .continuous)
+                            .fill(track)
+                        Capsule(style: .continuous)
+                            .fill(
+                                LinearGradient(
+                                    colors: [tint, tint.opacity(0.65)],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            )
+                            .frame(height: max(2.5, geo.size.height * clamped))
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .frame(height: 14)
+        .animation(.easeOut(duration: 0.25), value: values)
+    }
+}
+
+/// 主题色自定义开关（解决 nonactivatingPanel 下系统 Switch 变成灰色的问题，开启底色与「已接电源」主题色保持一致）
+struct AccentSwitchToggle: View {
+    @Binding var isOn: Bool
+    let palette: ResolvedPalette
+
+    var body: some View {
+        Button {
+            withAnimation(.spring(response: 0.22, dampingFraction: 0.82)) {
+                isOn.toggle()
+            }
+        } label: {
+            ZStack(alignment: isOn ? .trailing : .leading) {
+                Capsule(style: .continuous)
+                    .fill(isOn ? palette.accent : palette.controlFill)
+                    .overlay(
+                        Capsule(style: .continuous)
+                            .strokeBorder(isOn ? palette.accent.opacity(0.65) : palette.cardBorder, lineWidth: 0.85)
+                    )
+
+                Circle()
+                    .fill(.white)
+                    .frame(width: 14, height: 14)
+                    .shadow(color: .black.opacity(0.24), radius: 1.5, y: 0.8)
+                    .padding(2)
+            }
+            .frame(width: 34, height: 18)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
