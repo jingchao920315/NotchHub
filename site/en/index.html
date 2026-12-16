@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NotchHub — Menu bar, Dock and AI quota workbench for notched MacBooks</title>
+<meta name="description" content="NotchHub is a native Swift 6 macOS menu bar utility: a live indicator on the menu bar or in the Dock, four real WidgetKit desktop widgets, 240° arc hardware gauges, and Antigravity / Codex / Claude 5-hour and weekly quotas." />
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="../assets/privacy-icon.png" type="image/png" />
+<link rel="canonical" href="https://notchhub.jclab.asia/en/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://notchhub.jclab.asia/" />
+<link rel="alternate" hreflang="en" href="https://notchhub.jclab.asia/en/" />
+<link rel="stylesheet" href="../assets/site.css" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="NotchHub — the status workbench for notched MacBooks" />
+<meta property="og:description" content="Menu bar, Dock, native desktop widgets and AI coding quotas in one place. Native Swift 6, about 0.2% idle CPU." />
+<meta property="og:url" content="https://notchhub.jclab.asia/en/" />
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/en/">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="nhg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#818CF8" />
+            <stop offset="1" stop-color="#34D399" />
+          </linearGradient>
+        </defs>
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2.6" />
+        <path d="M16 5.5a10.5 10.5 0 0 1 9.09 15.75" fill="none" stroke="url(#nhg)" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="12.6" y="12.6" width="6.8" height="6.8" rx="2" fill="currentColor" fill-opacity=".9" />
+      </svg>
+      <span>NotchHub</span>
+    </a>
+
+    <div class="links">
+      <a href="#dock">Placement</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#ai">AI quota</a>
+      <a href="#sampling">Energy</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+    </div>
+
+    <div class="nav-tools">
+      <a class="icon-btn" href="/" aria-label="简体中文" title="简体中文">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21M12 3C9.5 5.6 8.2 8.7 8.2 12S9.5 18.4 12 21"/></svg>
+      </a>
+      <button class="icon-btn tt" data-theme-toggle data-mode="system" type="button">
+        <svg class="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4" width="19" height="13" rx="2.2"/><path d="M8.5 20.5h7"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4a8.5 8.5 0 1 0 9.5 9.5z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/jingchao920315/NotchHub" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.9c.51.1.7-.22.7-.44v-1.7c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.56 2.4 1.11 2.98.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.14-4.65-5.06 0-1.12.4-2.03 1.05-2.75-.1-.26-.46-1.3.1-2.71 0 0 .86-.27 2.82 1.05a9.7 9.7 0 0 1 5.14 0c1.96-1.32 2.82-1.05 2.82-1.05.56 1.41.2 2.45.1 2.71.65.72 1.05 1.63 1.05 2.75 0 3.93-2.38 4.8-4.66 5.05.37.32.7.94.7 1.9v2.82c0 .22.19.55.71.44A10.2 10.2 0 0 0 12 1.8z"/></svg>
+      </a>
+      <a class="btn small" href="https://github.com/jingchao920315/NotchHub/releases/latest">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow">macOS 14+ · Apple Silicon · Apache-2.0</p>
+        <h1>Everything the menu bar<br /><span>could not hold.</span></h1>
+        <p class="lede">
+          NotchHub folds CPU, memory, throughput, battery, Bluetooth accessories and AI coding quotas into a 424×620 Bento workbench.
+          The live indicator lives on the menu bar, in the Dock, or both — the space beside the notch is yours again.
+        </p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/jingchao920315/NotchHub/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download v1.0.0
+          </a>
+          <a class="btn ghost" href="https://github.com/jingchao920315/NotchHub">View source</a>
+        </div>
+        <p class="meta">
+          <span>Free · open source · Apache-2.0</span><i>·</i>
+          <span>~0.2% idle CPU</span><i>·</i>
+          <a href="#install">Other ways to install</a>
+        </p>
+      </div>
+
+      <div>
+        <div class="mock reveal">
+          <p class="mock-label"><span>Menu bar</span><span>Classic compact</span></p>
+          <div class="menubar">
+            <span aria-hidden="true"></span>
+            <span class="mb-items"><b>Finder</b><span>File</span><span>Edit</span><span>View</span></span>
+            <span class="notch" aria-hidden="true"></span>
+            <span class="mb-right">
+              <span class="trio" aria-hidden="true">
+                <span class="arc"></span>
+                <span class="glyph">◍</span>
+                <span class="vol"></span>
+              </span>
+              <span>10:57</span>
+            </span>
+          </div>
+
+          <div style="height:8px"></div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="logo">◆</span>
+              <span>
+                <span class="title">NotchHub</span>
+                <span class="sub2" style="display:block">Apple M4 Pro</span>
+              </span>
+              <span class="spacer"></span>
+              <span class="dot">⟳</span>
+              <span class="dot">⚙</span>
+            </div>
+            <div class="tabs">
+              <span class="on">Overview</span><span>Performance</span><span>AI quota</span><span>Devices</span>
+            </div>
+            <div class="panel-body">
+              <div class="stat-row">
+                <div class="stat">
+                  <div class="k"><span>CPU</span><span>48°C</span></div>
+                  <div class="v">23<small>%</small></div>
+                  <div class="cores">
+                    <i style="height:40%"></i><i style="height:62%"></i><i style="height:35%"></i><i style="height:78%"></i>
+                    <i style="height:52%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:44%"></i>
+                    <i style="height:58%"></i><i style="height:36%"></i><i style="height:72%"></i><i style="height:48%"></i>
+                  </div>
+                </div>
+                <div class="stat">
+                  <div class="k"><span>Memory</span><span>48 GB</span></div>
+                  <div class="v">28<small>GB</small></div>
+                  <div class="cores">
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quota">
+                <div class="qbadge">
+                  <div class="row"><span class="qk">Antigravity · 5h</span><span class="qv">30%</span></div>
+                  <div class="qbar"><i style="width:30%"></i></div>
+                </div>
+                <div class="qbadge">
+                  <div class="row"><span class="qk">Codex · week</span><span class="qv">16%</span></div>
+                  <div class="qbar"><i style="width:16%"></i></div>
+                </div>
+              </div>
+
+              <div class="quick">
+                <span class="on"><b>☀</b>Awake</span>
+                <span><b>⌘</b>Dark</span>
+                <span><b>🔒</b>Lock</span>
+                <span><b>♪</b>Mute</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:10px"></div>
+          <div class="dock">
+            <span class="app"></span>
+            <span class="app squircle" aria-hidden="true">
+              <span class="trio" style="transform:scale(.85)">
+                <span class="arc"></span><span class="glyph">◍</span><span class="vol"></span>
+              </span>
+            </span>
+            <span class="app"></span>
+            <span class="app"></span>
+            <span class="app"></span>
+          </div>
+          <p class="mock-label" style="margin:10px 0 0"><span>Dock · live redraw</span><span>Right-click menu</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dock">
+      <p class="eyebrow reveal">Placement</p>
+      <h2 class="reveal">Menu bar, Dock, <span>or both.</span></h2>
+      <p class="sub reveal">
+        Choose Dock only and both sides of the notch are free again. Choose both and the menu bar shows the numbers while the Dock gives you a target to click.
+        The Dock icon is a real squircle, redrawn as state changes, with a full right-click menu.
+      </p>
+
+      <div class="grid reveal">
+        <div>
+          <p class="num">01</p>
+          <h3>Menu bar only</h3>
+          <p>The classic trio: battery arc on top, Wi‑Fi or headphone glyph in the middle, a volume bar at the bottom.</p>
+        </div>
+        <div>
+          <p class="num">02</p>
+          <h3>Dock only</h3>
+          <p>Nothing beside the notch at all. The Dock icon follows system appearance or stays dark or light, with an AI alert badge.</p>
+        </div>
+        <div>
+          <p class="num">03</p>
+          <h3>Both</h3>
+          <p>The menu bar for glancing, the Dock for clicking. One kernel, two entrances, always the same state.</p>
+        </div>
+      </div>
+
+      <div class="split reveal" style="margin-top:38px">
+        <div>
+          <ul>
+            <li><b>Three icon kernels</b>　Classic compact, modern capsule, and battery + AI dual ring.</li>
+            <li><b>Custom strips</b>　23 system and AI tokens, four layouts, JSON import and export.</li>
+            <li><b>Adaptive popover</b>　A tail on top when anchored to the menu bar, on the bottom from the Dock — correct even with an auto-hidden Dock.</li>
+            <li><b>Right-click anywhere</b>　Open the workbench, toggle keep-awake, refresh widgets or check for updates.</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <p class="mock-label"><span>Icon kernel</span><span>Pick one</span></p>
+          <div style="display:grid;gap:10px">
+            <div class="gauge-card" style="justify-content:space-between">
+              <span style="display:flex;align-items:center;gap:10px">
+                <span class="trio"><span class="arc"></span><span class="glyph">◍</span><span class="vol"></span></span>
+                <span class="gauge-meta"><span class="n" style="font-size:12.5px">Classic compact</span><span class="t" style="display:block">Arc + glyph + volume</span></span>
+              </span>
+              <span style="font-size:11px;color:var(--mock-ink2)">Current</span>
+            </div>
+            <div class="gauge-card" style="justify-content:space-between">
+              <span style="display:flex;align-items:center;gap:10px">
+                <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:99px;background:var(--mock);border:1px solid var(--line);font-size:9.5px;font-weight:700">
+                  <span style="display:inline-block;width:3px;height:11px;border-radius:2px;background:var(--accent)"></span>
+                  80<span style="color:var(--mock-ink2);font-weight:500"> · </span>◍
+                </span>
+                <span class="gauge-meta"><span class="n" style="font-size:12.5px">Modern capsule</span><span class="t" style="display:block">Bar + percent + AI dot</span></span>
+              </span>
+            </div>
+            <div class="gauge-card" style="justify-content:space-between">
+              <span style="display:flex;align-items:center;gap:10px">
+                <span class="gauge" style="--p:80;width:30px;height:30px;--c:var(--emerald)"><b style="font-size:8px">80</b></span>
+                <span class="gauge" style="--p:30;width:30px;height:30px;margin-left:-20px"><b style="font-size:8px">30</b></span>
+                <span class="gauge-meta"><span class="n" style="font-size:12.5px">Dual ring</span><span class="t" style="display:block">Battery outside · 5h quota inside</span></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="widgets">
+      <p class="eyebrow reveal">Desktop widgets</p>
+      <h2 class="reveal">System widgets, <span>not floating windows.</span></h2>
+      <p class="sub reveal">
+        Four widgets ship as a WidgetKit extension, so they sit on the desktop beside Calendar and Batteries: system selection outlines, snapping, and repulsion included.
+        Click one to jump straight to the matching tab.
+      </p>
+
+      <div class="split reveal">
+        <div class="mock" style="padding:16px">
+          <p class="mock-label"><span>Desktop</span><span>2×2 / 4×2</span></p>
+          <div class="widgets">
+            <div class="widget">
+              <div class="wtitle"><b>Devices</b><span>· 2×2</span></div>
+              <div class="rings">
+                <div class="ring-cell"><span class="ring" style="--p:80;--c:var(--emerald)"><b>80</b></span><span>MacBook</span></div>
+                <div class="ring-cell"><span class="ring" style="--p:35;--c:var(--emerald)"><b>35</b></span><span>Mouse</span></div>
+                <div class="ring-cell"><span class="ring" style="--p:62;--c:var(--accent)"><b>62</b></span><span>AirPods</span></div>
+                <div class="ring-cell"><span class="ring" style="--p:48;--c:var(--accent)"><b>48</b></span><span>Case</span></div>
+              </div>
+            </div>
+
+            <div class="widget">
+              <div class="wtitle"><b>AI quota</b><span>· 2×2</span></div>
+              <div class="wq">
+                <div class="qrow"><span>Antigravity</span>
+                  <span class="pills"><span class="pill"><span>5h</span><b>30%</b><i style="width:30%"></i></span><span class="pill"><span>wk</span><b>22%</b><i style="width:22%"></i></span></span>
+                </div>
+                <div class="qrow"><span>Codex</span>
+                  <span class="pills"><span class="pill"><span>5h</span><b>16%</b><i style="width:16%"></i></span><span class="pill"><span>wk</span><b>9%</b><i style="width:9%"></i></span></span>
+                </div>
+                <div class="qrow"><span>Claude</span>
+                  <span class="pills"><span class="pill"><span>5h</span><b>0%</b><i style="width:0%"></i></span><span class="pill"><span>wk</span><b>0%</b><i style="width:0%"></i></span></span>
+                </div>
+              </div>
+              <div class="wtitle" style="margin-top:auto"><span>Today</span><b style="margin-left:auto">$2.33</b></div>
+            </div>
+
+            <div class="widget wide" style="display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-content:start">
+              <div style="display:grid;gap:8px">
+                <div class="wtitle"><b>All in one</b><span>· 4×2</span></div>
+                <div class="stat-row">
+                  <div class="stat" style="padding:7px 8px"><div class="k"><span>CPU</span><span>48°</span></div><div class="v" style="font-size:16px">23<small>%</small></div></div>
+                  <div class="stat" style="padding:7px 8px"><div class="k"><span>RAM</span><span>48G</span></div><div class="v" style="font-size:16px">28<small>G</small></div></div>
+                </div>
+                <div class="wtitle" style="margin-top:2px"><span>Keep awake</span><span class="switch" style="width:26px;height:15px;margin-left:auto"></span></div>
+              </div>
+              <div style="display:grid;gap:6px">
+                <div class="qbadge"><div class="row"><span class="qk">AGY 5h</span><span class="qv">30%</span></div><div class="qbar"><i style="width:30%"></i></div></div>
+                <div class="qbadge"><div class="row"><span class="qk">Codex wk</span><span class="qv">9%</span></div><div class="qbar"><i style="width:9%"></i></div></div>
+                <div class="qbadge"><div class="row"><span class="qk">Net ↓</span><span class="qv">3.4<small style="font-weight:600;color:var(--mock-ink2)"> KB/s</small></span></div><div class="qbar"><i style="width:12%"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <ul>
+            <li><b>Device rings 2×2</b>　MacBook plus Bluetooth accessories, in the same minimal ring style as Batteries.</li>
+            <li><b>AI quota 2×2</b>　5-hour and weekly windows for Antigravity, Codex and Claude.</li>
+            <li><b>System rings 2×2</b>　CPU, GPU, memory and SoC temperature at a glance.</li>
+            <li><b>All-in-one board 4×2</b>　Hardware, quotas and a one-tap keep-awake toggle.</li>
+          </ul>
+          <p class="meta" style="margin-top:16px">Right-click the desktop → Edit Widgets → search NotchHub.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <p class="eyebrow reveal">AI quota</p>
+      <h2 class="reveal">Five hours and a week, <span>in one glance.</span></h2>
+      <p class="sub reveal">
+        NotchHub reads session logs for Antigravity, Codex CLI and Claude Code locally, and takes only timestamps, model names, token counts and <code>rate_limits</code>.
+        No prompt bodies, no source code, nothing uploaded.
+      </p>
+
+      <div class="split reveal">
+        <div>
+          <ul>
+            <li><b>Two windows</b>　The 5-hour session block and a rolling 7 days, with reset countdowns down to the minute.</li>
+            <li><b>Visible burn rate</b>　Spend over the last 30 minutes, projected exhaustion, and a 24-hour distribution.</li>
+            <li><b>Honest cost</b>　Equivalent spend per model and project, for today and this week.</li>
+            <li><b>Fast</b>　Zero-allocation byte scanning with mtime/size caching; hundreds of sessions in seconds.</li>
+          </ul>
+          <p class="meta" style="margin-top:16px">Codex reads official <code>rate_limits</code>. Claude can optionally use the official OAuth quota endpoint — off by default.</p>
+        </div>
+
+        <div class="mock">
+          <p class="mock-label"><span>AI quota · detail</span><span>Today</span></p>
+          <div style="display:grid;gap:9px">
+            <div class="qbadge" style="padding:10px 11px 12px">
+              <div class="row" style="margin-bottom:6px"><span class="qk" style="font-size:10.5px;font-weight:650;color:var(--mock-ink)">Antigravity</span><span class="qv" style="font-size:11px">9.55M · $2.33</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">5h</span><span class="qv">30%</span></div><div class="qbar"><i style="width:30%"></i></div></div>
+                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">Week</span><span class="qv">22%</span></div><div class="qbar"><i style="width:22%"></i></div></div>
+              </div>
+            </div>
+            <div class="qbadge" style="padding:10px 11px 12px">
+              <div class="row" style="margin-bottom:6px"><span class="qk" style="font-size:10.5px;font-weight:650;color:var(--mock-ink)">Codex CLI</span><span class="qv" style="font-size:11px">Official</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">5h</span><span class="qv">16%</span></div><div class="qbar"><i style="width:16%"></i></div></div>
+                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">Week</span><span class="qv">9%</span></div><div class="qbar"><i style="width:9%"></i></div></div>
+              </div>
+            </div>
+            <div class="gauge-card" style="align-items:flex-end;gap:2px;padding:10px 11px 8px;min-height:74px">
+              <span style="display:flex;align-items:flex-end;gap:3px;height:52px;width:100%">
+                <i style="flex:1;height:18%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:32%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:26%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:48%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:62%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:40%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:74%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:56%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:88%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:66%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:100%;background:var(--accent);border-radius:2px"></i>
+                <i style="flex:1;height:72%;background:var(--accent);border-radius:2px"></i>
+              </span>
+            </div>
+            <p class="mock-label" style="margin:0"><span>24 hours</span><span>Last 12 samples</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="performance">
+      <p class="eyebrow reveal">Hardware telemetry</p>
+      <h2 class="reveal">Arc gauges, <span>and per-core bars.</span></h2>
+      <p class="sub reveal">
+        CPU performance and efficiency cores, GPU renderer and tiler, all drawn as 240° open arcs — easier to read a small difference than from a solid pie.
+        Below them, every core has its own live bar.
+      </p>
+
+      <div class="split reveal">
+        <div class="mock">
+          <p class="mock-label"><span>Performance</span><span>Live</span></p>
+          <div class="gauges" style="margin-bottom:9px">
+            <div class="gauge-card">
+              <span class="gauge" style="--p:22;--c:var(--cyan)"><b>22%</b></span>
+              <span class="gauge-meta"><span class="t">P-cores · 10P</span><span class="n">22%</span></span>
+            </div>
+            <div class="gauge-card">
+              <span class="gauge" style="--p:61;--c:var(--emerald)"><b>61%</b></span>
+              <span class="gauge-meta"><span class="t">E-cores · 4E</span><span class="n">61%</span></span>
+            </div>
+          </div>
+          <div class="stat" style="margin-bottom:9px">
+            <div class="k"><span>Per core</span><span>14 logical</span></div>
+            <div class="cores" style="height:26px;margin-top:8px">
+              <i style="height:44%"></i><i style="height:72%"></i><i style="height:38%"></i><i style="height:88%"></i>
+              <i style="height:56%"></i><i style="height:30%"></i><i style="height:64%"></i><i style="height:50%"></i>
+              <i style="height:78%"></i><i style="height:34%"></i><i style="height:60%"></i><i style="height:42%"></i>
+              <i style="height:70%"></i><i style="height:26%"></i>
+            </div>
+          </div>
+          <div class="gauges">
+            <div class="gauge-card">
+              <span class="gauge" style="--p:68;--c:var(--accent)"><b>68%</b></span>
+              <span class="gauge-meta"><span class="t">GPU renderer</span><span class="n">65%</span></span>
+            </div>
+            <div class="gauge-card">
+              <span class="gauge" style="--p:27;--c:var(--accent)"><b>27%</b></span>
+              <span class="gauge-meta"><span class="t">Tiler</span><span class="n">27%</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <ul>
+            <li><b>CPU</b>　Separate P/E arc gauges, per-core bars, and a user/system/idle breakdown.</li>
+            <li><b>GPU</b>　Renderer, tiler and shared memory — real numbers on Apple Silicon.</li>
+            <li><b>Memory and storage</b>　A three-segment memory bar, disk throughput and free space.</li>
+            <li><b>Energy hogs</b>　The heaviest processes over a 60-second window, hover to quit or force quit.</li>
+            <li><b>Temperature and power</b>　PMU / NAND sensors, system power draw and battery health.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sampling">
+      <p class="eyebrow reveal">Sampling</p>
+      <h2 class="reveal">It knows <span>when to slow down.</span></h2>
+      <p class="sub reveal">
+        You never have to guess an interval. Four presets state their real cadence and power posture, and the app enforces the rule that background sampling is never faster than the foreground.
+        On battery or in Low Power Mode it steps down a level and skips the background process scan.
+      </p>
+
+      <div class="profiles reveal" style="margin-bottom:14px">
+        <div class="profile">
+          <span class="pt">Accurate <span class="tag">Live</span></span>
+          <span class="pd">For chasing load spikes or throughput.</span>
+          <span class="ps">Front 0.5s · Back 1s</span>
+        </div>
+        <div class="profile" data-on="1">
+          <span class="pt">Balanced <span class="tag">Recommended</span></span>
+          <span class="pd">The everyday default.</span>
+          <span class="ps">Front 1s · Back 2s</span>
+        </div>
+        <div class="profile">
+          <span class="pt">Performance <span class="tag">Quiet</span></span>
+          <span class="pd">Barely there while you build or play.</span>
+          <span class="ps">Front 1.5s · Back 4s</span>
+        </div>
+        <div class="profile">
+          <span class="pt">Power saver <span class="tag">Endurance</span></span>
+          <span class="pd">Fewer wakeups, longer battery.</span>
+          <span class="ps">Front 2s · Back 6s</span>
+        </div>
+      </div>
+
+      <div class="split reveal">
+        <div>
+          <ul>
+            <li><b>Foolproof</b>　Background is never faster than foreground; custom values get corrected with a hint.</li>
+            <li><b>Battery aware</b>　Unplug and it steps down one level; plug back in and it restores.</li>
+            <li><b>Low Power Mode</b>　Drops straight to the power saver cadence, AI refresh included.</li>
+            <li><b>Cheaper in the background</b>　No process scan while the panel is closed, and timers carry a coalescing window.</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <p class="mock-label"><span>Effective now</span><span>On battery</span></p>
+          <div style="display:grid;gap:9px">
+            <div class="gauge-card" style="justify-content:space-between">
+              <span class="gauge-meta"><span class="t">Front</span><span class="n">1.5s</span></span>
+              <span class="gauge-meta" style="text-align:right"><span class="t">Back</span><span class="n">4.0s</span></span>
+              <span class="gauge-meta" style="text-align:right"><span class="t">BT</span><span class="n">45s</span></span>
+            </div>
+            <div class="privacy-card" style="border-color:color-mix(in srgb, var(--emerald) 32%, var(--line));background:color-mix(in srgb, var(--emerald) 8%, var(--mock))">
+              <span style="font-size:14px;color:var(--emerald);line-height:1.4">🍃</span>
+              <span>
+                <span class="pt2" style="font-size:12px">On battery — stepped down to reduce wakeups</span>
+                <span class="pd2">Restores to Balanced automatically when power is connected.</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="update">
+      <p class="eyebrow reveal">Updates</p>
+      <h2 class="reveal">A new version, <span>one button.</span></h2>
+      <p class="sub reveal">
+        When an update exists, the panel and the settings toolbar light up with an accent button. While downloading it shows live progress and speed.
+        The package is checked against its SHA256 before the app is replaced in place — your settings survive.
+      </p>
+
+      <div class="split reveal">
+        <div class="mock">
+          <p class="mock-label"><span>Settings · toolbar</span><span>Update available</span></p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span class="update-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+              Update v1.0.0
+            </span>
+            <span style="font-size:11px;color:var(--mock-ink2)">Accent button · starts the download</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="capsule" style="--w:87%"><span class="fill"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+              <span>Downloading... 87% · 3.5 MB/s</span>
+            </span>
+          </div>
+          <p class="mock-label" style="margin:12px 0 0"><span>In progress</span><span>Live rate</span></p>
+        </div>
+        <div>
+          <ul>
+            <li><b>Automatic and manual</b>　A quiet check at launch, or ask from the menu bar, Dock menu or settings.</li>
+            <li><b>Skip this version</b>　Hide the banner now; a later manual check still finds it.</li>
+            <li><b>Integrity first</b>　The SHA256 must match, or the file is deleted and the update refused.</li>
+            <li><b>In place</b>　Replaces <code>/Applications/NotchHub.app</code> and relaunches; <code>config.json</code> stays intact.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <p class="eyebrow reveal">Privacy</p>
+      <h2 class="reveal">Data stays local. <span>Statistics are optional.</span></h2>
+      <p class="sub reveal">
+        All hardware telemetry and AI log parsing happen locally. No conversation bodies, source code, accounts or Wi‑Fi passwords are read.
+        The anonymous heartbeat carries only a random install ID, versions, OS version, language and icon placement — and one switch turns it off, immediately.
+      </p>
+
+      <div class="split reveal">
+        <div>
+          <ul>
+            <li><b>Local by default</b>　Location only for the optional Wi‑Fi name; Bluetooth and Automation on demand.</li>
+            <li><b>Anonymous heartbeat</b>　At most once per 20 hours, 2.5-second timeout, never blocks launch.</li>
+            <li><b>Pseudonymous server side</b>　Only an HMAC-SHA256 pseudonym is stored: no IPs on disk, daily rows pruned after 365 days.</li>
+            <li><b>Non-release builds never send</b>　Local Debug builds and binaries without the production marker are blocked.</li>
+          </ul>
+          <p class="meta" style="margin-top:16px">
+            <a href="https://github.com/jingchao920315/NotchHub/blob/main/docs/privacy-telemetry.md">Read the full telemetry and privacy notes →</a>
+          </p>
+        </div>
+
+        <div class="mock">
+          <p class="mock-label"><span>First launch · guide</span><span>Change any time</span></p>
+          <div class="privacy-card">
+            <img src="../assets/privacy-icon.png" alt="" />
+            <span>
+              <span class="pt2">Anonymous usage statistics (optional · on by default)</span>
+              <span class="pd2">In release builds only, at most one heartbeat every 20 hours: a random install UUID, versions, macOS version, architecture, language and icon placement. Never your name, account, Wi‑Fi, AI conversations or clicks. Pseudonymized server side, no IPs stored.</span>
+            </span>
+            <span class="switch" aria-hidden="true"></span>
+          </div>
+          <div style="display:grid;gap:7px;margin-top:10px">
+            <div class="gauge-card" style="justify-content:space-between">
+              <span class="gauge-meta"><span class="t">Build</span><span class="n" style="font-size:11.5px">Release</span></span>
+              <span style="font-size:10px;color:var(--emerald)">Eligible</span>
+            </div>
+            <div class="gauge-card" style="justify-content:space-between">
+              <span class="gauge-meta"><span class="t">Last heartbeat</span><span class="n" style="font-size:11.5px">Today 10:26</span></span>
+              <span style="font-size:10px;color:var(--mock-ink2)">20h throttle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <p class="eyebrow reveal">Install</p>
+      <h2 class="reveal">One DMG, <span>or two commands.</span></h2>
+      <p class="sub reveal">
+        Prebuilt releases target Apple Silicon and macOS 14.0 or later. The project is self-signed, not notarized by Apple, so the first launch needs one clearance.
+      </p>
+
+      <div class="split reveal" style="align-items:start">
+        <div>
+          <ol class="steps">
+            <li><b>Download</b>　Grab <code>NotchHub-1.0.0-arm64.dmg</code> from <a href="https://github.com/jingchao920315/NotchHub/releases/latest">GitHub Releases</a>.</li>
+            <li><b>Drag it in</b>　Open the DMG and move <code>NotchHub.app</code> to <code>Applications</code>.</li>
+            <li><b>Clear the first launch</b>　Run the command below, or click “Open Anyway” in System Settings → Privacy &amp; Security.</li>
+            <li><b>Updates from then on</b>　From 1.0.0 onward, checking and installing happen inside the app.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="install">
+            <code>xattr -cr /Applications/NotchHub.app</code>
+            <button class="copy" type="button" data-copy="xattr -cr /Applications/NotchHub.app">Copy</button>
+          </div>
+          <p class="meta" style="margin:10px 0 22px">Removes the download quarantine flag once.</p>
+
+          <pre><span class="c"># Build from source (Xcode 16+ and XcodeGen)</span>
+git clone https://github.com/jingchao920315/NotchHub.git
+cd NotchHub
+cd Packages/NotchKit &amp;&amp; swift test &amp;&amp; cd ../..
+
+<span class="c"># Produces Release .app / .dmg / .zip in dist/</span>
+./scripts/build-release.sh 1.0.0</pre>
+          <p class="meta" style="margin-top:12px">No third-party runtime dependencies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2.6" />
+        <path d="M16 5.5a10.5 10.5 0 0 1 9.09 15.75" fill="none" stroke="url(#nhg)" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="12.6" y="12.6" width="6.8" height="6.8" rx="2" fill="currentColor" fill-opacity=".9" />
+      </svg>
+      <h2>Give the sides of the notch <span>back to what matters.</span></h2>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Free, open source, native. Apple Silicon and macOS 14.0 or later.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/jingchao920315/NotchHub/releases/latest">Download v1.0.0</a>
+        <a class="btn ghost" href="https://github.com/jingchao920315/NotchHub">View on GitHub</a>
+      </div>
+      <div class="plats">
+        <div><b>macOS</b><span>14.0+</span><span>Apple Silicon</span><span>arm64</span></div>
+        <div><b>Build</b><span>Xcode 16+</span><span>Swift 6</span><span>SwiftUI + AppKit</span></div>
+        <div><b>License</b><span>Apache-2.0</span><span>No analytics SDK</span><span>No runtime deps</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/jingchao920315/NotchHub">GitHub</a>
+      <a href="https://github.com/jingchao920315/NotchHub/releases">Releases</a>
+      <a href="https://github.com/jingchao920315/NotchHub/blob/main/README.en.md">Docs</a>
+      <a href="https://github.com/jingchao920315/NotchHub/blob/main/docs/privacy-telemetry.md">Privacy</a>
+      <a href="https://github.com/jingchao920315/NotchHub/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="/">简体中文</a>
+    </div>
+    <div class="legal">
+      <span>© 2026 NotchHub · Apache-2.0</span>
+      <span>Not affiliated with Apple Inc. MacBook and macOS are trademarks of Apple Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
