@@ -6,7 +6,7 @@
 <title>NotchHub — 刘海屏 MacBook 的菜单栏、程序坞与 AI 额度工作台</title>
 <meta name="description" content="NotchHub 是原生 Swift 6 打造的 macOS 菜单栏工具：实时图标可放菜单栏或程序坞，4 款系统级桌面小组件，240° 弧形硬件仪表盘，以及 Antigravity / Codex / Claude 的 5 小时与周额度。" />
 <meta name="theme-color" content="#0b0b0c" />
-<link rel="icon" href="assets/privacy-icon.png" type="image/png" />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
 <link rel="canonical" href="https://notchhub.jclab.asia/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://notchhub.jclab.asia/" />
 <link rel="alternate" hreflang="en" href="https://notchhub.jclab.asia/en/" />
@@ -21,17 +21,7 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <defs>
-          <linearGradient id="nhg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#818CF8" />
-            <stop offset="1" stop-color="#34D399" />
-          </linearGradient>
-        </defs>
-        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2.6" />
-        <path d="M16 5.5a10.5 10.5 0 0 1 9.09 15.75" fill="none" stroke="url(#nhg)" stroke-width="2.6" stroke-linecap="round" />
-        <rect x="12.6" y="12.6" width="6.8" height="6.8" rx="2" fill="currentColor" fill-opacity=".9" />
-      </svg>
+      <img src="assets/app-icon.png" alt="" />
       <span>NotchHub</span>
     </a>
 
@@ -39,6 +29,7 @@
       <a href="#dock">图标位置</a>
       <a href="#widgets">桌面小组件</a>
       <a href="#ai">AI 额度</a>
+      <a href="#performance">硬件遥测</a>
       <a href="#sampling">节能</a>
       <a href="#privacy">隐私</a>
       <a href="#install">安装</a>
@@ -56,7 +47,7 @@
       <a class="icon-btn" href="https://github.com/jingchao920315/NotchHub" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.9c.51.1.7-.22.7-.44v-1.7c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.56 2.4 1.11 2.98.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.14-4.65-5.06 0-1.12.4-2.03 1.05-2.75-.1-.26-.46-1.3.1-2.71 0 0 .86-.27 2.82 1.05a9.7 9.7 0 0 1 5.14 0c1.96-1.32 2.82-1.05 2.82-1.05.56 1.41.2 2.45.1 2.71.65.72 1.05 1.63 1.05 2.75 0 3.93-2.38 4.8-4.66 5.05.37.32.7.94.7 1.9v2.82c0 .22.19.55.71.44A10.2 10.2 0 0 0 12 1.8z"/></svg>
       </a>
-      <a class="btn small" href="https://github.com/jingchao920315/NotchHub/releases/latest">下载</a>
+      <a class="btn small" href="https://github.com/jingchao920315/NotchHub/releases/latest">下载最新版</a>
     </div>
   </div>
 </nav>
@@ -76,7 +67,7 @@
         <div class="cta">
           <a class="btn" href="https://github.com/jingchao920315/NotchHub/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-            下载 v1.0.0
+            下载最新版
           </a>
           <a class="btn ghost" href="https://github.com/jingchao920315/NotchHub">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.9c.51.1.7-.22.7-.44v-1.7c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.56 2.4 1.11 2.98.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.14-4.65-5.06 0-1.12.4-2.03 1.05-2.75-.1-.26-.46-1.3.1-2.71 0 0 .86-.27 2.82 1.05a9.7 9.7 0 0 1 5.14 0c1.96-1.32 2.82-1.05 2.82-1.05.56 1.41.2 2.45.1 2.71.65.72 1.05 1.63 1.05 2.75 0 3.93-2.38 4.8-4.66 5.05.37.32.7.94.7 1.9v2.82c0 .22.19.55.71.44A10.2 10.2 0 0 0 12 1.8z"/></svg>
@@ -91,103 +82,21 @@
       </div>
 
       <div>
-        <div class="mock reveal">
-          <p class="mock-label"><span>菜单栏</span><span>经典紧凑 · 三合一内核</span></p>
-          <div class="menubar">
-            <span aria-hidden="true"></span>
-            <span class="mb-items"><b>访达</b><span>文件</span><span>编辑</span><span>显示</span></span>
-            <span class="notch" aria-hidden="true"></span>
-            <span class="mb-right">
-              <span class="trio" aria-hidden="true">
-                <span class="arc"></span>
-                <span class="glyph">◍</span>
-                <span class="vol"></span>
-              </span>
-              <span>10:57</span>
-            </span>
+        <div class="media-card reveal">
+          <div class="media-cap">
+            <span><b>概览工作台</b> · 实机截图</span>
+            <span class="zoom-hint">点击放大</span>
           </div>
-
-          <div style="height:8px"></div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <span class="logo">◆</span>
-              <span>
-                <span class="title">NotchHub</span>
-                <span class="sub2" style="display:block">Apple M4 Pro</span>
-              </span>
-              <span class="spacer"></span>
-              <span class="dot">⟳</span>
-              <span class="dot">⚙</span>
-            </div>
-            <div class="tabs">
-              <span class="on">概览</span><span>性能</span><span>AI 额度</span><span>设备</span>
-            </div>
-            <div class="panel-body">
-              <div class="stat-row">
-                <div class="stat">
-                  <div class="k"><span>CPU</span><span>48°C</span></div>
-                  <div class="v">23<small>%</small></div>
-                  <div class="cores">
-                    <i style="height:40%"></i><i style="height:62%"></i><i style="height:35%"></i><i style="height:78%"></i>
-                    <i style="height:52%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:44%"></i>
-                    <i style="height:58%"></i><i style="height:36%"></i><i style="height:72%"></i><i style="height:48%"></i>
-                  </div>
-                </div>
-                <div class="stat">
-                  <div class="k"><span>内存</span><span>48 GB</span></div>
-                  <div class="v">28<small>GB</small></div>
-                  <div class="cores">
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                    <i style="height:70%;background:var(--cyan)"></i><i style="height:70%;background:var(--cyan)"></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="quota">
-                <div class="qbadge">
-                  <div class="row"><span class="qk">Antigravity · 5h</span><span class="qv">30%</span></div>
-                  <div class="qbar"><i style="width:30%"></i></div>
-                </div>
-                <div class="qbadge">
-                  <div class="row"><span class="qk">Codex · 周</span><span class="qv">16%</span></div>
-                  <div class="qbar"><i style="width:16%"></i></div>
-                </div>
-              </div>
-
-              <div class="quick">
-                <span class="on"><b>☀</b>常亮</span>
-                <span><b>⌘</b>深色</span>
-                <span><b>🔒</b>锁屏</span>
-                <span><b>♪</b>静音</span>
-              </div>
-            </div>
+          <div class="media-body portrait">
+            <img src="assets/shots/overview.webp" alt="NotchHub 概览工作台实机截图" data-zoom />
           </div>
-
-          <div style="height:10px"></div>
-          <div class="dock">
-            <span class="app"></span>
-            <span class="app squircle" aria-hidden="true">
-              <span class="trio" style="transform:scale(.85)">
-                <span class="arc"></span><span class="glyph">◍</span><span class="vol"></span>
-              </span>
-            </span>
-            <span class="app"></span>
-            <span class="app"></span>
-            <span class="app"></span>
-          </div>
-          <p class="mock-label" style="margin:10px 0 0"><span>程序坞 · 实时重绘</span><span>右键即开</span></p>
         </div>
       </div>
     </section>
 
     <!-- 图标位置 -->
     <section id="dock">
-      <p class="eyebrow reveal">图标位置</p>
+      <p class="eyebrow reveal">图标位置与外观</p>
       <h2 class="reveal">菜单栏、程序坞，<span>或两处同时。</span></h2>
       <p class="sub reveal">
         选「仅程序坞」，刘海两侧就彻底空出来了；选「两处同时」，菜单栏看指标、程序坞做入口。
@@ -221,34 +130,13 @@
             <li><b>右键即菜单</b>　打开工作台、切常亮、刷新小组件、检查更新，都不用先去点图标。</li>
           </ul>
         </div>
-        <div class="mock">
-          <p class="mock-label"><span>图标内核</span><span>三选一</span></p>
-          <div style="display:grid;gap:10px">
-            <div class="gauge-card" style="justify-content:space-between">
-              <span style="display:flex;align-items:center;gap:10px">
-                <span class="trio"><span class="arc"></span><span class="glyph">◍</span><span class="vol"></span></span>
-                <span class="gauge-meta"><span class="n" style="font-size:12.5px">经典紧凑</span><span class="t" style="display:block">圆弧电量 + 信号 + 音量</span></span>
-              </span>
-              <span class="profile" style="padding:0;border:0;background:none;font-size:11px;color:var(--mock-ink2)">当前</span>
-            </div>
-
-            <div class="gauge-card" style="justify-content:space-between">
-              <span style="display:flex;align-items:center;gap:10px">
-                <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:99px;background:var(--mock);border:1px solid var(--line);font-size:9.5px;font-weight:700">
-                  <span style="display:inline-block;width:3px;height:11px;border-radius:2px;background:var(--accent)"></span>
-                  80<span style="color:var(--mock-ink2);font-weight:500"> · </span>◍
-                </span>
-                <span class="gauge-meta"><span class="n" style="font-size:12.5px">现代胶囊</span><span class="t" style="display:block">电量条 + 百分比 + AI 指示点</span></span>
-              </span>
-            </div>
-
-            <div class="gauge-card" style="justify-content:space-between">
-              <span style="display:flex;align-items:center;gap:10px">
-                <span class="gauge" style="--p:80;width:30px;height:30px;--c:var(--emerald)"><b style="font-size:8px">80</b></span>
-                <span class="gauge" style="--p:30;width:30px;height:30px;margin-left:-20px"><b style="font-size:8px">30</b></span>
-                <span class="gauge-meta"><span class="n" style="font-size:12.5px">电量 + AI 双环</span><span class="t" style="display:block">外环系统电量 · 内环最高 5h 额度</span></span>
-              </span>
-            </div>
+        <div class="media-card">
+          <div class="media-cap">
+            <span><b>设置中心</b> · 外观与菜单栏实时预览</span>
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="media-body bleed">
+            <img src="assets/shots/settings.webp" alt="NotchHub 原生 macOS 设置中心截图" data-zoom />
           </div>
         </div>
       </div>
@@ -264,62 +152,13 @@
       </p>
 
       <div class="split reveal">
-        <div class="mock" style="padding:16px">
-          <p class="mock-label"><span>桌面</span><span>2×2 / 4×2</span></p>
-          <div class="widgets">
-            <div class="widget">
-              <div class="wtitle"><b>设备电量</b><span>· 2×2</span></div>
-              <div class="rings">
-                <div class="ring-cell">
-                  <span class="ring" style="--p:80;--c:var(--emerald)"><b>80</b></span>
-                  <span>MacBook</span>
-                </div>
-                <div class="ring-cell">
-                  <span class="ring" style="--p:35;--c:var(--emerald)"><b>35</b></span>
-                  <span>MX Master 4</span>
-                </div>
-                <div class="ring-cell">
-                  <span class="ring" style="--p:62;--c:var(--accent)"><b>62</b></span>
-                  <span>AirPods</span>
-                </div>
-                <div class="ring-cell">
-                  <span class="ring" style="--p:48;--c:var(--accent)"><b>48</b></span>
-                  <span>充电盒</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="widget">
-              <div class="wtitle"><b>AI 额度</b><span>· 2×2</span></div>
-              <div class="wq">
-                <div class="qrow"><span>Antigravity</span>
-                  <span class="pills"><span class="pill"><span>5h</span><b>30%</b><i style="width:30%"></i></span><span class="pill"><span>周</span><b>22%</b><i style="width:22%"></i></span></span>
-                </div>
-                <div class="qrow"><span>Codex</span>
-                  <span class="pills"><span class="pill"><span>5h</span><b>16%</b><i style="width:16%"></i></span><span class="pill"><span>周</span><b>9%</b><i style="width:9%"></i></span></span>
-                </div>
-                <div class="qrow"><span>Claude</span>
-                  <span class="pills"><span class="pill"><span>5h</span><b>0%</b><i style="width:0%"></i></span><span class="pill"><span>周</span><b>0%</b><i style="width:0%"></i></span></span>
-                </div>
-              </div>
-              <div class="wtitle" style="margin-top:auto"><span>今日</span><b style="margin-left:auto">$2.33</b></div>
-            </div>
-
-            <div class="widget wide" style="display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-content:start">
-              <div style="display:grid;gap:8px">
-                <div class="wtitle"><b>全能聚合</b><span>· 4×2</span></div>
-                <div class="stat-row">
-                  <div class="stat" style="padding:7px 8px"><div class="k"><span>CPU</span><span>48°</span></div><div class="v" style="font-size:16px">23<small>%</small></div></div>
-                  <div class="stat" style="padding:7px 8px"><div class="k"><span>内存</span><span>48G</span></div><div class="v" style="font-size:16px">28<small>G</small></div></div>
-                </div>
-                <div class="wtitle" style="margin-top:2px"><span>屏幕常亮</span><span class="switch" style="width:26px;height:15px;margin-left:auto"></span></div>
-              </div>
-              <div style="display:grid;gap:6px">
-                <div class="qbadge"><div class="row"><span class="qk">AGY 5h</span><span class="qv">30%</span></div><div class="qbar"><i style="width:30%"></i></div></div>
-                <div class="qbadge"><div class="row"><span class="qk">Codex 周</span><span class="qv">9%</span></div><div class="qbar"><i style="width:9%"></i></div></div>
-                <div class="qbadge"><div class="row"><span class="qk">网速 ↓</span><span class="qv">3.4<small style="font-weight:600;color:var(--mock-ink2)"> KB/s</small></span></div><div class="qbar"><i style="width:12%"></i></div></div>
-              </div>
-            </div>
+        <div class="media-card">
+          <div class="media-cap">
+            <span><b>桌面小组件与程序坞</b> · WidgetKit</span>
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="media-body bleed">
+            <img src="assets/shots/widgets-dock.webp" alt="NotchHub 桌面小组件与程序坞实时图标截图" data-zoom />
           </div>
         </div>
 
@@ -355,97 +194,50 @@
           <p class="meta" style="margin-top:16px">Codex 直接读官方 <code>rate_limits</code>；Claude 可选开启官方 OAuth 额度接口（默认关闭）。</p>
         </div>
 
-        <div class="mock">
-          <p class="mock-label"><span>AI 额度 · 详情</span><span>今日</span></p>
-          <div style="display:grid;gap:9px">
-            <div class="qbadge" style="padding:10px 11px 12px">
-              <div class="row" style="margin-bottom:6px"><span class="qk" style="font-size:10.5px;font-weight:650;color:var(--mock-ink)">Antigravity</span><span class="qv" style="font-size:11px">今日 9.55M · $2.33</span></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">5h</span><span class="qv">30%</span></div><div class="qbar"><i style="width:30%"></i></div></div>
-                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">周</span><span class="qv">22%</span></div><div class="qbar"><i style="width:22%"></i></div></div>
-              </div>
-            </div>
-
-            <div class="qbadge" style="padding:10px 11px 12px">
-              <div class="row" style="margin-bottom:6px"><span class="qk" style="font-size:10.5px;font-weight:650;color:var(--mock-ink)">Codex CLI</span><span class="qv" style="font-size:11px">官方值</span></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">5h</span><span class="qv">16%</span></div><div class="qbar"><i style="width:16%"></i></div></div>
-                <div class="qbadge" style="padding:6px 7px 8px;background:var(--mock)"><div class="row"><span class="qk">周</span><span class="qv">9%</span></div><div class="qbar"><i style="width:9%"></i></div></div>
-              </div>
-            </div>
-
-            <div class="gauge-card" style="align-items:flex-end;gap:2px;padding:10px 11px 8px;min-height:74px">
-              <span style="display:flex;align-items:flex-end;gap:3px;height:52px;width:100%">
-                <i style="flex:1;height:18%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:32%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:26%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:48%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:62%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:40%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:74%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:56%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:88%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:66%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:100%;background:var(--accent);border-radius:2px"></i>
-                <i style="flex:1;height:72%;background:var(--accent);border-radius:2px"></i>
-              </span>
-            </div>
-            <p class="mock-label" style="margin:0"><span>24 小时用量</span><span>最近 12 个采样</span></p>
+        <div class="media-card">
+          <div class="media-cap">
+            <span><b>AI 额度标签页</b> · 实机截图</span>
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="media-body portrait">
+            <img src="assets/shots/ai-quota.webp" alt="NotchHub AI 额度标签页实机截图" data-zoom />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 性能 -->
+    <!-- 性能与设备 -->
     <section id="performance">
-      <p class="eyebrow reveal">硬件遥测</p>
-      <h2 class="reveal">弧形仪表盘，<span>和逐核柱图。</span></h2>
+      <p class="eyebrow reveal">硬件遥测与设备控制</p>
+      <h2 class="reveal">240° 弧形仪表盘，<span>与设备控制台。</span></h2>
       <p class="sub reveal">
-        CPU 的 P 核与 E 核、GPU 的渲染器与分块器，都用 240° 开放式弧线表示——比实心饼图更容易读出「差一点点」的差别。
-        底下还有每一颗核心的实时柱高。
+        CPU 的 P 核与 E 核、GPU 的渲染器与分块器，都用 240° 开放式弧线与逐核柱图呈现；切到「设备」标签页，还能总览电池功耗、Wi‑Fi / VPN、多源蓝牙与 AirPods 电量。
       </p>
 
       <div class="split reveal">
-        <div class="mock">
-          <p class="mock-label"><span>性能</span><span>实时</span></p>
-          <div class="gauges" style="margin-bottom:9px">
-            <div class="gauge-card">
-              <span class="gauge" style="--p:22;--c:var(--cyan)"><b>22%</b></span>
-              <span class="gauge-meta"><span class="t">性能核 · 10P</span><span class="n">22%</span></span>
+        <div class="media-card" data-media-group="perf-dev">
+          <div class="media-cap">
+            <div class="media-tabs" role="tablist" aria-label="视图切换">
+              <button class="media-tab on" type="button" role="tab" aria-selected="true" data-media-tab="perf">性能 · 240° 弧形表</button>
+              <button class="media-tab" type="button" role="tab" aria-selected="false" data-media-tab="dev">设备 · 电源与蓝牙</button>
             </div>
-            <div class="gauge-card">
-              <span class="gauge" style="--p:61;--c:var(--emerald)"><b>61%</b></span>
-              <span class="gauge-meta"><span class="t">能效核 · 4E</span><span class="n">61%</span></span>
-            </div>
+            <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="stat" style="margin-bottom:9px">
-            <div class="k"><span>逐核占用</span><span>14 逻辑核</span></div>
-            <div class="cores" style="height:26px;margin-top:8px">
-              <i style="height:44%"></i><i style="height:72%"></i><i style="height:38%"></i><i style="height:88%"></i>
-              <i style="height:56%"></i><i style="height:30%"></i><i style="height:64%"></i><i style="height:50%"></i>
-              <i style="height:78%"></i><i style="height:34%"></i><i style="height:60%"></i><i style="height:42%"></i>
-              <i style="height:70%"></i><i style="height:26%"></i>
-            </div>
+          <div class="media-body portrait media-panel" data-media-panel="perf">
+            <img src="assets/shots/performance.webp" alt="NotchHub 性能 240° 弧形仪表盘与逐核柱图截图" data-zoom />
           </div>
-          <div class="gauges">
-            <div class="gauge-card">
-              <span class="gauge" style="--p:68;--c:var(--accent)"><b>68%</b></span>
-              <span class="gauge-meta"><span class="t">GPU 渲染器</span><span class="n">65%</span></span>
-            </div>
-            <div class="gauge-card">
-              <span class="gauge" style="--p:27;--c:var(--accent)"><b>27%</b></span>
-              <span class="gauge-meta"><span class="t">分块器</span><span class="n">27%</span></span>
-            </div>
+          <div class="media-body portrait media-panel" data-media-panel="dev" hidden>
+            <img src="assets/shots/devices.webp" alt="NotchHub 设备电池健康与蓝牙外设截图" data-zoom />
           </div>
         </div>
 
         <div>
           <ul>
-            <li><b>CPU</b>　P/E 核分别的弧形仪表 + 逐核柱图，用户／系统／空闲三段拆解。</li>
-            <li><b>GPU</b>　渲染器、分块器与共享显存，Apple Silicon 上真实可读。</li>
+            <li><b>CPU 与 GPU</b>　P/E 核分别的 240° 弧形表与逐核柱图，渲染器、分块器与共享显存一目了然。</li>
             <li><b>内存与存储</b>　三段式内存结构条，硬盘读写速率与剩余空间。</li>
             <li><b>电老虎排行</b>　60 秒滑窗里最耗电的进程，悬停即可退出或强退。</li>
-            <li><b>温度与功率</b>　PMU / NAND 传感器温度、系统功耗与电池健康度。</li>
+            <li><b>多源电池与蓝牙</b>　融合 IOKit 附件电源、HID 与系统蓝牙报表，外设及 AirPods 分耳电量与系统对齐。</li>
+            <li><b>电源、网络与音频</b>　Wi‑Fi / VPN 隧道状态、双通道音量切换、屏幕常亮定时与合盖不睡。</li>
           </ul>
         </div>
       </div>
@@ -460,7 +252,7 @@
         系统会强制「后台不快于前台」；拔掉电源或开低电量模式时，自动降一档并跳过后台进程扫描。
       </p>
 
-      <div class="profiles reveal" style="margin-bottom:14px">
+      <div class="profiles reveal" style="margin-bottom:28px">
         <div class="profile">
           <span class="pt">准确优先 <span class="tag">高实时</span></span>
           <span class="pd">排查高负载、盯网速波动时用。</span>
@@ -492,21 +284,9 @@
             <li><b>后台减负</b>　面板关闭时跳过全量进程扫描；定时器留出合并窗口，减少 CPU 唤醒。</li>
           </ul>
         </div>
-        <div class="mock">
-          <p class="mock-label"><span>当前生效</span><span>电池供电</span></p>
-          <div style="display:grid;gap:9px">
-            <div class="gauge-card" style="justify-content:space-between">
-              <span class="gauge-meta"><span class="t">前台</span><span class="n">1.5s</span></span>
-              <span class="gauge-meta" style="text-align:right"><span class="t">后台</span><span class="n">4.0s</span></span>
-              <span class="gauge-meta" style="text-align:right"><span class="t">蓝牙</span><span class="n">45s</span></span>
-            </div>
-            <div class="privacy-card" style="border-color:color-mix(in srgb, var(--emerald) 32%, var(--line));background:color-mix(in srgb, var(--emerald) 8%, var(--mock))">
-              <span style="font-size:14px;color:var(--emerald);line-height:1.4">🍃</span>
-              <span>
-                <span class="pt2" style="font-size:12px">电池供电中，已自动降频减少唤醒</span>
-                <span class="pd2">切回电源后自动恢复为「均衡模式」，无需手动切换。</span>
-              </span>
-            </div>
+        <div class="media-card">
+          <div class="media-body bleed">
+            <img src="assets/illus-energy.webp" alt="NotchHub 智能节能与节拍采样概念插图" data-zoom />
           </div>
         </div>
       </div>
@@ -522,22 +302,10 @@
       </p>
 
       <div class="split reveal">
-        <div class="mock">
-          <p class="mock-label"><span>设置 · 顶栏</span><span>发现新版本</span></p>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-            <span class="update-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
-              更新 v1.0.0
-            </span>
-            <span style="font-size:11px;color:var(--mock-ink2)">主题色 · 点击即开始下载</span>
+        <div class="media-card">
+          <div class="media-body bleed">
+            <img src="assets/illus-update.webp" alt="NotchHub 应用内升级与 SHA256 完整性校验概念插图" data-zoom />
           </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="capsule" style="--w:87%"><span class="fill"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
-              <span>正在下载... 87% · 3.5 MB/s</span>
-            </span>
-          </div>
-          <p class="mock-label" style="margin:12px 0 0"><span>下载中</span><span>实时速率</span></p>
         </div>
         <div>
           <ul>
@@ -556,7 +324,7 @@
       <h2 class="reveal">数据留在本机，<span>统计可以关掉。</span></h2>
       <p class="sub reveal">
         所有硬件遥测与 AI 日志解析都在本机离线完成，不读取对话正文、源代码、账号或 Wi‑Fi 密码。
-        匿名活跃统计只发随机安装 ID、版本、系统版本、语言与图标位置——一个开关就能关掉，关掉即刻停止。
+        匿名活跃统计仅包含随机安装 ID、应用与系统版本、语言和图标位置——可在引导或设置中随时关闭，关掉即刻停止。
       </p>
 
       <div class="split reveal">
@@ -572,25 +340,9 @@
           </p>
         </div>
 
-        <div class="mock">
-          <p class="mock-label"><span>首次启动 · 引导</span><span>可随时改</span></p>
-          <div class="privacy-card">
-            <img src="assets/privacy-icon.png" alt="" />
-            <span>
-              <span class="pt2">匿名活跃统计（可选 · 默认开启）</span>
-              <span class="pd2">仅在正式构建中每 20 小时至多发送 1 次随机安装 UUID、版本、macOS 版本、架构、语言与图标位置。绝不包含姓名、账号、Wi‑Fi、AI 对话或点击行为；服务端单向假名化且不落盘 IP。</span>
-            </span>
-            <span class="switch" aria-hidden="true"></span>
-          </div>
-          <div style="display:grid;gap:7px;margin-top:10px">
-            <div class="gauge-card" style="justify-content:space-between">
-              <span class="gauge-meta"><span class="t">运行环境</span><span class="n" style="font-size:11.5px">正式发布构建</span></span>
-              <span style="font-size:10px;color:var(--emerald)">允许上报</span>
-            </div>
-            <div class="gauge-card" style="justify-content:space-between">
-              <span class="gauge-meta"><span class="t">最近成功上报</span><span class="n" style="font-size:11.5px">今天 10:26</span></span>
-              <span style="font-size:10px;color:var(--mock-ink2)">20h 节流</span>
-            </div>
+        <div class="media-card">
+          <div class="media-body bleed">
+            <img src="assets/illus-privacy.webp" alt="NotchHub 本地优先与隐私安全保护概念插图" data-zoom />
           </div>
         </div>
       </div>
@@ -607,10 +359,10 @@
       <div class="split reveal" style="align-items:start">
         <div>
           <ol class="steps">
-            <li><b>下载安装包</b>　前往 <a href="https://github.com/jingchao920315/NotchHub/releases/latest">GitHub Releases</a> 下载 <code>NotchHub-1.0.0-arm64.dmg</code>。</li>
+            <li><b>下载安装包</b>　前往 <a href="https://github.com/jingchao920315/NotchHub/releases/latest">GitHub Releases</a> 下载最新版的 <code>.dmg</code>（或 <code>.zip</code>）安装包。</li>
             <li><b>拖入应用程序</b>　打开 DMG，把 <code>NotchHub.app</code> 拖进 <code>Applications</code>。</li>
             <li><b>首次放行</b>　在终端执行下面的命令，或在「系统设置 → 隐私与安全性」点「仍要打开」。</li>
-            <li><b>之后都在应用内升级</b>　装好 1.0.0 起，检查更新与安装都由 NotchHub 自己完成。</li>
+            <li><b>之后都在应用内升级</b>　安装完成后，后续检查更新与原地升级均可在应用内一键完成。</li>
           </ol>
         </div>
         <div>
@@ -626,7 +378,7 @@ cd NotchHub
 cd Packages/NotchKit &amp;&amp; swift test &amp;&amp; cd ../..
 
 <span class="c"># 生成 Release 版 .app / .dmg / .zip 到 dist/</span>
-./scripts/build-release.sh 1.0.0</pre>
+./scripts/build-release.sh</pre>
           <p class="meta" style="margin-top:12px">零第三方运行时依赖，全部逻辑在本地。</p>
         </div>
       </div>
@@ -634,21 +386,17 @@ cd Packages/NotchKit &amp;&amp; swift test &amp;&amp; cd ../..
 
     <!-- 结尾 -->
     <section class="final">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2.6" />
-        <path d="M16 5.5a10.5 10.5 0 0 1 9.09 15.75" fill="none" stroke="url(#nhg)" stroke-width="2.6" stroke-linecap="round" />
-        <rect x="12.6" y="12.6" width="6.8" height="6.8" rx="2" fill="currentColor" fill-opacity=".9" />
-      </svg>
+      <img class="mark-img" src="assets/app-icon.png" alt="NotchHub 图标" />
       <h2>把刘海两侧，<span>还给真正重要的东西。</span></h2>
       <p class="sub" style="margin-left:auto;margin-right:auto">免费、开源、原生。Apple Silicon 与 macOS 14.0 及以上。</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/jingchao920315/NotchHub/releases/latest">下载 v1.0.0</a>
-        <a class="btn ghost" href="https://github.com/jingchao920315/NotchHub">View on GitHub</a>
+        <a class="btn" href="https://github.com/jingchao920315/NotchHub/releases/latest">下载最新版</a>
+        <a class="btn ghost" href="https://github.com/jingchao920315/NotchHub">查看源码</a>
       </div>
       <div class="plats">
-        <div><b>macOS</b><span>14.0+</span><span>Apple Silicon</span><span>arm64</span></div>
-        <div><b>构建</b><span>Xcode 16+</span><span>Swift 6</span><span>SwiftUI + AppKit</span></div>
-        <div><b>授权</b><span>Apache-2.0</span><span>无遥测 SDK</span><span>无第三方运行时</span></div>
+        <div><b>macOS</b><span>14.0+ · Apple Silicon · arm64</span></div>
+        <div><b>构建</b><span>Xcode 16+ · Swift 6 · SwiftUI + AppKit</span></div>
+        <div><b>授权</b><span>Apache-2.0 · 无第三方运行时</span></div>
       </div>
     </section>
   </div>
@@ -670,6 +418,12 @@ cd Packages/NotchKit &amp;&amp; swift test &amp;&amp; cd ../..
     </div>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+  <img src="" alt="" />
+  <div class="lightbox-cap"></div>
+</div>
 
 <script src="assets/site.js"></script>
 </body>
