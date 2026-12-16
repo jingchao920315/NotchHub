@@ -2,6 +2,16 @@
 
 All notable changes to **NotchHub** will be documented in this file.
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+- **修复新安装启动时的通知权限回调闪退**：将 `AppDelegate.setupNotifications()` 改用 Swift 原生 `async` 重载并在 `Task.detached` 中请求 `UNUserNotificationCenter` 授权，同时将 `CLLocationManagerDelegate` 回调标记为 `nonisolated`，彻底消除 Swift 6 `@MainActor` 隔离断言在系统后台回调队列触发的 `SIGTRAP` 崩溃。
+- **修复调节音量偶发崩溃**：将 `AudioController` 回调及 `DownloadProgressDelegate` 完成闭包标记为 `@Sendable` 并在私有串行队列保护状态下调度回主队列，增加属性可写校验，避免 CoreAudio 后台队列隔离崩溃。
+
+### Added & Improved
+- **设置顶栏更新按钮与实时速率胶囊**：有新版本时设置窗口右上角展示主题色升级按钮，下载中渲染 `UpdateProgressCapsuleView`（百分比 + 实时速率 `MB/s`）。
+- **新手引导隐私图标升级**：内置定制渲染的 `PrivacyTelemetryIcon` 高清资源图标并优化引导开关说明体验。
+
 ## [1.0.0] - 2026-12-15
 
 ### Added
