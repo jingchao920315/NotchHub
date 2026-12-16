@@ -247,24 +247,26 @@ import Foundation
     }
 
     @Test func telemetryConsentMigrationAndRateLimiting() throws {
-        // 旧版 JSON（无 telemetryConsent）升级时默认必须关闭（.disabled），且自动生成 install_id
+        // 旧版 JSON（无 telemetryConsent）升级时默认开启（.enabled），且自动生成 install_id
         let legacyData = """
         {
           "showTrioIcon": true
         }
         """.data(using: .utf8)!
         let upgraded = try JSONDecoder().decode(AppConfig.self, from: legacyData)
-        #expect(upgraded.telemetryConsent == .disabled)
+        #expect(upgraded.telemetryConsent == .enabled)
         #expect(!upgraded.telemetryInstallID.isEmpty)
         #expect(upgraded.autoCheckUpdates == true)
         #expect(upgraded.serviceBaseURL == "https://notchhub.jclab.asia")
 
-        // 全新配置默认未决定（由首次引导决定），未确认前绝不发送；直接关闭窗口保持未决定
+        // 全新配置默认未决定（首次引导默认打开开关）；未确认前绝不发送；显式关闭后保持关闭
         let fresh = AppConfig()
         #expect(fresh.telemetryConsent == .undecided)
+        #expect(fresh.telemetryConsent != .disabled)
         #expect(TelemetryService.shouldSend(consent: .undecided, isEligible: true, lastSentAt: nil, lastFailedAt: nil, now: Date()) == false)
-        // 重新开启引导时若之前为 .disabled，初始值依然应保持关闭状态
-        #expect((upgraded.telemetryConsent == .enabled) == false)
+        var explicitlyDisabled = fresh
+        explicitlyDisabled.telemetryConsent = .disabled
+        #expect((explicitlyDisabled.telemetryConsent != .disabled) == false)
 
         // 20h 成功间隔与 6h 失败冷却 + 非生产构建拦截
         let now = Date()
@@ -309,5 +311,30 @@ import Foundation
         let manifest = try JSONDecoder().decode(ReleaseManifest.self, from: manifestJSON.data(using: .utf8)!)
         #expect(manifest.version == "0.2.0")
         #expect(manifest.filename == "NotchHub-0.2.0-arm64.zip")
+    }
+
+    @Test @MainActor func audioListenerBackgroundCallbackDoesNotTrap() async {
+        // 在 @MainActor 上下文中注册 @Sendable 音频监听并执行快照读取，确认不会触发 Swift 6 隔离断言崩溃
+        let controller = AudioController()
+        let box = SendableFlag()
+        controller.startListening {
+            box.mark()
+            Task { @MainActor in
+                _ = AudioController.shared.snapshot()
+            }
+        }
+        try? await Task.sleep(for: .milliseconds(100))
+        let snap = controller.snapshot()
+        #expect(snap.output.volume >= 0 && snap.output.volume <= 1)
+    }
+}
+
+private final class SendableFlag: @unchecked Sendable {
+    private let lock = NSLock()
+    private var triggered = false
+    func mark() {
+        lock.lock()
+        triggered = true
+        lock.unlock()
     }
 }

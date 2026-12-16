@@ -20,10 +20,11 @@ public struct AudioSnapshot: Sendable, Equatable {
     public init() {}
 }
 
-public final class AudioController {
+public final class AudioController: @unchecked Sendable {
     public static let shared = AudioController()
-    private var onChange: (() -> Void)?
+    private var onChange: (@Sendable () -> Void)?
     private var listenedDevices: Set<AudioDeviceID> = []
+    private var isListening = false
     private let queue = DispatchQueue(label: "notchhub.audio")
 
     public func snapshot() -> AudioSnapshot {
@@ -34,28 +35,47 @@ public final class AudioController {
     }
 
     /// 监听默认设备与音量变化
-    public func startListening(_ handler: @escaping () -> Void) {
-        onChange = handler
-        let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
-            self?.rebindDeviceListeners()
-            self?.onChange?()
+    public func startListening(_ handler: @escaping @Sendable () -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.onChange = handler
+            if !self.isListening {
+                self.isListening = true
+                let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
+                    self?.rebindDeviceListenersOnQueue()
+                    self?.notifyChangeOnQueue()
+                }
+                for selector in [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDefaultInputDevice] {
+                    var addr = AudioObjectPropertyAddress(
+                        mSelector: selector,
+                        mScope: kAudioObjectPropertyScopeGlobal,
+                        mElement: kAudioObjectPropertyElementMain
+                    )
+                    AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &addr, self.queue, block)
+                }
+            }
+            self.rebindDeviceListenersOnQueue()
         }
-        for selector in [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDefaultInputDevice] {
-            var addr = AudioObjectPropertyAddress(mSelector: selector, mScope: kAudioObjectPropertyScopeGlobal,
-                                                  mElement: kAudioObjectPropertyElementMain)
-            AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &addr, queue, block)
-        }
-        rebindDeviceListeners()
     }
 
-    private func rebindDeviceListeners() {
+    private func notifyChangeOnQueue() {
+        guard let handler = onChange else { return }
+        DispatchQueue.main.async {
+            handler()
+        }
+    }
+
+    private func rebindDeviceListenersOnQueue() {
         for (input, dev) in [(false, Self.defaultDevice(input: false)), (true, Self.defaultDevice(input: true))] {
             guard let dev, !listenedDevices.contains(dev) else { continue }
             listenedDevices.insert(dev)
             let scope = input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput
             for sel in [kAudioHardwareServiceDeviceProperty_VirtualMainVolume, kAudioDevicePropertyMute] {
                 var addr = AudioObjectPropertyAddress(mSelector: sel, mScope: scope, mElement: kAudioObjectPropertyElementMain)
-                AudioObjectAddPropertyListenerBlock(dev, &addr, queue) { [weak self] _, _ in self?.onChange?() }
+                guard AudioObjectHasProperty(dev, &addr) else { continue }
+                AudioObjectAddPropertyListenerBlock(dev, &addr, queue) { [weak self] _, _ in
+                    self?.notifyChangeOnQueue()
+                }
             }
         }
     }
@@ -63,9 +83,14 @@ public final class AudioController {
     public func setVolume(_ value: Double, input: Bool) {
         guard let dev = Self.defaultDevice(input: input) else { return }
         var v = Float32(min(1, max(0, value)))
-        var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwareServiceDeviceProperty_VirtualMainVolume,
-                                              mScope: input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
-                                              mElement: kAudioObjectPropertyElementMain)
+        var addr = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwareServiceDeviceProperty_VirtualMainVolume,
+            mScope: input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        guard AudioObjectHasProperty(dev, &addr) else { return }
+        var settable = DarwinBoolean(false)
+        guard AudioObjectIsPropertySettable(dev, &addr, &settable) == noErr, settable.boolValue else { return }
         AudioObjectSetPropertyData(dev, &addr, 0, nil, UInt32(MemoryLayout<Float32>.size), &v)
         if !input, v > 0 { setMute(false, input: false) }
     }
@@ -73,9 +98,14 @@ public final class AudioController {
     public func setMute(_ muted: Bool, input: Bool) {
         guard let dev = Self.defaultDevice(input: input) else { return }
         var m: UInt32 = muted ? 1 : 0
-        var addr = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyMute,
-                                              mScope: input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
-                                              mElement: kAudioObjectPropertyElementMain)
+        var addr = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyMute,
+            mScope: input ? kAudioDevicePropertyScopeInput : kAudioDevicePropertyScopeOutput,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        guard AudioObjectHasProperty(dev, &addr) else { return }
+        var settable = DarwinBoolean(false)
+        guard AudioObjectIsPropertySettable(dev, &addr, &settable) == noErr, settable.boolValue else { return }
         AudioObjectSetPropertyData(dev, &addr, 0, nil, UInt32(MemoryLayout<UInt32>.size), &m)
     }
 

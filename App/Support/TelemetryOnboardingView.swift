@@ -23,8 +23,8 @@ struct TelemetryOnboardingView: View {
         self.isReopened = isReopened
         self.onFinish = onFinish
         self.onCustomize = onCustomize
-        // 新装默认关闭；设置中重新查看时严格保持当前开关状态，绝不静默打开
-        _optIn = State(initialValue: store.config.telemetryConsent == .enabled)
+        // 默认开启匿名活跃统计；仅当用户显式关闭时保持关闭
+        _optIn = State(initialValue: store.config.telemetryConsent != .disabled)
     }
 
     var body: some View {
@@ -130,17 +130,19 @@ struct TelemetryOnboardingView: View {
     private var privacyTelemetrySection: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "hand.raised.shield.fill")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(optIn ? Color.accentColor : Color.secondary)
-                    .frame(width: 28, height: 28)
-                    .background(
-                        (optIn ? Color.accentColor : Color.secondary).opacity(0.14),
-                        in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                Image("PrivacyTelemetryIcon")
+                    .resizable()
+                    .interpolation(.high)
+                    .scaledToFill()
+                    .frame(width: 34, height: 34)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.6)
                     )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("匿名活跃统计（可选 · 默认关闭）")
+                    Text("匿名活跃统计（可选 · 默认开启）")
                         .font(.system(size: 12.5, weight: .semibold))
                     Text("仅在正式构建中每 20 小时至多发送 1 次随机安装 UUID、版本、macOS 版本、架构、语言与图标位置。绝不包含姓名、账号、Wi‑Fi、AI 对话或点击行为；服务端单向假名化且不落盘 IP。")
                         .font(.system(size: 11))

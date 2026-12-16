@@ -71,101 +71,89 @@ struct MainPanelView: View {
         .tint(p.accent)
     }
 
-    // MARK: - 顶部工具栏（全部中性统一，零刺眼亮蓝）
+    // MARK: - 顶部工具栏（应用标识 + 更新胶囊 + 图标组，图一风格）
 
     private func topHeaderBar(_ p: ResolvedPalette) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "bolt.shield.fill")
-                .font(.system(size: 12.5, weight: .semibold))
-                .foregroundStyle(p.textPrimary)
-                .frame(width: 24, height: 24)
-                .background(p.controlFill, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .strokeBorder(p.cardBorder, lineWidth: 0.75)
-                )
+        HStack(spacing: 9) {
+            Button(action: onOpenSettings) {
+                AppMarkBadge(palette: p, size: 27)
+            }
+            .buttonStyle(SpringPressButtonStyle())
+            .help("NotchHub \(updateManager.currentVersion) · 打开设置")
+            .contextMenu {
+                Button("立即刷新全部数据", action: store.refreshAllNow)
+                Button("检查更新…") { updateManager.checkForUpdatesNow(manual: true) }
+                Button("打开设置…", action: onOpenSettings)
+                Divider()
+                Button("退出 NotchHub") { NSApp.terminate(nil) }
+            }
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("NotchHub")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(p.textPrimary)
                 Text(DeviceInfo.chipName)
-                    .font(.system(size: 10))
+                    .font(.system(size: 9.5))
                     .foregroundStyle(p.textSecondary)
                     .lineLimit(1)
             }
 
-            Spacer()
+            Spacer(minLength: 6)
 
             if store.displayAwake {
                 StatusBadge(
                     text: store.displayAwakeExpiresAt.map { "常亮 \(TimeFormat.compact($0.timeIntervalSinceNow))" } ?? "常亮中",
                     tint: p.warning
                 )
+                .transition(.scale(scale: 0.82).combined(with: .opacity))
             }
 
-            headerIconButton(symbol: "arrow.clockwise", palette: p, help: "立即刷新全部指标 (⌘R)") {
-                store.refreshAllNow()
-            }
+            UpdateConnectControl(updateManager: updateManager, palette: p, compact: true)
 
-            headerIconButton(
-                symbol: viewModel.isPinned ? "pin.fill" : "pin",
-                palette: p,
-                active: viewModel.isPinned,
-                help: viewModel.isPinned ? "取消置顶（点击外部自动收起）" : "钉住面板（挂在桌面不自动收起）"
-            ) {
-                viewModel.isPinned.toggle()
-            }
-
-            headerIconButton(symbol: "gearshape", palette: p, help: "打开设置 (⌘,)", action: onOpenSettings)
-
-            Menu {
-                Button("立即刷新全部数据", action: store.refreshAllNow)
-                Button(updateManager.availableRelease.map { "发现新版本 v\($0.version) · 立即查看" } ?? "检查更新…") {
-                    if updateManager.availableRelease != nil {
-                        onOpenSettings()
-                    } else {
-                        updateManager.checkForUpdatesNow(manual: true)
-                    }
+            // 下载 / 校验 / 安装期间收起图标组，把宽度完整让给进度胶囊（图二形态）
+            if !isInstallingOrDownloading {
+                TopBarIconButton(
+                    symbol: "arrow.clockwise",
+                    palette: p,
+                    hoverRotation: 90,
+                    help: "立即刷新全部指标 (⌘R)"
+                ) {
+                    store.refreshAllNow()
                 }
-                Button("打开设置…", action: onOpenSettings)
-                Divider()
-                Button("退出 NotchHub") { NSApp.terminate(nil) }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 11.5, weight: .semibold))
-                    .foregroundStyle(p.textSecondary)
-                    .frame(width: 24, height: 24)
-                    .background(p.controlFill, in: RoundedRectangle(cornerRadius: 6))
-                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(p.cardBorder, lineWidth: 0.5))
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
+
+                TopBarIconButton(
+                    symbol: viewModel.isPinned ? "pin.fill" : "pin",
+                    palette: p,
+                    active: viewModel.isPinned,
+                    hoverRotation: -22,
+                    help: viewModel.isPinned ? "取消置顶（点击外部自动收起）" : "钉住面板（挂在桌面不自动收起）"
+                ) {
+                    viewModel.isPinned.toggle()
+                }
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
+
+                TopBarIconButton(
+                    symbol: "gearshape",
+                    palette: p,
+                    hoverRotation: 45,
+                    help: "打开设置 (⌘,)",
+                    action: onOpenSettings
+                )
+                .transition(.scale(scale: 0.7).combined(with: .opacity))
             }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .tint(p.textSecondary)
-            .fixedSize()
         }
+        .animation(.spring(response: 0.34, dampingFraction: 0.76), value: isInstallingOrDownloading)
+        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: store.displayAwake)
     }
 
-    private func headerIconButton(
-        symbol: String,
-        palette p: ResolvedPalette,
-        active: Bool = false,
-        help: String,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 11.5, weight: .semibold))
-                .foregroundStyle(active ? p.accent : p.textSecondary)
-                .frame(width: 24, height: 24)
-                .background(active ? p.controlActiveFill : p.controlFill, in: RoundedRectangle(cornerRadius: 6))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(active ? p.controlActiveBorder : p.cardBorder, lineWidth: 0.6)
-                )
+    private var isInstallingOrDownloading: Bool {
+        switch updateManager.state {
+        case .downloading, .verifying, .installing:
+            return true
+        default:
+            return false
         }
-        .buttonStyle(.plain)
-        .help(help)
     }
 
     // MARK: - 4 分段标签栏
@@ -344,23 +332,23 @@ struct MainPanelView: View {
                     .strokeBorder(p.accent.opacity(0.32), lineWidth: 0.8)
             )
 
-        case .downloading(let manifest, let progress, let received, let total):
-            VStack(alignment: .leading, spacing: 5) {
-                HStack {
-                    Text("正在下载 v\(manifest.version)…")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(p.textPrimary)
-                    Spacer()
-                    Text("\(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true)) (\(Int((progress * 100).rounded()))%)")
-                        .font(.system(size: 10, design: .monospaced))
-                        .foregroundStyle(p.textSecondary)
-                }
-                ProgressView(value: progress)
-                    .progressViewStyle(.linear)
+        case .downloading(_, let progress, let received, let total, let speed):
+            let pct = Int((progress * 100).rounded())
+            let speedStr = speed > 0 ? " · \(ByteFormat.rateString(speed))" : ""
+            VStack(alignment: .leading, spacing: 6) {
+                UpdateProgressCapsuleView(
+                    text: "正在下载... \(pct)%\(speedStr)",
+                    progress: progress,
+                    tint: p.accent,
+                    compact: false
+                )
+                Text("已下载 \(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true))")
+                    .font(.system(size: 10, design: .monospaced))
+                    .foregroundStyle(p.textSecondary)
             }
             .padding(9)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(p.accent.opacity(0.11), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(p.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
         case .verifying(let manifest), .installing(let manifest):
             HStack(spacing: 8) {

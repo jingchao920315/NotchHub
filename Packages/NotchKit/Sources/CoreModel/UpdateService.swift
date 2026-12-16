@@ -76,7 +76,7 @@ public enum UpdateState: Equatable, Sendable {
     case checking
     case upToDate(currentVersion: String)
     case available(ReleaseManifest)
-    case downloading(manifest: ReleaseManifest, progress: Double, receivedBytes: Int64, totalBytes: Int64)
+    case downloading(manifest: ReleaseManifest, progress: Double, receivedBytes: Int64, totalBytes: Int64, bytesPerSecond: Double)
     case verifying(ReleaseManifest)
     case installing(ReleaseManifest)
     case completedPrompt(message: String)
@@ -247,6 +247,16 @@ public final class UpdateManager {
         state = .idle
     }
 
+    /// 清除「已是最新 / 已完成」等一次性提示态，让顶栏按钮回到可再次检查的空闲态
+    public func clearTransientState() {
+        switch state {
+        case .upToDate, .completedPrompt:
+            state = .idle
+        default:
+            break
+        }
+    }
+
     public func downloadAndInstallLatest() {
         Task { @MainActor in
             await performDownloadAndInstall()
@@ -277,10 +287,10 @@ public final class UpdateManager {
         }
 
         let destURL = updateDir.appendingPathComponent(manifest.filename)
-        state = .downloading(manifest: manifest, progress: 0, receivedBytes: 0, totalBytes: manifest.size_bytes)
+        state = .downloading(manifest: manifest, progress: 0, receivedBytes: 0, totalBytes: manifest.size_bytes, bytesPerSecond: 0)
 
         do {
-            let downloadedTempURL = try await downloadFile(from: url) { [weak self] received, total in
+            let downloadedTempURL = try await downloadFile(from: url) { [weak self] received, total, speed in
                 Task { @MainActor [weak self] in
                     guard let self else { return }
                     let expected = total > 0 ? total : max(1, manifest.size_bytes)
@@ -289,7 +299,8 @@ public final class UpdateManager {
                         manifest: manifest,
                         progress: pct,
                         receivedBytes: received,
-                        totalBytes: expected
+                        totalBytes: expected,
+                        bytesPerSecond: speed
                     )
                 }
             }
@@ -314,11 +325,11 @@ public final class UpdateManager {
 
     private func downloadFile(
         from url: URL,
-        onProgress: @escaping @Sendable (Int64, Int64) -> Void
+        onProgress: @escaping @Sendable (Int64, Int64, Double) -> Void
     ) async throws -> URL {
         try await withCheckedThrowingContinuation { continuation in
             let delegate = DownloadProgressDelegate(onProgress: onProgress) { result in
-                DispatchQueue.main.async { [weak self] in
+                Task { @MainActor [weak self] in
                     self?.downloadDelegate = nil
                 }
                 continuation.resume(with: result)
@@ -432,13 +443,17 @@ public final class UpdateManager {
 }
 
 private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-    private let onProgress: @Sendable (Int64, Int64) -> Void
-    private var completion: ((Result<URL, Error>) -> Void)?
+    private let onProgress: @Sendable (Int64, Int64, Double) -> Void
+    private var completion: (@Sendable (Result<URL, Error>) -> Void)?
     private let lock = NSLock()
+    private let startTime = CFAbsoluteTimeGetCurrent()
+    private var lastSampleTime = CFAbsoluteTimeGetCurrent()
+    private var lastSampleBytes: Int64 = 0
+    private var smoothedSpeed: Double = 0
 
     init(
-        onProgress: @escaping @Sendable (Int64, Int64) -> Void,
-        completion: @escaping (Result<URL, Error>) -> Void
+        onProgress: @escaping @Sendable (Int64, Int64, Double) -> Void,
+        completion: @escaping @Sendable (Result<URL, Error>) -> Void
     ) {
         self.onProgress = onProgress
         self.completion = completion
@@ -459,7 +474,22 @@ private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelega
         totalBytesWritten: Int64,
         totalBytesExpectedToWrite: Int64
     ) {
-        onProgress(totalBytesWritten, totalBytesExpectedToWrite)
+        let now = CFAbsoluteTimeGetCurrent()
+        lock.lock()
+        let dt = now - lastSampleTime
+        if dt >= 0.25 {
+            let deltaBytes = max(0, totalBytesWritten - lastSampleBytes)
+            let instant = Double(deltaBytes) / dt
+            smoothedSpeed = smoothedSpeed == 0 ? instant : (smoothedSpeed * 0.6 + instant * 0.4)
+            lastSampleTime = now
+            lastSampleBytes = totalBytesWritten
+        } else if smoothedSpeed == 0 {
+            let elapsed = max(0.05, now - startTime)
+            smoothedSpeed = Double(totalBytesWritten) / elapsed
+        }
+        let speed = smoothedSpeed
+        lock.unlock()
+        onProgress(totalBytesWritten, totalBytesExpectedToWrite, speed)
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {

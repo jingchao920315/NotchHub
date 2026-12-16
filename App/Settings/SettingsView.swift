@@ -90,29 +90,58 @@ struct SettingsView: View {
     }
 
     private func topToolbarBar(palette: ResolvedPalette) -> some View {
-        HStack(spacing: 8) {
-            Button {
-                withAnimation(.easeInOut(duration: 0.18)) {
-                    isSidebarVisible.toggle()
+        HStack(spacing: 0) {
+            // 左侧：折叠按钮贴合侧边栏右缘（与参考图一致）；侧边栏收起后回到最左侧
+            if isSidebarVisible {
+                HStack(spacing: 0) {
+                    if solidSidebarForExport {
+                        sidebarToggle(palette: palette)
+                            .padding(.leading, 14)
+                        Spacer(minLength: 0)
+                    } else {
+                        Spacer(minLength: 0)
+                        sidebarToggle(palette: palette)
+                            .padding(.trailing, 12)
+                    }
                 }
-            } label: {
-                Image(systemName: "sidebar.left")
-                    .font(.system(size: 13.5, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 28, height: 24)
-                    .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.6)
-                    )
+                .frame(width: 198)
+                .animation(.easeInOut(duration: 0.18), value: solidSidebarForExport)
+            } else {
+                sidebarToggle(palette: palette)
+                    .padding(.leading, 78)
             }
-            .buttonStyle(.plain)
-            .help(isSidebarVisible ? "收起侧边栏" : "展开侧边栏")
-            .padding(.leading, solidSidebarForExport ? 14 : 78)
 
-            Spacer()
+            // 内容列面包屑：设置 / 当前分组
+            BreadcrumbLabel(parent: "设置", current: router.selectedTab.title, palette: palette)
+                .padding(.leading, isSidebarVisible ? 14 : 4)
+
+            Spacer(minLength: 10)
+
+            // 右侧动作组：更新状态胶囊 + 刷新 + 引导
+            UpdateConnectControl(updateManager: updateManager, palette: palette, compact: false)
+
+            TopBarIconButton(
+                symbol: "arrow.clockwise",
+                palette: palette,
+                hoverRotation: 90,
+                size: 28,
+                help: "立即刷新全部指标 (⌘R)"
+            ) {
+                store.refreshAllNow()
+            }
+
+            TopBarIconButton(
+                symbol: "questionmark.circle",
+                palette: palette,
+                hoverRotation: 20,
+                size: 28,
+                help: "重新查看新手指引与匿名统计说明"
+            ) {
+                onOpenOnboarding()
+            }
+            .padding(.trailing, 14)
         }
-        .frame(height: 38)
+        .frame(height: 40)
         .background(
             ZStack {
                 if colorScheme == .dark {
@@ -123,6 +152,20 @@ struct SettingsView: View {
                 SettingsWindowDragView()
             }
         )
+    }
+
+    private func sidebarToggle(palette: ResolvedPalette) -> some View {
+        TopBarIconButton(
+            symbol: "sidebar.left",
+            palette: palette,
+            hoverRotation: -16,
+            size: 26,
+            help: isSidebarVisible ? "收起侧边栏" : "展开侧边栏"
+        ) {
+            withAnimation(.easeInOut(duration: 0.18)) {
+                isSidebarVisible.toggle()
+            }
+        }
     }
 
     @ViewBuilder
@@ -195,7 +238,9 @@ struct SettingsView: View {
     private func sidebarItem(_ tab: SettingsTab, palette: ResolvedPalette) -> some View {
         let active = router.selectedTab == tab
         return Button {
-            router.selectedTab = tab
+            withAnimation(.easeOut(duration: 0.16)) {
+                router.selectedTab = tab
+            }
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: tab.symbol)

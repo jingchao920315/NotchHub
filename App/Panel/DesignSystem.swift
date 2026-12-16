@@ -1,6 +1,7 @@
 import Charts
 import CoreModel
 import SwiftUI
+import SystemKit
 
 // MARK: - Linear / Raycast / Nord 低饱和高级配色系统
 
@@ -368,5 +369,435 @@ struct AccentSwitchToggle: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// 胶囊型更新下载进度条（图一风格：柔和暗底 + 主题色微光边框 + 进度渐充 + `↑ 正在下载... 87% · 3.5 MB/s`）
+struct UpdateProgressCapsuleView: View {
+    let text: String
+    let progress: Double?
+    let tint: Color
+    var symbol: String = "arrow.up"
+    var compact: Bool = true
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let clamped = progress.map { min(1.0, max(0.0, $0)) } ?? 0
+        HStack(spacing: 5) {
+            Image(systemName: symbol)
+                .font(.system(size: compact ? 10.5 : 11, weight: .semibold))
+                .foregroundStyle(tint)
+
+            Text(text)
+                .font(.system(size: compact ? 11 : 11.5, weight: .medium).monospacedDigit())
+                .foregroundStyle(tint)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, compact ? 11 : 13)
+        .padding(.vertical, compact ? 4.5 : 6)
+        .background {
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule(style: .continuous)
+                        .fill(colorScheme == .dark ? Color(red: 0.145, green: 0.155, blue: 0.215) : tint.opacity(0.08))
+                    if progress != nil {
+                        Rectangle()
+                            .fill(tint.opacity(colorScheme == .dark ? 0.22 : 0.16))
+                            .frame(width: max(0, geo.size.width * CGFloat(clamped)))
+                            .animation(.easeOut(duration: 0.25), value: clamped)
+                    }
+                }
+                .clipShape(Capsule(style: .continuous))
+            }
+        }
+        .overlay(
+            Capsule(style: .continuous)
+                .strokeBorder(tint.opacity(0.42), lineWidth: 0.9)
+        )
+    }
+}
+
+// MARK: - 顶栏通用控件（图一风格：应用标识 + 图标组 + 更新/下载胶囊）
+
+/// 点击按下回弹（用于所有顶栏按钮，带来轻微的「按压手感」）
+struct SpringPressButtonStyle: ButtonStyle {
+    var pressedScale: CGFloat = 0.90
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? pressedScale : 1)
+            .animation(.spring(response: 0.22, dampingFraction: 0.55), value: configuration.isPressed)
+    }
+}
+
+/// 顶栏应用标识：悬浮时轻微 3D 倾斜 + 放大 + 主题色微光
+struct AppMarkBadge: View {
+    let palette: ResolvedPalette
+    var size: CGFloat = 27
+
+    @State private var hovering = false
+
+    var body: some View {
+        Image("AppMark")
+            .resizable()
+            .interpolation(.high)
+            .frame(width: size, height: size)
+            .rotation3DEffect(
+                .degrees(hovering ? 12 : 0),
+                axis: (x: 0, y: 1, z: 0),
+                anchor: .center,
+                perspective: 0.42
+            )
+            .rotationEffect(.degrees(hovering ? -3.5 : 0))
+            .scaleEffect(hovering ? 1.08 : 1)
+            .shadow(color: .black.opacity(hovering ? 0.34 : 0.22), radius: hovering ? 6 : 3, y: hovering ? 2.5 : 1.2)
+            .shadow(color: palette.accent.opacity(hovering ? 0.34 : 0), radius: 8)
+            .contentShape(Rectangle())
+            .onHover { inside in
+                withAnimation(.spring(response: 0.34, dampingFraction: 0.55)) { hovering = inside }
+            }
+    }
+}
+
+/// 顶栏图标按钮：悬浮弹簧放大 + 图标顺时针轻转 + 圆形柔光背景；点击回弹
+struct TopBarIconButton: View {
+    let symbol: String
+    let palette: ResolvedPalette
+    var active: Bool = false
+    var hoverRotation: Double = 24
+    var size: CGFloat = 26
+    var help: String = ""
+    let action: () -> Void
+
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle()
+                    .fill(hovering || active ? (active ? palette.accent.opacity(0.16) : palette.controlFill) : Color.clear)
+                    .overlay(
+                        Circle().strokeBorder(
+                            active ? palette.accent.opacity(0.45) : (hovering ? palette.cardBorder : Color.clear),
+                            lineWidth: 0.75
+                        )
+                    )
+                    .scaleEffect(hovering ? 1.0 : 0.86)
+                    .opacity(hovering || active ? 1 : 0)
+
+                Image(systemName: symbol)
+                    .font(.system(size: 11.8, weight: .semibold))
+                    .foregroundStyle(active ? palette.accent : (hovering ? palette.textPrimary : palette.textSecondary))
+                    .rotationEffect(.degrees(hovering ? hoverRotation : 0))
+                    .scaleEffect(hovering ? 1.10 : 1)
+            }
+            .frame(width: size, height: size)
+            .contentShape(Circle())
+        }
+        .buttonStyle(SpringPressButtonStyle())
+        .onHover { inside in
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.55)) { hovering = inside }
+        }
+        .help(help)
+    }
+}
+
+/// 可旋转的 SF Symbol：`isSpinning` 为真时顺时针匀速循环旋转，停止时立即归位（不残留动画）
+struct SpinGlyph: View {
+    let symbol: String
+    let isSpinning: Bool
+    let tint: Color
+    var size: CGFloat = 12.5
+    var weight: Font.Weight = .semibold
+
+    @State private var angle: Double = 0
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: size, weight: weight))
+            .foregroundStyle(tint)
+            .rotationEffect(.degrees(angle))
+            .onAppear { syncSpin() }
+            .onChange(of: isSpinning) { _, _ in syncSpin() }
+    }
+
+    private func syncSpin() {
+        if isSpinning {
+            angle = 0
+            withAnimation(.linear(duration: 0.85).repeatForever(autoreverses: false)) {
+                angle = 360
+            }
+        } else {
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                angle = angle.truncatingRemainder(dividingBy: 360)
+            }
+        }
+    }
+}
+
+/// 顶栏「检查更新 / 下载更新」一体化控件
+/// - 空闲：圆形图标，点击后顺时针旋转并检测更新（悬浮时预转一下提示可点）
+/// - 有更新：变为 `↑ 更新` 胶囊按钮
+/// - 下载中：变为进度胶囊 `↑ 正在下载... 42% · 1.2 MB/s`
+/// - 校验 / 安装：胶囊态提示；失败可一键重试
+struct UpdateConnectControl: View {
+    let updateManager: UpdateManager
+    let palette: ResolvedPalette
+    /// 面板内为 true（胶囊文案更短），设置页为 false
+    var compact: Bool = true
+
+    @State private var minimumSpin = false
+    @State private var hovering = false
+    @State private var resetTask: Task<Void, Never>?
+
+    private var isChecking: Bool {
+        if case .checking = updateManager.state { return true }
+        return false
+    }
+
+    private var isSpinning: Bool { minimumSpin || isChecking }
+
+    var body: some View {
+        Group {
+            if isSpinning {
+                // 点击后先顺时针转满一圈（最小"旋转时长" 0.9s），然后再切到结果态
+                spinningCircle(tint: palette.accent, spinning: true)
+                    .help("正在检查更新…")
+            } else {
+                switch updateManager.state {
+                case .checking:
+                    spinningCircle(tint: palette.accent, spinning: true)
+                        .help("正在检查更新…")
+
+            case .upToDate:
+                transientPill(text: "已是最新", symbol: "checkmark", tint: palette.success)
+
+            case .available(let manifest):
+                AvailableUpdateCapsule(
+                    text: compact ? "更新" : "更新 v\(manifest.version)",
+                    palette: palette,
+                    compact: compact,
+                    help: "发现新版本 v\(manifest.version)，点击立即下载并升级"
+                ) {
+                    updateManager.downloadAndInstallLatest()
+                }
+
+            case .downloading(_, let progress, let received, let total, let speed):
+                UpdateProgressCapsuleView(
+                    text: downloadingText(progress: progress, speed: speed),
+                    progress: progress,
+                    tint: palette.accent,
+                    symbol: "arrow.up",
+                    compact: compact
+                )
+                .help("正在下载 v\(updateManager.availableRelease?.version ?? "")：\(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true))")
+
+            case .verifying:
+                UpdateProgressCapsuleView(
+                    text: compact ? "校验中…" : "正在校验安装包…",
+                    progress: 1.0,
+                    tint: palette.accent,
+                    symbol: "checkmark.shield",
+                    compact: compact
+                )
+
+            case .installing:
+                UpdateProgressCapsuleView(
+                    text: compact ? "安装中…" : "正在安装并重启…",
+                    progress: 1.0,
+                    tint: palette.accent,
+                    symbol: "arrow.triangle.2.circlepath",
+                    compact: compact
+                )
+
+            case .completedPrompt:
+                transientPill(text: "已更新", symbol: "checkmark.circle.fill", tint: palette.success)
+
+            case .failed(let message):
+                if updateManager.availableRelease != nil {
+                    Button {
+                        updateManager.downloadAndInstallLatest()
+                    } label: {
+                        UpdateProgressCapsuleView(
+                            text: compact ? "重试" : "下载失败 · 重试",
+                            progress: nil,
+                            tint: palette.danger,
+                            symbol: "arrow.clockwise",
+                            compact: compact
+                        )
+                    }
+                    .buttonStyle(SpringPressButtonStyle())
+                    .help(message)
+                } else {
+                    Button {
+                        startManualCheck()
+                    } label: {
+                        spinningCircle(tint: palette.danger, spinning: false)
+                    }
+                    .buttonStyle(SpringPressButtonStyle())
+                    .help(message)
+                }
+
+            case .idle:
+                Button {
+                    startManualCheck()
+                } label: {
+                    spinningCircle(tint: hovering ? palette.textPrimary : palette.textSecondary, spinning: isSpinning)
+                }
+                .buttonStyle(SpringPressButtonStyle())
+                .help("检查更新")
+                }
+            }
+        }
+        .onChange(of: updateManager.state) { _, newValue in
+            scheduleTransientReset(for: newValue)
+        }
+    }
+
+    // MARK: 组成部件
+
+    private func spinningCircle(tint: Color, spinning: Bool) -> some View {
+        ZStack {
+            Circle()
+                .fill(hovering || spinning ? palette.controlFill : Color.clear)
+                .overlay(
+                    Circle().strokeBorder(
+                        spinning ? palette.accent.opacity(0.42) : (hovering ? palette.cardBorder : Color.clear),
+                        lineWidth: 0.75
+                    )
+                )
+                .scaleEffect(hovering || spinning ? 1 : 0.86)
+                .opacity(hovering || spinning ? 1 : 0)
+
+            SpinGlyph(
+                symbol: "arrow.triangle.2.circlepath",
+                isSpinning: spinning,
+                tint: tint,
+                size: 12.5
+            )
+            .rotationEffect(.degrees(hovering && !spinning ? 26 : 0))
+            .scaleEffect(hovering && !spinning ? 1.08 : 1)
+        }
+        .frame(width: 26, height: 26)
+        .contentShape(Circle())
+        .onHover { inside in
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) { hovering = inside }
+        }
+    }
+
+    private func transientPill(text: String, symbol: String, tint: Color) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 10, weight: .bold))
+            Text(text)
+                .font(.system(size: 10.5, weight: .semibold))
+                .lineLimit(1)
+        }
+        .foregroundStyle(tint)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(tint.opacity(0.14), in: Capsule(style: .continuous))
+        .overlay(Capsule(style: .continuous).strokeBorder(tint.opacity(0.34), lineWidth: 0.8))
+        .transition(.scale(scale: 0.82).combined(with: .opacity))
+    }
+
+    private func downloadingText(progress: Double, speed: Double) -> String {
+        let pct = Int((min(1, max(0, progress)) * 100).rounded())
+        let speedText = speed > 0 ? " · \(ByteFormat.rateString(speed))" : ""
+        return "正在下载... \(pct)%\(speedText)"
+    }
+
+    // MARK: 交互
+
+    /// 点击即顺时针旋转（至少转满一圈），同时请求远端最新版本
+    private func startManualCheck() {
+        guard !isSpinning else { return }
+        withAnimation(.easeOut(duration: 0.16)) { minimumSpin = true }
+        updateManager.checkForUpdatesNow(manual: true)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(900))
+            withAnimation(.easeOut(duration: 0.22)) { minimumSpin = false }
+        }
+    }
+
+    /// 「已是最新」等瞬时提示 2.4s 后复位为可再次检查的空闲态
+    private func scheduleTransientReset(for state: UpdateState) {
+        resetTask?.cancel()
+        guard case .upToDate = state else { return }
+        resetTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(2400))
+            guard !Task.isCancelled else { return }
+            updateManager.clearTransientState()
+        }
+    }
+}
+
+/// 发现新版本时的 `↑ 更新` 胶囊（柔光呼吸提示 + 悬浮放大）
+private struct AvailableUpdateCapsule: View {
+    let text: String
+    let palette: ResolvedPalette
+    var compact: Bool = true
+    var help: String = ""
+    let action: () -> Void
+
+    @State private var hovering = false
+    @State private var pulse = false
+
+    var body: some View {
+        Button(action: action) {
+            UpdateProgressCapsuleView(
+                text: text,
+                progress: nil,
+                tint: palette.accent,
+                symbol: "arrow.up",
+                compact: compact
+            )
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(palette.accent.opacity(pulse ? 0.70 : 0.34), lineWidth: 0.9)
+            )
+            .scaleEffect(hovering ? 1.05 : 1)
+            .shadow(color: palette.accent.opacity(hovering ? 0.50 : 0.22), radius: hovering ? 10 : 5, y: 1)
+        }
+        .buttonStyle(SpringPressButtonStyle())
+        .onHover { inside in
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { hovering = inside }
+        }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+        }
+        .help(help)
+    }
+}
+
+/// 设置窗口顶栏面包屑：`设置 / 外观与图标位置`
+struct BreadcrumbLabel: View {
+    let parent: String
+    let current: String
+    let palette: ResolvedPalette
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(parent)
+                .font(.system(size: 12.5))
+                .foregroundStyle(palette.textSecondary)
+
+            Text("/")
+                .font(.system(size: 12.5))
+                .foregroundStyle(palette.textMuted.opacity(0.75))
+
+            Text(current)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(palette.textPrimary)
+                .id(current)
+                .transition(.opacity)
+                .lineLimit(1)
+        }
+        .animation(.easeOut(duration: 0.16), value: current)
     }
 }

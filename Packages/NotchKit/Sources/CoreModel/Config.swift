@@ -705,11 +705,11 @@ public struct AppConfig: Codable, Equatable, Sendable {
         globalHotKeyEnabled = try c.decodeIfPresent(Bool.self, forKey: .globalHotKeyEnabled) ?? def.globalHotKeyEnabled
         launchAtLogin = try c.decodeIfPresent(Bool.self, forKey: .launchAtLogin) ?? def.launchAtLogin
 
-        // 从无遥测字段的旧版 config.json 升级时，严格默认置为关闭（不后台开启、不强行打扰）
+        // 从无遥测字段的旧版 config.json 升级时，默认启用匿名活跃统计（可在设置中随时关闭）
         if c.contains(.telemetryConsent) {
-            telemetryConsent = try c.decodeIfPresent(TelemetryConsent.self, forKey: .telemetryConsent) ?? .disabled
+            telemetryConsent = try c.decodeIfPresent(TelemetryConsent.self, forKey: .telemetryConsent) ?? .enabled
         } else {
-            telemetryConsent = .disabled
+            telemetryConsent = .enabled
         }
         let rawInstallID = (try c.decodeIfPresent(String.self, forKey: .telemetryInstallID) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         telemetryInstallID = rawInstallID.isEmpty ? UUID().uuidString.lowercased() : rawInstallID

@@ -235,7 +235,7 @@ struct AlertsAndAppSettingsView: View {
                     }
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("发送匿名活跃统计（默认关闭）")
+                        Text("发送匿名活跃统计（默认开启，可随时关闭）")
                         Text("仅在正式构建中每 20 小时至多发送 1 次随机 UUID 心跳；绝不上传账号、设备名称、Wi‑Fi、AI 额度或点击记录。")
                             .font(.caption)
                             .foregroundStyle(Color.secondary)
@@ -338,18 +338,19 @@ struct AlertsAndAppSettingsView: View {
                     .foregroundStyle(Color.secondary)
             }
             .padding(.vertical, 4)
-        case .downloading(let manifest, let progress, let received, let total):
-            VStack(alignment: .leading, spacing: 5) {
-                HStack {
-                    Text("正在下载 v\(manifest.version)…")
-                        .font(.caption)
-                    Spacer()
-                    Text("\(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true)) · \(Int((progress * 100).rounded()))%")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(Color.secondary)
-                }
-                ProgressView(value: progress)
-                    .progressViewStyle(.linear)
+        case .downloading(_, let progress, let received, let total, let speed):
+            let pct = Int((progress * 100).rounded())
+            let speedStr = speed > 0 ? " · \(ByteFormat.rateString(speed))" : ""
+            VStack(alignment: .leading, spacing: 6) {
+                UpdateProgressCapsuleView(
+                    text: "正在下载... \(pct)%\(speedStr)",
+                    progress: progress,
+                    tint: Color.accentColor,
+                    compact: false
+                )
+                Text("已下载 \(ByteFormat.size(Double(max(0, received)), spaced: true)) / \(ByteFormat.size(Double(max(1, total)), spaced: true))")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(Color.secondary)
             }
         case .verifying:
             HStack(spacing: 8) {
