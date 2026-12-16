@@ -85,7 +85,7 @@ nav {
 nav.scrolled { border-bottom-color: var(--line); }
 nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 17px; letter-spacing: -.01em; text-decoration: none; }
-.brand img { width: 26px; height: 26px; border-radius: 7px; display: block; }
+.brand img { width: 26px; height: 26px; flex: none; object-fit: contain; border-radius: 7px; display: block; }
 nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--ink2); }
 nav .links a { text-decoration: none; white-space: nowrap; }
 nav .links a:hover { color: var(--ink); }
