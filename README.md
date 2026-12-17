@@ -73,14 +73,15 @@
 - **菜单栏 & 程序坞双栖显示 + 自定义扩展条**
   - 支持 **仅菜单栏 / 仅程序坞 / 两处同时** 三种显示模式，选「仅程序坞」即可彻底释放刘海屏两侧菜单栏空间。
   - 原生程序坞 Squircle 实时图标（支持跟随系统 / 深色 / 浅色外观与异常告警角标），弹出面板智能适配顶部与底部（含自动隐藏程序坞）气泡箭头。
-  - 菜单栏主图标支持 **经典紧凑三合一**、**现代胶囊** 与 **电量 + AI 双环** 3 种内核，支持自由编排多个自定义扩展条（23 种系统/AI Token，JSON 导入/导出）。
+  - 菜单栏主图标支持 **经典紧凑三合一**、**现代胶囊** 与 **电量 + AI 双环** 3 种内核；自定义扩展条默认精简不占空间，可在全新交互式编辑器中一键选用预设或自由编排 30+ 系统与 AI Token（支持拖拽排序与 JSON 导入/导出）。
 
 - **4 款 macOS 官方桌面小组件（WidgetKit Extension）**
   - 提供 **设备电量圆环 (2×2)**、**AI 额度看板 (2×2)**、**系统性能圆环 (2×2)** 与 **全能聚合看板 (4×2)**。
-  - 与 macOS 原生「日历」「电池」等桌面小组件共享统一系统框架，支持拖动选中框、自动网格对齐与互斥避让，点击小组件可深度链接直达对应标签页。
+  - 与 macOS 原生「日历」「电池」等桌面小组件共享统一系统框架，支持拖动选中框、自动网格对齐与互斥避让，内置 3 步添加引导与一键刷新列表排障，点击小组件可直达对应标签页。
 
-- **AI 编程工具 5h / 周额度与 Token 统计**
-  - 本地零依赖追踪 **Antigravity**、**Codex CLI** 与 **Claude Code**，统一展示带底边进度条的 **5 小时额度**、**周额度**、重置倒计时、最近 30 分钟消耗速率与预计耗尽时间、24 小时柱状分布及按模型/项目费用估算。
+- **10 款 AI 编程工具 5h / 周额度与 Token 统计**
+  - 默认开启 **Antigravity**、**Codex CLI** 与 **Claude Code**，并支持按需开启 **OpenClaw / 智谱**、**Qwen Code**、**Kimi Code**、**Trae / MarsCode**、**CodeBuddy**、**Qoder** 与 **OpenCode**（内置 DeepSeek、Qwen、Kimi、GLM、豆包、MiniMax 等模型费用估算）。
+  - 统一展示带底边进度条的 **5 小时额度**、**周额度**、重置倒计时、最近 30 分钟消耗速率与预计耗尽时间、24 小时柱状分布及按模型/项目费用估算；顶部切换栏支持鼠标滚轮与拖拽横向滑动。
 
 - **240° 弧形硬件工作台 & 快捷系统控制**
   - **性能**：CPU `P核/E核`（含逐核实时柱状图）与 GPU `渲染器/分块器/共享显存` 240° 开放弧形仪表盘、三段式内存结构条、60 秒「电老虎」高占用进程排行。
@@ -99,9 +100,10 @@
 
 | 工具 | 本地数据路径 | 额度计算方式 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 会话块 + 滚动 7 天（Free / Pro / Ultra 估算） | 跳过 `transcript_full.jsonl` 与 `scratch/`，含模型等值费用 |
-| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（读取 `rate_limits.primary/secondary`） | 自动拆分 `cached_input_tokens` 防止重复计入 |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 块本地估算（Pro / Max 5x / Max 20x） | 同 `message.id` 去重；官方 OAuth 接口默认关闭 |
+| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 会话块 + 滚动 7 天（Free / Pro / Ultra 估算） | 默认开启；跳过 `transcript_full.jsonl` 与 `scratch/` |
+| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（读取 `rate_limits.primary/secondary`） | 默认开启；自动拆分 `cached_input_tokens` 防止重复计入 |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 块本地估算（Pro / Max 5x / Max 20x） | 默认开启；同 `message.id` 去重（官方 OAuth 接口默认关闭） |
+| **OpenClaw / Qwen / Kimi / Trae / CodeBuddy / Qoder / OpenCode** | `~/.openclaw`、`~/.qwen`、`~/.kimi*`、`~/.trae`、`~/.codebuddy`、`~/.qoder`、`~/.local/share/opencode` | 5h 会话块 + 滚动 7 天（标准 / 专业 / 旗舰估算） | 默认关闭，可在设置「AI 额度」按需开启；支持 DeepSeek/Qwen/Kimi/GLM 等模型单价 |
 
 ---
 
@@ -110,7 +112,7 @@
 
 ### 方式一：下载官方最新安装包（推荐）
 
-1. 下载最新 **`v1.0.0`** 安装包：前往 [**GitHub Releases 页面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下载 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）。
+1. 下载最新 **`v1.1.0`** 安装包：前往 [**GitHub Releases 页面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下载 `NotchHub-1.1.0-arm64.dmg`（或 `.zip`）。
 2. 将 `NotchHub.app` 拖入 `Applications`（应用程序）文件夹。
 3. **首次运行放行（未公证开源软件说明）**：
    本项目为个人开源自签应用。若首次启动提示“无法验证开发者”或“已损坏”，在终端执行一次即可：
@@ -134,7 +136,7 @@ cd NotchHub
 cd Packages/NotchKit && swift test && cd ../..
 
 # 一键构建 Release 版 .app（自动注入生产标并打包 DMG / ZIP / SHA256）
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.1.0
 ```
 
 ---

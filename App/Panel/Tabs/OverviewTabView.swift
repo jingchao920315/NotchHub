@@ -26,7 +26,7 @@ struct OverviewTabView: View {
                 .buttonStyle(.plain)
             }
 
-            if store.config.aiAntigravityEnabled || store.config.aiClaudeEnabled || store.config.aiCodexEnabled {
+            if store.config.hasAnyAIProviderEnabled {
                 Button { onNavigate(.ai) } label: {
                     aiOverviewCard
                 }
@@ -149,16 +149,31 @@ struct OverviewTabView: View {
                     .foregroundStyle(palette.textMuted)
             }
 
+            let installedEnabled = store.aiUsage.orderedProviders.filter {
+                store.config.isProviderEnabled($0.provider) && $0.installed
+            }
+            let displayRows: [ProviderUsageSummary] = if !installedEnabled.isEmpty {
+                Array(installedEnabled.prefix(4))
+            } else {
+                Array(
+                    AIProviderID.allCases
+                        .filter { store.config.isProviderEnabled($0) }
+                        .prefix(3)
+                        .compactMap { store.aiUsage.providers[$0] ?? ProviderUsageSummary(provider: $0, installed: false) }
+                )
+            }
+
             VStack(spacing: 4) {
-                if store.config.aiAntigravityEnabled, let agy = store.aiUsage.antigravitySummary {
-                    aiCompactRow(summary: agy, highlight: true)
+                ForEach(Array(displayRows.enumerated()), id: \.element.id) { idx, summary in
+                    aiCompactRow(summary: summary, highlight: idx == 0)
                 }
-                if store.config.aiClaudeEnabled, let claude = store.aiUsage.claudeSummary {
-                    aiCompactRow(summary: claude, highlight: false)
-                }
-                if store.config.aiCodexEnabled, let codex = store.aiUsage.codexSummary {
-                    aiCompactRow(summary: codex, highlight: false)
-                }
+            }
+
+            if installedEnabled.count > 4 {
+                Text("另有 \(installedEnabled.count - 4) 个已接入工具 · 点击查看全部")
+                    .font(.system(size: 10))
+                    .foregroundStyle(palette.textMuted)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
     }

@@ -73,13 +73,13 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 - **Barre de menus & Dock + Bandes personnalisées**
   - Affichez l'icône en **Barre de menus uniquement**, **Dock uniquement** ou **Les deux**.
   - Icône Squircle Dock temps réel (clair/sombre/système, badge d'alerte, menu contextuel et flèche adaptative haut/bas compatible avec le masquage automatique du Dock).
-  - 3 styles (**Compact classique**, **Capsule moderne**, **Double anneau**) et 23 jetons avec import/export JSON.
+  - 3 styles (**Compact classique**, **Capsule moderne**, **Double anneau**) ; les bandes personnalisées sont désactivées par défaut pour préserver l'espace et configurables dans le nouvel éditeur interactif (30+ jetons, modèles et import/export JSON).
 
 - **4 Widgets Bureau Officiels macOS (WidgetKit)**
-  - **Batteries des appareils (2×2)**, **Quotas IA (2×2)**, **Performances système (2×2)** et **Tableau complet (4×2)**, alignés nativement avec les widgets Apple.
+  - **Batteries des appareils (2×2)**, **Quotas IA (2×2)**, **Performances système (2×2)** et **Tableau complet (4×2)**, avec guide visuel en 3 étapes et rafraîchissement d'enregistrement en un clic.
 
-- **Quotas IA (5h / 7j) & Jauges Matérielles 240°**
-  - Suivi local pour **Antigravity**, **Codex CLI** et **Claude Code**, jauges 240° CPU P/E et GPU, lecture Bluetooth IOKit + HID multi-sources, et maintien en éveil temporisé (`30m` / `1h` / `2h` / `Toujours`).
+- **10 Quotas IA (5h / 7j) & Jauges Matérielles 240°**
+  - Suivi local pour **Antigravity**, **Codex CLI**, **Claude Code** (activés par défaut) ainsi que **OpenClaw**, **Qwen Code**, **Kimi Code**, **Trae**, **CodeBuddy**, **Qoder** et **OpenCode** (désactivés par défaut, activables à la demande) avec défilement horizontal à la molette ou au glisser. Jauges 240° CPU P/E et GPU, lecture Bluetooth IOKit + HID multi-sources, et maintien en éveil temporisé (`30m` / `1h` / `2h` / `Toujours`).
 
 - **Profils anti-erreur basse consommation · Mises à jour · Télémétrie privée**
   - Préréglages **Précision / Équilibré (recommandé) / Performance / Économie** + mode personnalisé contraint (`idle >= active`), ralentissement automatique sur batterie/Mode économie d'énergie.
@@ -99,11 +99,11 @@ Sur les MacBook dotés d'une encoche, l'espace dans la barre de menus est très 
 ---
 
 <a id="installation"></a>
-## Installation (`v1.0.0`)
+## Installation (`v1.1.0`)
 
-1. Téléchargez **`NotchHub-1.0.0-arm64.dmg`** (ou `.zip`) depuis [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
+1. Téléchargez **`NotchHub-1.1.0-arm64.dmg`** (ou `.zip`) depuis [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Glissez `NotchHub.app` dans `Applications`, puis au premier lancement exécutez `xattr -cr /Applications/NotchHub.app` (ou cliquez sur **Ouvrir quand même** dans Réglages Système).
-3. Compilation depuis les sources : `brew install xcodegen`, `cd Packages/NotchKit && swift test`, puis `./scripts/build-release.sh 1.0.0`.
+3. Compilation depuis les sources : `brew install xcodegen`, `cd Packages/NotchKit && swift test`, puis `./scripts/build-release.sh 1.1.0`.
 
 ---
 

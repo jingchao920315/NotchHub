@@ -112,8 +112,29 @@ import Foundation
     }
 
     @Test func liveLocalDirectoriesSmoke() async {
+        let defaults = AIUsageConfig()
+        #expect(defaults.antigravityEnabled == true)
+        #expect(defaults.claudeEnabled == true)
+        #expect(defaults.codexEnabled == true)
+        #expect(defaults.openClawEnabled == false)
+        #expect(defaults.qwenCodeEnabled == false)
+        #expect(defaults.kimiCodeEnabled == false)
+        #expect(defaults.traeEnabled == false)
+        #expect(defaults.codeBuddyEnabled == false)
+        #expect(defaults.qoderEnabled == false)
+        #expect(defaults.openCodeEnabled == false)
+
         let monitor = AIUsageMonitor()
-        let snap = await monitor.refresh(config: AIUsageConfig(claudeUseOfficialOAuth: false))
+        let snap = await monitor.refresh(config: AIUsageConfig(
+            openClawEnabled: true,
+            qwenCodeEnabled: true,
+            kimiCodeEnabled: true,
+            traeEnabled: true,
+            codeBuddyEnabled: true,
+            qoderEnabled: true,
+            openCodeEnabled: true,
+            claudeUseOfficialOAuth: false
+        ))
         #expect(snap.todayTokens >= 0)
         #expect(snap.todayCostUSD >= 0)
         if let agy = snap.antigravitySummary, agy.installed {
@@ -125,5 +146,82 @@ import Foundation
         if let claude = snap.claudeSummary, claude.installed {
             print("[AI探测] Claude 今日 \(TokenFormat.compact(claude.todayTokens)) 周 \(TokenFormat.compact(claude.weekTokens)) 5h=\(String(format: "%.2f", claude.fiveHour?.usedPercent ?? -1))% err=\(claude.parseErrors)")
         }
+        for p in snap.orderedProviders where p.provider.isDomestic && p.installed {
+            print("[AI探测-国内] \(p.provider.displayName) 今日 \(TokenFormat.compact(p.todayTokens)) 周 \(TokenFormat.compact(p.weekTokens)) err=\(p.parseErrors)")
+        }
+    }
+
+    @Test func openClawParsingAndZeroTokenSkip() {
+        let jsonl = """
+        {"type":"message","id":"m1","timestamp":"2026-12-17T08:00:00.000Z","message":{"role":"assistant","provider":"minimax","model":"MiniMax-M2.5","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"totalTokens":0}}}
+        {"type":"message","id":"m2","timestamp":"2026-12-17T08:05:00.000Z","message":{"role":"assistant","provider":"zai","model":"pony-alpha-2","usage":{"input":7840,"output":69,"cacheRead":12736,"cacheWrite":0,"totalTokens":20645}}}
+        {"type":"message","id":"m3","timestamp":"2026-12-17T08:06:00.000Z","message":{"role":"assistant","provider":"openclaw","model":"gateway-injected","usage":{"input":100,"output":20,"cacheRead":0,"cacheWrite":0}}}
+        """
+        let parsed = OpenClawParser.parseContent(jsonl, sessionName: "auto1")
+        #expect(parsed.parseErrors == 0)
+        #expect(parsed.events.count == 1)
+        #expect(parsed.events[0].provider == .openClaw)
+        #expect(parsed.events[0].model == "zai/pony-alpha-2")
+        #expect(parsed.events[0].input == 7840)
+        #expect(parsed.events[0].output == 69)
+        #expect(parsed.events[0].cacheRead == 12736)
+        #expect(parsed.events[0].totalTokens == 20645)
+    }
+
+    @Test func genericDomesticAgentParsers() {
+        // 1. Kimi wire.jsonl 格式
+        let kimiWire = """
+        {"timestamp":"2026-12-17T09:10:00Z","model":"kimi-k3","payload":{"token_usage":{"input_other":1200,"input_cache_read":800,"input_cache_creation":200,"output":350}}}
+        """
+        let kimiParsed = GenericAgentUsageParser.parseContent(kimiWire, provider: .kimiCode, fileName: "wire.jsonl")
+        #expect(kimiParsed.parseErrors == 0)
+        #expect(kimiParsed.events.count == 1)
+        #expect(kimiParsed.events[0].input == 1200)
+        #expect(kimiParsed.events[0].cacheRead == 800)
+        #expect(kimiParsed.events[0].cacheWrite == 200)
+        #expect(kimiParsed.events[0].output == 350)
+
+        // 2. Qwen / Gemini CLI chats JSON 格式
+        let qwenJSON = """
+        {"projectPath":"/tmp/DemoRepo","messages":[{"id":"q1","timestamp":"2026-12-17T09:15:00Z","model":"qwen3-coder","tokens":{"input":2000,"output":500,"cached":600,"thoughts":120}}]}
+        """
+        let qwenParsed = GenericAgentUsageParser.parseContent(qwenJSON, provider: .qwenCode, fileName: "chat.json", isJSON: true)
+        #expect(qwenParsed.parseErrors == 0)
+        #expect(qwenParsed.events.count == 1)
+        #expect(qwenParsed.events[0].project == "DemoRepo")
+        #expect(qwenParsed.events[0].cacheRead == 600)
+        #expect(qwenParsed.events[0].reasoning == 120)
+
+        // 3. OpenCode message JSON 格式
+        let openCodeJSON = """
+        {"id":"msg_op1","modelID":"deepseek-r1","time":{"created":1797499000000},"tokens":{"input":3000,"output":450,"reasoning":200,"cache":{"read":1000,"write":150}}}
+        """
+        let ocParsed = GenericAgentUsageParser.parseContent(openCodeJSON, provider: .openCode, fileName: "msg_op1.json", isJSON: true)
+        #expect(ocParsed.parseErrors == 0)
+        #expect(ocParsed.events.count == 1)
+        #expect(ocParsed.events[0].model == "deepseek-r1")
+        #expect(ocParsed.events[0].cacheRead == 1000)
+        #expect(ocParsed.events[0].cacheWrite == 150)
+
+        // 4. Trae / CodeBuddy OpenAI 兼容格式
+        let traeJSONL = """
+        {"timestamp":"2026-12-17T09:20:00Z","model":"doubao-seed-code","usage":{"prompt_tokens":1500,"completion_tokens":300,"cached_tokens":500,"reasoning_tokens":80}}
+        """
+        let traeParsed = GenericAgentUsageParser.parseContent(traeJSONL, provider: .trae, fileName: "trae.jsonl")
+        #expect(traeParsed.parseErrors == 0)
+        #expect(traeParsed.events.count == 1)
+        #expect(traeParsed.events[0].input == 1000) // 1500 - 500
+        #expect(traeParsed.events[0].cacheRead == 500)
+        #expect(traeParsed.events[0].output == 300)
+    }
+
+    @Test func domesticPricingRules() {
+        #expect(PricingTable.price(for: "deepseek-r1").outputPerMillion == 2.19)
+        #expect(PricingTable.price(for: "openhubs-claude/qwen4-max").inputPerMillion == 1.20)
+        #expect(PricingTable.price(for: "kimi-k3").inputPerMillion == 0.80)
+        #expect(PricingTable.price(for: "zai/glm-4.6").inputPerMillion == 0.70)
+        #expect(PricingTable.price(for: "doubao-pro").inputPerMillion == 0.28)
+        #expect(PricingTable.price(for: "minimax-m2.5").inputPerMillion == 0.30)
+        #expect(PricingTable.price(for: "hunyuan-turbo").inputPerMillion == 0.40)
     }
 }

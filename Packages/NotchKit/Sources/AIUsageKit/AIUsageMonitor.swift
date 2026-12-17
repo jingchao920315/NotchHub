@@ -13,9 +13,17 @@ public actor AIUsageMonitor {
         let parsed: ParsedFileResult
     }
 
+    private static let maxGenericFileSizeBytes: UInt64 = 20 * 1024 * 1024
+    private static let skippedDirectoryNames: Set<String> = [
+        "cache", "code cache", "gpucache", "cacheddata", "dawngraphitecache", "dawnwebgpucache",
+        "node_modules", "extensions", "cachedextensionvsixs", "crashpad", "blob_storage",
+        ".git", "skills", "memory", "canvas", "completions", "identity", "backups",
+    ]
+
     private var codexCache: [URL: CachedEntry] = [:]
     private var claudeCache: [URL: CachedEntry] = [:]
     private var antigravityCache: [URL: CachedEntry] = [:]
+    private var genericCaches: [AIProviderID: [URL: CachedEntry]] = [:]
 
     public init() {}
 
@@ -54,7 +62,65 @@ public actor AIUsageMonitor {
             )
         }
 
+        for id in AIProviderID.allCases where id.isDomestic && config.isEnabled(id) {
+            let dirs = config.customAgentDirs[id] ?? Self.defaultDirectories(for: id, home: home)
+            providers[id] = scanDomesticAgent(
+                provider: id,
+                dirs: dirs,
+                plan: config.domesticPlan,
+                customLimit: config.domesticCustom5hLimit,
+                now: now
+            )
+        }
+
         return AIUsageSnapshot(providers: providers)
+    }
+
+    public static func defaultDirectories(for provider: AIProviderID, home: URL = FileManager.default.homeDirectoryForCurrentUser) -> [URL] {
+        let appSupport = home.appendingPathComponent("Library/Application Support")
+        switch provider {
+        case .antigravity:
+            return [home.appendingPathComponent(".gemini/antigravity/brain")]
+        case .claudeCode:
+            return [home.appendingPathComponent(".claude/projects")]
+        case .codex:
+            return [home.appendingPathComponent(".codex/sessions")]
+        case .openClaw:
+            return [
+                home.appendingPathComponent(".openclaw/agents"),
+                home.appendingPathComponent(".openclaw-autoclaw/agents"),
+            ]
+        case .qwenCode:
+            return [
+                home.appendingPathComponent(".qwen/projects"),
+                home.appendingPathComponent(".qwen/sessions"),
+                home.appendingPathComponent(".qwen/tmp"),
+            ]
+        case .kimiCode:
+            return [
+                home.appendingPathComponent(".kimi-code/sessions"),
+                home.appendingPathComponent(".kimi/sessions"),
+            ]
+        case .trae:
+            return [
+                home.appendingPathComponent(".trae/sessions"),
+                home.appendingPathComponent(".marscode/ai-chat"),
+                home.appendingPathComponent(".marscode/chat"),
+                appSupport.appendingPathComponent("Trae/User/globalStorage"),
+            ]
+        case .codeBuddy:
+            return [
+                home.appendingPathComponent(".codebuddy/logs"),
+                appSupport.appendingPathComponent("CodeBuddyExtension/Data"),
+            ]
+        case .qoder:
+            return [
+                home.appendingPathComponent(".qoder"),
+                appSupport.appendingPathComponent("Qoder/User/globalStorage"),
+            ]
+        case .openCode:
+            return [home.appendingPathComponent(".local/share/opencode/storage/message")]
+        }
     }
 
     private func scanCodex(dir: URL, now: Date) -> ProviderUsageSummary {
@@ -62,7 +128,7 @@ public actor AIUsageMonitor {
         guard installed else {
             return ProviderUsageSummary(provider: .codex, installed: false, lastUpdated: now)
         }
-        let files = Self.jsonlFiles(in: dir)
+        let files = Self.logFiles(in: dir, extensions: ["jsonl"])
         let cutoff = now.addingTimeInterval(-35 * 86400)
         var currentSet = Set(files)
         for key in codexCache.keys where !currentSet.contains(key) { codexCache.removeValue(forKey: key) }
@@ -102,7 +168,7 @@ public actor AIUsageMonitor {
         guard installed else {
             return ProviderUsageSummary(provider: .claudeCode, installed: false, lastUpdated: now)
         }
-        let files = Self.jsonlFiles(in: dir)
+        let files = Self.logFiles(in: dir, extensions: ["jsonl"])
         let cutoff = now.addingTimeInterval(-35 * 86400)
         let currentSet = Set(files)
         for key in claudeCache.keys where !currentSet.contains(key) { claudeCache.removeValue(forKey: key) }
@@ -162,6 +228,61 @@ public actor AIUsageMonitor {
         )
     }
 
+    private func scanDomesticAgent(
+        provider: AIProviderID,
+        dirs: [URL],
+        plan: DomesticAgentPlan,
+        customLimit: Int,
+        now: Date
+    ) -> ProviderUsageSummary {
+        let existingDirs = dirs.filter { FileManager.default.fileExists(atPath: $0.path) }
+        guard !existingDirs.isEmpty else {
+            return ProviderUsageSummary(provider: provider, installed: false, lastUpdated: now)
+        }
+
+        var files: [URL] = []
+        for dir in existingDirs {
+            files.append(contentsOf: Self.logFiles(in: dir, extensions: ["jsonl", "json"]))
+        }
+
+        var cache = genericCaches[provider] ?? [:]
+        let currentSet = Set(files)
+        for key in cache.keys where !currentSet.contains(key) { cache.removeValue(forKey: key) }
+
+        let cutoff = now.addingTimeInterval(-35 * 86400)
+        var rawEvents: [UsageEvent] = []
+        var errors = 0
+
+        for url in files {
+            let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
+            let size = (attrs?[.size] as? NSNumber)?.uint64Value ?? 0
+            guard size > 0, size <= Self.maxGenericFileSizeBytes else { continue }
+            let mtime = attrs?[.modificationDate] as? Date
+            if files.count > 20, let mtime, mtime < cutoff { continue }
+
+            let parsed = loadOrParse(url: url, cache: &cache) { targetURL in
+                if provider == .openClaw {
+                    return OpenClawParser.parseFile(at: targetURL)
+                }
+                return GenericAgentUsageParser.parseFile(at: targetURL, provider: provider, fallbackDate: mtime)
+            }
+            rawEvents.append(contentsOf: parsed.events)
+            errors += parsed.parseErrors
+        }
+
+        genericCaches[provider] = cache
+        let deduped = ClaudeParser.deduplicate(rawEvents)
+        return QuotaAggregator.summarizeDomestic(
+            provider: provider,
+            events: deduped,
+            plan: plan,
+            custom5hLimit: customLimit,
+            installed: true,
+            parseErrors: errors,
+            now: now
+        )
+    }
+
     private func loadOrParse(
         url: URL,
         cache: inout [URL: CachedEntry],
@@ -202,15 +323,24 @@ public actor AIUsageMonitor {
         return out
     }
 
-    private static func jsonlFiles(in root: URL) -> [URL] {
+    private static func logFiles(in root: URL, extensions: Set<String>) -> [URL] {
         guard let enumerator = FileManager.default.enumerator(
             at: root,
-            includingPropertiesForKeys: [.isRegularFileKey],
+            includingPropertiesForKeys: [.isRegularFileKey, .isDirectoryKey],
             options: [.skipsHiddenFiles]
         ) else { return [] }
         var out: [URL] = []
         for case let url as URL in enumerator {
-            if url.pathExtension == "jsonl" { out.append(url) }
+            let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
+            if values?.isDirectory == true {
+                if skippedDirectoryNames.contains(url.lastPathComponent.lowercased()) {
+                    enumerator.skipDescendants()
+                }
+                continue
+            }
+            if values?.isRegularFile == true, extensions.contains(url.pathExtension.lowercased()) {
+                out.append(url)
+            }
         }
         return out
     }

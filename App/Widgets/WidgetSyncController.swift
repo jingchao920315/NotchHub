@@ -69,6 +69,7 @@ final class WidgetSyncController {
             || lastSnapshot?.antigravity != snap.antigravity
             || lastSnapshot?.codex != snap.codex
             || lastSnapshot?.claude != snap.claude
+            || lastSnapshot?.providers != snap.providers
 
         if lastSnapshot == nil || configChanged || Date().timeIntervalSince(lastReloadTime) >= 15 {
             syncNow(forceReload: configChanged)

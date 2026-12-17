@@ -125,14 +125,7 @@ public final class MetricsStore {
                 oldValue.autoPowerSaveOnBattery != config.autoPowerSaveOnBattery {
                 rescheduleFastTimer()
             }
-            if oldValue.aiClaudePlan != config.aiClaudePlan ||
-                oldValue.aiClaudeCustom5hLimit != config.aiClaudeCustom5hLimit ||
-                oldValue.aiClaudeUseOfficialOAuth != config.aiClaudeUseOfficialOAuth ||
-                oldValue.aiClaudeEnabled != config.aiClaudeEnabled ||
-                oldValue.aiCodexEnabled != config.aiCodexEnabled ||
-                oldValue.aiAntigravityEnabled != config.aiAntigravityEnabled ||
-                oldValue.aiAntigravityPlan != config.aiAntigravityPlan ||
-                oldValue.aiAntigravityCustom5hLimit != config.aiAntigravityCustom5hLimit {
+            if oldValue.aiConfig != config.aiConfig {
                 refreshAIUsageNow()
             }
         }
@@ -497,11 +490,22 @@ public final class MetricsStore {
             aiUsage.antigravitySummary?.weekly.map { "\(Int($0.usedPercent.rounded()))%" } ?? "—"
         case .antigravityReset:
             aiUsage.antigravitySummary?.fiveHour?.resetsAt.map { TimeFormat.compact($0.timeIntervalSinceNow) } ?? "—"
+        case .openClaw5h: formatted5hPercent(for: .openClaw)
+        case .qwen5h: formatted5hPercent(for: .qwenCode)
+        case .kimi5h: formatted5hPercent(for: .kimiCode)
+        case .trae5h: formatted5hPercent(for: .trae)
+        case .codeBuddy5h: formatted5hPercent(for: .codeBuddy)
+        case .qoder5h: formatted5hPercent(for: .qoder)
+        case .openCode5h: formatted5hPercent(for: .openCode)
         case .aiTodayTokens:
             TokenFormat.compact(aiUsage.todayTokens)
         case .aiTodayCost:
             TokenFormat.usd(aiUsage.todayCostUSD)
         }
+    }
+
+    private func formatted5hPercent(for provider: AIProviderID) -> String {
+        aiUsage.providers[provider]?.fiveHour.map { "\(Int($0.usedPercent.rounded()))%" } ?? "—"
     }
 
     // MARK: - 隐私脱敏演示数据（用于截图导出）
@@ -732,6 +736,28 @@ public final class MetricsStore {
             )
         }
 
+        var dynamicProviders: [WidgetAIProvider] = aiUsage.orderedProviders
+            .filter { config.isProviderEnabled($0.provider) && $0.installed }
+            .prefix(3)
+            .map {
+                WidgetAIProvider(
+                    name: $0.provider.compactName,
+                    symbol: $0.provider.symbol,
+                    installed: true,
+                    fiveHourPercent: $0.fiveHour?.usedPercent ?? 0,
+                    weeklyPercent: $0.weekly?.usedPercent
+                )
+            }
+        if dynamicProviders.count < 3 {
+            let existingNames = Set(dynamicProviders.map(\.name))
+            for id in AIProviderID.allCases where config.isProviderEnabled(id) {
+                if !existingNames.contains(id.compactName) {
+                    dynamicProviders.append(providerCard(id, defaultName: id.compactName, symbol: id.symbol))
+                    if dynamicProviders.count >= 3 { break }
+                }
+            }
+        }
+
         let wifiDesc = connectivity.wifiConnected
             ? (connectivity.ssid ?? "Wi‑Fi")
             : (connectivity.wifiPowered ? "未连接 Wi‑Fi" : "Wi‑Fi 已关闭")
@@ -759,7 +785,8 @@ public final class MetricsStore {
             peakWeeklyPercent: aiUsage.providers.values.compactMap { $0.weekly?.usedPercent }.max() ?? 0,
             antigravity: providerCard(.antigravity, defaultName: "Antigravity", symbol: "atom"),
             codex: providerCard(.codex, defaultName: "Codex", symbol: "terminal.fill"),
-            claude: providerCard(.claudeCode, defaultName: "Claude", symbol: "sparkles")
+            claude: providerCard(.claudeCode, defaultName: "Claude", symbol: "sparkles"),
+            providers: dynamicProviders
         )
     }
 }

@@ -13,42 +13,80 @@ public enum MetricToken: String, Codable, CaseIterable, Sendable, Identifiable {
     case netDown, netUp
     case batteryPercent, batteryPower, systemPower
 
-    // AI 用量指标（E0）
+    // AI 用量指标（E0 + 国内 Agent）
     case claude5h, claudeWeek, claudeReset
     case codex5h, codexWeek, codexReset
     case antigravity5h, antigravityWeek, antigravityReset
+    case openClaw5h, qwen5h, kimi5h, trae5h, codeBuddy5h, qoder5h, openCode5h
     case aiTodayTokens, aiTodayCost
 
     public var id: String { rawValue }
 
     public var title: String {
+        "{\(cleanTitle)}"
+    }
+
+    public var cleanTitle: String {
         switch self {
-        case .cpuUsage: "{CPU 占用}"
-        case .cpuTemp: "{CPU 温度}"
-        case .gpuUsage: "{GPU 占用}"
-        case .gpuTemp: "{GPU 温度}"
-        case .memUsage: "{内存占用}"
-        case .memUsed: "{已用内存}"
-        case .memFree: "{可用内存}"
-        case .diskUsage: "{硬盘占用}"
-        case .diskRead: "{磁盘读取}"
-        case .diskWrite: "{磁盘写入}"
-        case .netDown: "{下载}"
-        case .netUp: "{上传}"
-        case .batteryPercent: "{电池电量}"
-        case .batteryPower: "{电池功耗}"
-        case .systemPower: "{系统功耗}"
-        case .claude5h: "{Claude 5h}"
-        case .claudeWeek: "{Claude 周}"
-        case .claudeReset: "{Claude 重置}"
-        case .codex5h: "{Codex 5h}"
-        case .codexWeek: "{Codex 周}"
-        case .codexReset: "{Codex 重置}"
-        case .antigravity5h: "{AGY 5h}"
-        case .antigravityWeek: "{AGY 周}"
-        case .antigravityReset: "{AGY 重置}"
-        case .aiTodayTokens: "{今日 tokens}"
-        case .aiTodayCost: "{今日费用}"
+        case .cpuUsage: "CPU 占用"
+        case .cpuTemp: "CPU 温度"
+        case .gpuUsage: "GPU 占用"
+        case .gpuTemp: "GPU 温度"
+        case .memUsage: "内存占用"
+        case .memUsed: "已用内存"
+        case .memFree: "可用内存"
+        case .diskUsage: "硬盘占用"
+        case .diskRead: "磁盘读取"
+        case .diskWrite: "磁盘写入"
+        case .netDown: "下载"
+        case .netUp: "上传"
+        case .batteryPercent: "电池电量"
+        case .batteryPower: "电池功耗"
+        case .systemPower: "系统功耗"
+        case .claude5h: "Claude 5h"
+        case .claudeWeek: "Claude 周"
+        case .claudeReset: "Claude 重置"
+        case .codex5h: "Codex 5h"
+        case .codexWeek: "Codex 周"
+        case .codexReset: "Codex 重置"
+        case .antigravity5h: "AGY 5h"
+        case .antigravityWeek: "AGY 周"
+        case .antigravityReset: "AGY 重置"
+        case .openClaw5h: "OpenClaw 5h"
+        case .qwen5h: "Qwen 5h"
+        case .kimi5h: "Kimi 5h"
+        case .trae5h: "Trae 5h"
+        case .codeBuddy5h: "CodeBuddy 5h"
+        case .qoder5h: "Qoder 5h"
+        case .openCode5h: "OpenCode 5h"
+        case .aiTodayTokens: "今日 tokens"
+        case .aiTodayCost: "今日费用"
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .cpuUsage: "cpu"
+        case .cpuTemp: "thermometer.medium"
+        case .gpuUsage, .gpuTemp: "square.stack.3d.up"
+        case .memUsage, .memUsed, .memFree: "memorychip"
+        case .diskUsage, .diskRead, .diskWrite: "internaldrive"
+        case .netDown: "arrow.down"
+        case .netUp: "arrow.up"
+        case .batteryPercent, .batteryPower: "battery.75percent"
+        case .systemPower: "bolt.fill"
+        case .claude5h, .claudeWeek, .claudeReset: "sparkles"
+        case .codex5h, .codexWeek, .codexReset: "terminal"
+        case .antigravity5h, .antigravityWeek, .antigravityReset: "atom"
+        case .openClaw5h: "pawprint.fill"
+        case .qwen5h: "cpu"
+        case .kimi5h: "moon.stars.fill"
+        case .trae5h: "bolt.horizontal.circle"
+        case .codeBuddy5h: "bubble.left.and.text.bubble.right"
+        case .qoder5h: "chevron.left.forwardslash.chevron.right"
+        case .openCode5h: "command.square"
+        case .aiTodayTokens: "chart.bar"
+        case .aiTodayCost: "dollarsign.circle"
         }
     }
 
@@ -57,6 +95,7 @@ public enum MetricToken: String, Codable, CaseIterable, Sendable, Identifiable {
         case .claude5h, .claudeWeek, .claudeReset,
              .codex5h, .codexWeek, .codexReset,
              .antigravity5h, .antigravityWeek, .antigravityReset,
+             .openClaw5h, .qwen5h, .kimi5h, .trae5h, .codeBuddy5h, .qoder5h, .openCode5h,
              .aiTodayTokens, .aiTodayCost:
             return true
         default:
@@ -148,6 +187,13 @@ public struct MenuBarInstance: Codable, Equatable, Sendable, Identifiable {
                 layout: .double,
                 topRow: [.text("C"), .token(.claude5h), .text("·"), .token(.claudeReset)],
                 bottomRow: [.text("X"), .token(.codex5h), .text("·周"), .token(.codexWeek)]
+            ),
+            MenuBarInstance(
+                name: "国内 Agent",
+                enabled: true,
+                layout: .double,
+                topRow: [.text("OC"), .token(.openClaw5h), .text("·Q"), .token(.qwen5h)],
+                bottomRow: [.text("K"), .token(.kimi5h), .text("·CB"), .token(.codeBuddy5h)]
             ),
             MenuBarInstance(
                 name: "CPU 占用+温度",
@@ -611,7 +657,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var dockShowBadge: Bool = false
     public var trioShowPercent: Bool = true
     public var trioRingWidth: Double = 2.4
-    public var instances: [MenuBarInstance] = MenuBarInstance.presets()
+    public var instances: [MenuBarInstance] = []
     public var desktopWidgets: DesktopWidgetsConfig = DesktopWidgetsConfig()
 
     // 电池颜色
@@ -633,15 +679,24 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var sampleIntervalIdle: TimeInterval = 2.0
     public var sampleIntervalActive: TimeInterval = 1.0
 
-    // AI 用量（E0）
+    // AI 用量
     public var aiClaudeEnabled: Bool = true
     public var aiCodexEnabled: Bool = true
     public var aiAntigravityEnabled: Bool = true
+    public var aiOpenClawEnabled: Bool = false
+    public var aiQwenCodeEnabled: Bool = false
+    public var aiKimiCodeEnabled: Bool = false
+    public var aiTraeEnabled: Bool = false
+    public var aiCodeBuddyEnabled: Bool = false
+    public var aiQoderEnabled: Bool = false
+    public var aiOpenCodeEnabled: Bool = false
     public var aiClaudePlan: ClaudePlan = .max5x
     public var aiClaudeCustom5hLimit: Int = 35_000_000
     public var aiClaudeUseOfficialOAuth: Bool = false
     public var aiAntigravityPlan: AntigravityPlan = .pro
     public var aiAntigravityCustom5hLimit: Int = 20_000_000
+    public var aiDomesticPlan: DomesticAgentPlan = .pro
+    public var aiDomesticCustom5hLimit: Int = 30_000_000
     public var aiRefreshInterval: TimeInterval = 30.0
 
     // 状态面板显示顺序与隐藏
@@ -692,11 +747,20 @@ public struct AppConfig: Codable, Equatable, Sendable {
         aiClaudeEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiClaudeEnabled) ?? def.aiClaudeEnabled
         aiCodexEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiCodexEnabled) ?? def.aiCodexEnabled
         aiAntigravityEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiAntigravityEnabled) ?? def.aiAntigravityEnabled
+        aiOpenClawEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiOpenClawEnabled) ?? def.aiOpenClawEnabled
+        aiQwenCodeEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiQwenCodeEnabled) ?? def.aiQwenCodeEnabled
+        aiKimiCodeEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiKimiCodeEnabled) ?? def.aiKimiCodeEnabled
+        aiTraeEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiTraeEnabled) ?? def.aiTraeEnabled
+        aiCodeBuddyEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiCodeBuddyEnabled) ?? def.aiCodeBuddyEnabled
+        aiQoderEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiQoderEnabled) ?? def.aiQoderEnabled
+        aiOpenCodeEnabled = try c.decodeIfPresent(Bool.self, forKey: .aiOpenCodeEnabled) ?? def.aiOpenCodeEnabled
         aiClaudePlan = try c.decodeIfPresent(ClaudePlan.self, forKey: .aiClaudePlan) ?? def.aiClaudePlan
         aiClaudeCustom5hLimit = try c.decodeIfPresent(Int.self, forKey: .aiClaudeCustom5hLimit) ?? def.aiClaudeCustom5hLimit
         aiClaudeUseOfficialOAuth = try c.decodeIfPresent(Bool.self, forKey: .aiClaudeUseOfficialOAuth) ?? def.aiClaudeUseOfficialOAuth
         aiAntigravityPlan = try c.decodeIfPresent(AntigravityPlan.self, forKey: .aiAntigravityPlan) ?? def.aiAntigravityPlan
         aiAntigravityCustom5hLimit = try c.decodeIfPresent(Int.self, forKey: .aiAntigravityCustom5hLimit) ?? def.aiAntigravityCustom5hLimit
+        aiDomesticPlan = try c.decodeIfPresent(DomesticAgentPlan.self, forKey: .aiDomesticPlan) ?? def.aiDomesticPlan
+        aiDomesticCustom5hLimit = try c.decodeIfPresent(Int.self, forKey: .aiDomesticCustom5hLimit) ?? def.aiDomesticCustom5hLimit
         aiRefreshInterval = try c.decodeIfPresent(TimeInterval.self, forKey: .aiRefreshInterval) ?? def.aiRefreshInterval
         hiddenSections = try c.decodeIfPresent(Set<PanelSectionID>.self, forKey: .hiddenSections) ?? def.hiddenSections
         sectionOrder = try c.decodeIfPresent([PanelSectionID].self, forKey: .sectionOrder) ?? def.sectionOrder
@@ -832,12 +896,29 @@ public struct AppConfig: Codable, Equatable, Sendable {
             claudeEnabled: aiClaudeEnabled,
             codexEnabled: aiCodexEnabled,
             antigravityEnabled: aiAntigravityEnabled,
+            openClawEnabled: aiOpenClawEnabled,
+            qwenCodeEnabled: aiQwenCodeEnabled,
+            kimiCodeEnabled: aiKimiCodeEnabled,
+            traeEnabled: aiTraeEnabled,
+            codeBuddyEnabled: aiCodeBuddyEnabled,
+            qoderEnabled: aiQoderEnabled,
+            openCodeEnabled: aiOpenCodeEnabled,
             claudePlan: aiClaudePlan,
             claudeCustom5hLimit: aiClaudeCustom5hLimit,
             claudeUseOfficialOAuth: aiClaudeUseOfficialOAuth,
             antigravityPlan: aiAntigravityPlan,
-            antigravityCustom5hLimit: aiAntigravityCustom5hLimit
+            antigravityCustom5hLimit: aiAntigravityCustom5hLimit,
+            domesticPlan: aiDomesticPlan,
+            domesticCustom5hLimit: aiDomesticCustom5hLimit
         )
+    }
+
+    public func isProviderEnabled(_ id: AIProviderID) -> Bool {
+        aiConfig.isEnabled(id)
+    }
+
+    public var hasAnyAIProviderEnabled: Bool {
+        AIProviderID.allCases.contains { isProviderEnabled($0) }
     }
 }
 

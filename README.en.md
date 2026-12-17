@@ -73,14 +73,15 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 - **Menu Bar & Dock Dual Placement + Custom Token Strips**
   - Choose **Menu Bar Only**, **Dock Only** (frees up both sides of the notch), or **Both**.
   - Native squircle **live Dock icon** with system/dark/light appearance, alert badge, right-click quick actions, and adaptive top/bottom popover tails (compatible with auto-hidden Dock).
-  - 3 core menu bar styles (**Classic Compact**, **Modern Capsule**, **Dual Ring**) plus custom multi-line strips using 23 system & AI tokens with JSON import/export.
+  - 3 core menu bar styles (**Classic Compact**, **Modern Capsule**, **Dual Ring**); custom strips stay off by default to keep the menu bar clean, and can be built anytime in the interactive editor with preset templates and 30+ system & AI tokens (drag reordering + JSON import/export).
 
 - **4 Official macOS WidgetKit Desktop Widgets**
   - Includes **Device Battery Rings (2×2)**, **AI Quota Dashboard (2×2)**, **System Performance Rings (2×2)**, and **All-in-One Dashboard (4×2)**.
-  - Built as a native `WidgetKit` extension (`NotchHubWidgets.appex`) supporting native macOS selection outlines, grid alignment, repulsion with Calendar/Batteries widgets, and deep-link navigation into workbench tabs.
+  - Built as a native `WidgetKit` extension (`NotchHubWidgets.appex`) supporting native macOS selection outlines, grid alignment, repulsion with Calendar/Batteries widgets, an interactive 3-step setup guide, and one-click widget registration refresh.
 
-- **AI Coding Quota & Token Analytics**
-  - Tracks **Antigravity**, **Codex CLI**, and **Claude Code** locally with pill-style **5-hour window**, **weekly quota**, reset countdowns, 30-minute burn rate, estimated exhaustion, 24h hourly charts, and per-model/project cost estimates.
+- **10 AI Coding Agent Quotas & Token Analytics**
+  - Enables **Antigravity**, **Codex CLI**, and **Claude Code** by default, plus optional monitoring (off by default) for **OpenClaw / Zhipu**, **Qwen Code**, **Kimi Code**, **Trae / MarsCode**, **CodeBuddy**, **Qoder**, and **OpenCode** with built-in model cost tables (including DeepSeek, Qwen, Kimi, GLM, Doubao, MiniMax).
+  - Displays pill-style **5-hour window**, **weekly quota**, reset countdowns, 30-minute burn rate, estimated exhaustion, 24h hourly charts, and horizontal mouse-wheel / drag scrolling across the agent switcher bar.
 
 - **240° Open-Arc Performance Workbench & Hardware Telemetry**
   - **Performance**: 240° open-arc gauges and per-core P/E activity bars for CPU and GPU Renderer/Tiler/Shared Memory, 3-segment RAM breakdown bar, and 60s sliding-window top energy consumers.
@@ -97,18 +98,19 @@ On notched MacBooks, menu bar space is tightly constrained. **NotchHub** is a na
 
 | Provider | Local Source | Quota Method | Notes |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h session blocks + rolling 7d (Free / Pro / Ultra) | Skips `transcript_full.jsonl` and `scratch/` |
-| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **Official** (`rate_limits.primary/secondary`) | Splits `cached_input_tokens` to prevent double counting |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h block estimation (Pro / Max 5x / Max 20x) | Deduplicates streaming `message.id` by max tokens; optional OAuth disabled by default |
+| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h session blocks + rolling 7d (Free / Pro / Ultra) | Enabled by default; skips `transcript_full.jsonl` and `scratch/` |
+| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **Official** (`rate_limits.primary/secondary`) | Enabled by default; splits `cached_input_tokens` |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h block estimation (Pro / Max 5x / Max 20x) | Enabled by default; deduplicates `message.id` (OAuth off by default) |
+| **OpenClaw / Qwen / Kimi / Trae / CodeBuddy / Qoder / OpenCode** | `~/.openclaw`, `~/.qwen`, `~/.kimi*`, `~/.trae`, `~/.codebuddy`, `~/.qoder`, `~/.local/share/opencode` | 5h blocks + rolling 7d (Standard / Pro / Max) | Off by default in Settings → AI Quota; includes DeepSeek/Qwen/Kimi/GLM cost rates |
 
 ---
 
 <a id="installation"></a>
 ## Installation & Updates
 
-### Option 1: Download Latest Release (`v1.0.0`, Recommended)
+### Option 1: Download Latest Release (`v1.1.0`, Recommended)
 
-1. Download **`NotchHub-1.0.0-arm64.dmg`** (or `.zip`) from [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
+1. Download **`NotchHub-1.1.0-arm64.dmg`** (or `.zip`) from [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Open the DMG and drag `NotchHub.app` into `Applications`.
 3. **First-launch Gatekeeper clearance (unnotarized open-source build)**:
    ```bash
@@ -131,7 +133,7 @@ cd NotchHub
 cd Packages/NotchKit && swift test && cd ../..
 
 # Build Release .app, .dmg, and .zip into dist/
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.1.0
 ```
 
 ---

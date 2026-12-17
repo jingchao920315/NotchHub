@@ -42,8 +42,8 @@ targets:
       path: App/Resources/Info.plist
       properties:
         CFBundleDisplayName: NotchHub
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "101"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "110"
         LSUIElement: true
         LSMinimumSystemVersion: "14.0"
         CFBundleURLTypes:
@@ -74,8 +74,8 @@ targets:
       path: Widgets/Info.plist
       properties:
         CFBundleDisplayName: NotchHub
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "101"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "110"
         LSMinimumSystemVersion: "14.0"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

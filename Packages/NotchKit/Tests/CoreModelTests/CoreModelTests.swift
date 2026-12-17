@@ -8,7 +8,20 @@ import Foundation
 @Suite struct CoreModelTests {
     @Test func configCodableRoundTrip() throws {
         var cfg = AppConfig()
+        #expect(cfg.instances.isEmpty)
+        #expect(MenuBarInstance.presets().count >= 6)
+        #expect(cfg.aiAntigravityEnabled == true)
+        #expect(cfg.aiClaudeEnabled == true)
+        #expect(cfg.aiCodexEnabled == true)
+        #expect(cfg.aiOpenClawEnabled == false)
+        #expect(cfg.aiQwenCodeEnabled == false)
+        #expect(cfg.aiKimiCodeEnabled == false)
+        #expect(cfg.aiTraeEnabled == false)
+        #expect(cfg.aiCodeBuddyEnabled == false)
+        #expect(cfg.aiQoderEnabled == false)
+        #expect(cfg.aiOpenCodeEnabled == false)
         cfg.aiClaudePlan = .pro
+        cfg.aiDomesticPlan = .max
         cfg.quickActionsPerRow = 5
         cfg.batteryColors.chargingHex = "#00FF00"
         cfg.menuBarStyle = .dualRing
@@ -18,9 +31,10 @@ import Foundation
         let decoded = try JSONDecoder().decode(AppConfig.self, from: data)
         #expect(decoded == cfg)
 
-        let instData = try ConfigStore.exportInstances(cfg.instances)
+        let presets = MenuBarInstance.presets()
+        let instData = try ConfigStore.exportInstances(presets)
         let instDecoded = try ConfigStore.importInstances(from: instData)
-        #expect(instDecoded == cfg.instances)
+        #expect(instDecoded == presets)
     }
 
     @Test func legacyConfigBackwardCompatibilityAndPlacementMatrix() throws {
@@ -34,6 +48,16 @@ import Foundation
         """.data(using: .utf8)!
 
         let decoded = try JSONDecoder().decode(AppConfig.self, from: legacyJSON)
+        #expect(decoded.aiAntigravityEnabled == true)
+        #expect(decoded.aiClaudeEnabled == true)
+        #expect(decoded.aiCodexEnabled == true)
+        #expect(decoded.aiOpenClawEnabled == false)
+        #expect(decoded.aiQwenCodeEnabled == false)
+        #expect(decoded.aiKimiCodeEnabled == false)
+        #expect(decoded.aiTraeEnabled == false)
+        #expect(decoded.aiCodeBuddyEnabled == false)
+        #expect(decoded.aiQoderEnabled == false)
+        #expect(decoded.aiOpenCodeEnabled == false)
         #expect(decoded.iconPlacement == .menuBarOnly)
         #expect(decoded.dockAppearance == .system)
         #expect(decoded.dockShowBadge == false)
@@ -123,8 +147,12 @@ import Foundation
     @Test @MainActor func tokenFormatting() {
         let store = MetricsStore(config: AppConfig())
         #expect(store.formatToken(.claude5h) == "—")
+        #expect(store.formatToken(.openClaw5h) == "—")
+        #expect(store.formatToken(.qwen5h) == "—")
+        #expect(store.formatToken(.kimi5h) == "—")
         #expect(store.formatToken(.aiTodayTokens) == "0")
         #expect(store.formatToken(.aiTodayCost) == "$0.00")
+        #expect(MetricToken.openClaw5h.cleanTitle == "OpenClaw 5h")
     }
 
     @Test @MainActor func widgetSnapshotCreationAndRoundTrip() throws {
@@ -146,6 +174,8 @@ import Foundation
         #expect(decoded.batteryPercent == snap.batteryPercent)
         #expect(decoded.bluetoothDevices == snap.bluetoothDevices)
         #expect(decoded.todayCostText == snap.todayCostText)
+        #expect(decoded.displayProviders.count == 3)
+        #expect(decoded.displayProviders == snap.displayProviders)
     }
 
     @Test func samplingProfilePresetsAndFoolproofNormalization() {

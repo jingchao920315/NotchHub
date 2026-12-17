@@ -83,6 +83,12 @@ public struct WidgetSnapshot: Codable, Equatable, Sendable {
     public var antigravity: WidgetAIProvider
     public var codex: WidgetAIProvider
     public var claude: WidgetAIProvider
+    public var providers: [WidgetAIProvider]
+
+    public var displayProviders: [WidgetAIProvider] {
+        let base = providers.isEmpty ? [antigravity, codex, claude] : providers
+        return Array(base.prefix(3))
+    }
 
     public init(
         updatedAt: Date = Date(),
@@ -107,7 +113,8 @@ public struct WidgetSnapshot: Codable, Equatable, Sendable {
         peakWeeklyPercent: Double = 24,
         antigravity: WidgetAIProvider = WidgetAIProvider(name: "Antigravity", symbol: "atom", installed: true, fiveHourPercent: 62, weeklyPercent: 24),
         codex: WidgetAIProvider = WidgetAIProvider(name: "Codex", symbol: "terminal.fill", installed: true, fiveHourPercent: 31, weeklyPercent: 9),
-        claude: WidgetAIProvider = WidgetAIProvider(name: "Claude", symbol: "sparkles", installed: true, fiveHourPercent: 18, weeklyPercent: 7)
+        claude: WidgetAIProvider = WidgetAIProvider(name: "Claude", symbol: "sparkles", installed: true, fiveHourPercent: 18, weeklyPercent: 7),
+        providers: [WidgetAIProvider]? = nil
     ) {
         self.updatedAt = updatedAt
         self.accentHex = accentHex
@@ -132,6 +139,36 @@ public struct WidgetSnapshot: Codable, Equatable, Sendable {
         self.antigravity = antigravity
         self.codex = codex
         self.claude = claude
+        self.providers = providers ?? [antigravity, codex, claude]
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let def = WidgetSnapshot()
+        updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt) ?? def.updatedAt
+        accentHex = try c.decodeIfPresent(String.self, forKey: .accentHex) ?? def.accentHex
+        showRingLabels = try c.decodeIfPresent(Bool.self, forKey: .showRingLabels) ?? def.showRingLabels
+        hasBattery = try c.decodeIfPresent(Bool.self, forKey: .hasBattery) ?? def.hasBattery
+        batteryPercent = try c.decodeIfPresent(Int.self, forKey: .batteryPercent) ?? def.batteryPercent
+        isCharging = try c.decodeIfPresent(Bool.self, forKey: .isCharging) ?? def.isCharging
+        bluetoothDevices = try c.decodeIfPresent([WidgetBluetoothDevice].self, forKey: .bluetoothDevices) ?? def.bluetoothDevices
+        cpuPercent = try c.decodeIfPresent(Double.self, forKey: .cpuPercent) ?? def.cpuPercent
+        gpuPercent = try c.decodeIfPresent(Double.self, forKey: .gpuPercent) ?? def.gpuPercent
+        memoryPercent = try c.decodeIfPresent(Double.self, forKey: .memoryPercent) ?? def.memoryPercent
+        memoryUsedText = try c.decodeIfPresent(String.self, forKey: .memoryUsedText) ?? def.memoryUsedText
+        diskPercent = try c.decodeIfPresent(Double.self, forKey: .diskPercent) ?? def.diskPercent
+        cpuTemp = try c.decodeIfPresent(Double.self, forKey: .cpuTemp)
+        netDownText = try c.decodeIfPresent(String.self, forKey: .netDownText) ?? def.netDownText
+        wifiLabel = try c.decodeIfPresent(String.self, forKey: .wifiLabel) ?? def.wifiLabel
+        displayAwake = try c.decodeIfPresent(Bool.self, forKey: .displayAwake) ?? def.displayAwake
+        todayTokensText = try c.decodeIfPresent(String.self, forKey: .todayTokensText) ?? def.todayTokensText
+        todayCostUSD = try c.decodeIfPresent(Double.self, forKey: .todayCostUSD) ?? def.todayCostUSD
+        todayCostText = try c.decodeIfPresent(String.self, forKey: .todayCostText) ?? def.todayCostText
+        peakWeeklyPercent = try c.decodeIfPresent(Double.self, forKey: .peakWeeklyPercent) ?? def.peakWeeklyPercent
+        antigravity = try c.decodeIfPresent(WidgetAIProvider.self, forKey: .antigravity) ?? def.antigravity
+        codex = try c.decodeIfPresent(WidgetAIProvider.self, forKey: .codex) ?? def.codex
+        claude = try c.decodeIfPresent(WidgetAIProvider.self, forKey: .claude) ?? def.claude
+        providers = try c.decodeIfPresent([WidgetAIProvider].self, forKey: .providers) ?? [antigravity, codex, claude]
     }
 
     /// 供「编辑小组件」画廊与初始占位显示的高质感示例快照

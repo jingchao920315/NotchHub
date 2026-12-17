@@ -1,3 +1,4 @@
+import AppKit
 import Charts
 import CoreModel
 import SwiftUI
@@ -799,5 +800,137 @@ struct BreadcrumbLabel: View {
                 .lineLimit(1)
         }
         .animation(.easeOut(duration: 0.16), value: current)
+    }
+}
+
+/// 支持鼠标垂直滚轮转横向滚动、原生横向滚轮与左键拖动的水平滚动容器
+struct HorizontalWheelScrollView<Content: View>: NSViewRepresentable {
+    @ViewBuilder let content: () -> Content
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(rootView: content())
+    }
+
+    func makeNSView(context: Context) -> HorizontalMouseScrollView {
+        let scrollView = HorizontalMouseScrollView()
+        scrollView.drawsBackground = false
+        scrollView.backgroundColor = .clear
+        scrollView.hasHorizontalScroller = false
+        scrollView.hasVerticalScroller = false
+        scrollView.autohidesScrollers = true
+        scrollView.horizontalScrollElasticity = .allowed
+        scrollView.verticalScrollElasticity = .none
+        scrollView.usesPredominantAxisScrolling = false
+
+        let hostingView = context.coordinator.hostingView
+        hostingView.translatesAutoresizingMaskIntoConstraints = true
+        scrollView.documentView = hostingView
+        scrollView.syncDocumentFrame()
+        return scrollView
+    }
+
+    func updateNSView(_ scrollView: HorizontalMouseScrollView, context: Context) {
+        context.coordinator.hostingView.rootView = content()
+        context.coordinator.hostingView.invalidateIntrinsicContentSize()
+        scrollView.syncDocumentFrame()
+    }
+
+    @MainActor
+    final class Coordinator {
+        let hostingView: NSHostingView<Content>
+
+        init(rootView: Content) {
+            self.hostingView = NSHostingView(rootView: rootView)
+        }
+    }
+}
+
+@MainActor
+final class HorizontalMouseScrollView: NSScrollView {
+    private var panStartOriginX: CGFloat = 0
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        let pan = NSPanGestureRecognizer(target: self, action: #selector(handlePan(_:)))
+        pan.buttonMask = 0x1
+        pan.delaysPrimaryMouseButtonEvents = false
+        addGestureRecognizer(pan)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override var intrinsicContentSize: NSSize {
+        let height = max(documentView?.fittingSize.height ?? 0, 28)
+        return NSSize(width: NSView.noIntrinsicMetric, height: height)
+    }
+
+    override func layout() {
+        super.layout()
+        syncDocumentFrame()
+    }
+
+    func syncDocumentFrame() {
+        guard let docView = documentView else { return }
+        docView.layoutSubtreeIfNeeded()
+        let fit = docView.fittingSize
+        let targetWidth = max(contentView.bounds.width, fit.width)
+        let targetHeight = max(contentView.bounds.height, fit.height)
+        if abs(docView.frame.width - targetWidth) > 0.5 || abs(docView.frame.height - targetHeight) > 0.5 {
+            docView.frame = NSRect(x: 0, y: 0, width: targetWidth, height: targetHeight)
+        }
+        let maxOffsetX = max(0, targetWidth - contentView.bounds.width)
+        if contentView.bounds.origin.x > maxOffsetX {
+            contentView.scroll(to: NSPoint(x: maxOffsetX, y: 0))
+            reflectScrolledClipView(contentView)
+        }
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        guard let docView = documentView else {
+            super.scrollWheel(with: event)
+            return
+        }
+        let maxOffsetX = max(0, docView.frame.width - contentView.bounds.width)
+        guard maxOffsetX > 0.5 else {
+            super.scrollWheel(with: event)
+            return
+        }
+
+        let dx = event.scrollingDeltaX
+        let dy = event.scrollingDeltaY
+
+        // 触控板双指横向滑动或横向滚轮（如拇指滚轮）交由系统原生弹性滚动处理
+        if abs(dx) >= abs(dy), abs(dx) > 0.01 {
+            super.scrollWheel(with: event)
+            return
+        }
+
+        // 鼠标垂直滚轮（或光标悬停在本条上方的垂直微调）转换为平滑横向滚动并吞掉事件
+        guard abs(dy) > 0.01 else { return }
+        let delta = event.hasPreciseScrollingDeltas ? dy : dy * 18.0
+        let targetX = min(max(0, contentView.bounds.origin.x - delta), maxOffsetX)
+        contentView.scroll(to: NSPoint(x: targetX, y: 0))
+        reflectScrolledClipView(contentView)
+    }
+
+    @objc private func handlePan(_ recognizer: NSPanGestureRecognizer) {
+        guard let docView = documentView else { return }
+        let maxOffsetX = max(0, docView.frame.width - contentView.bounds.width)
+        guard maxOffsetX > 0.5 else { return }
+
+        switch recognizer.state {
+        case .began:
+            panStartOriginX = contentView.bounds.origin.x
+        case .changed:
+            let translationX = recognizer.translation(in: self).x
+            let targetX = min(max(0, panStartOriginX - translationX), maxOffsetX)
+            contentView.scroll(to: NSPoint(x: targetX, y: 0))
+            reflectScrolledClipView(contentView)
+        default:
+            break
+        }
     }
 }

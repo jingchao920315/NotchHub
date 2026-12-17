@@ -73,13 +73,13 @@
 - **選單列 & 程式塢雙棲顯示 + 自訂擴充條**
   - 支援 **僅選單列 / 僅程式塢 / 兩處同時**，選擇「僅程式塢」可徹底釋放瀏海兩側空間。
   - 原生程式塢 Squircle 即時圖示（跟隨系統 / 深色 / 淺色與告警角標），面板支援頂部與底部（含自動隱藏程式塢）氣泡箭頭。
-  - 選單列主圖示提供 **經典緊湊三合一**、**現代膠囊** 與 **電量 + AI 雙環**，支援 23 種系統/AI Token 擴充條與 JSON 匯入匯出。
+  - 選單列主圖示提供 **經典緊湊三合一**、**現代膠囊** 與 **電量 + AI 雙環**；自訂擴充條預設精簡不佔空間，可在全新互動式編輯器中一鍵套用範本或自由編排 30+ 系統與 AI Token（支援拖曳排序與 JSON 匯入匯出）。
 
 - **4 款 macOS 官方桌面小工具（WidgetKit Extension）**
-  - 提供 **裝置電量圓環 (2×2)**、**AI 額度看板 (2×2)**、**系統效能圓環 (2×2)** 與 **全能聚合看板 (4×2)**，與系統原生「行事曆」「電池」小工具完全相容互斥讓位，並支援點擊深度連結直達分頁。
+  - 提供 **裝置電量圓環 (2×2)**、**AI 額度看板 (2×2)**、**系統效能圓環 (2×2)** 與 **全能聚合看板 (4×2)**，與系統原生「行事曆」「電池」小工具完全相容互斥讓位，內建 3 步加入導引與一鍵重新整理列表排障。
 
-- **AI 程式設計工具 5h / 週額度與 Token 統計**
-  - 本機追蹤 **Antigravity**、**Codex CLI** 與 **Claude Code** 的 **5 小時額度**、**週額度**、重置倒數、近 30 分鐘消耗速率與預估耗盡時間、24 小時分布與依模型/專案費用估算。
+- **10 款 AI 程式設計工具 5h / 週額度與 Token 統計**
+  - 預設開啟 **Antigravity**、**Codex CLI** 與 **Claude Code**，並支援依需求開啟 **OpenClaw / 智譜**、**Qwen Code**、**Kimi Code**、**Trae / MarsCode**、**CodeBuddy**、**Qoder** 與 **OpenCode**（含 DeepSeek、Qwen、Kimi、GLM、豆包、MiniMax 等模型費用估算），切換列支援滑鼠滾輪與拖曳橫向滑動。
 
 - **240° 弧形硬體儀表板 & 快捷系統控制**
   - **效能**：CPU `P核/E核`（含逐核即時柱圖）與 GPU 240° 開放弧形儀表板、三段式記憶體結構條、60 秒高耗電行程排行。
@@ -96,18 +96,19 @@
 
 | 工具 | 本機資料路徑 | 額度計算方式 | 說明 |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 工作階段區塊 + 滾動 7 天（Free / Pro / Ultra 估算） | 略過 `transcript_full.jsonl` 與 `scratch/` |
-| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（讀取 `rate_limits.primary/secondary`） | 自動拆分 `cached_input_tokens` 避免重複計算 |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 區塊本機估算（Pro / Max 5x / Max 20x） | 同 `message.id` 去重；OAuth 官方介面預設關閉 |
+| **Antigravity** | `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` | 5h 工作階段區塊 + 滾動 7 天（Free / Pro / Ultra 估算） | 預設開啟；略過 `transcript_full.jsonl` 與 `scratch/` |
+| **Codex CLI** | `~/.codex/sessions/**/*.jsonl` | **官方原值**（讀取 `rate_limits.primary/secondary`） | 預設開啟；自動拆分 `cached_input_tokens` |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | 5h 區塊本機估算（Pro / Max 5x / Max 20x） | 預設開啟；同 `message.id` 去重（OAuth 預設關閉） |
+| **OpenClaw / Qwen / Kimi / Trae / CodeBuddy / Qoder / OpenCode** | `~/.openclaw`、`~/.qwen`、`~/.kimi*`、`~/.trae`、`~/.codebuddy`、`~/.qoder`、`~/.local/share/opencode` | 5h 區塊 + 滾動 7 天（標準 / 專業 / 旗艦估算） | 預設關閉，可於設定「AI 額度」依需求開啟；內含 DeepSeek/Qwen/Kimi/GLM 費率 |
 
 ---
 
 <a id="installation"></a>
 ## 安裝與升級指南
 
-### 方式一：下載最新正式版（`v1.0.0`，推薦）
+### 方式一：下載最新正式版（`v1.1.0`，推薦）
 
-1. 前往 [**GitHub Releases 頁面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下載最新的 `NotchHub-1.0.0-arm64.dmg`（或 `.zip`）。
+1. 前往 [**GitHub Releases 頁面**](https://github.com/jingchao920315/NotchHub/releases/latest) 下載最新的 `NotchHub-1.1.0-arm64.dmg`（或 `.zip`）。
 2. 將 `NotchHub.app` 拖入 `Applications`（應用程式）資料夾。
 3. **首次啟動放行（未公證開源軟體說明）**：
    ```bash
@@ -127,7 +128,7 @@ git clone https://github.com/jingchao920315/NotchHub.git
 cd NotchHub
 
 cd Packages/NotchKit && swift test && cd ../..
-./scripts/build-release.sh 1.0.0
+./scripts/build-release.sh 1.1.0
 ```
 
 ---

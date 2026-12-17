@@ -1,6 +1,7 @@
 import AppKit
 import CoreModel
 import SwiftUI
+import WidgetShared
 
 // MARK: - 新用户引导与匿名活跃统计授权（行为契约对齐 status-trio，NotchHub Bento 视觉风格）
 
@@ -11,6 +12,7 @@ struct TelemetryOnboardingView: View {
     let onCustomize: (Bool) -> Void
 
     @State private var optIn: Bool
+    @State private var showWidgetGuide = false
     @Environment(\.colorScheme) private var colorScheme
 
     init(
@@ -38,6 +40,14 @@ struct TelemetryOnboardingView: View {
         .padding(20)
         .frame(width: 548)
         .background(colorScheme == .dark ? Color(red: 0.085, green: 0.095, blue: 0.125) : Color(nsColor: .windowBackgroundColor))
+        .sheet(isPresented: $showWidgetGuide) {
+            WidgetSetupGuideSheet(
+                accent: ThemePalette.accent(for: store.config.accentTheme),
+                onSyncNow: {
+                    WidgetSnapshotStore.writeFromHost(store.makeWidgetSnapshot())
+                }
+            )
+        }
     }
 
     private var headerSection: some View {
@@ -77,21 +87,31 @@ struct TelemetryOnboardingView: View {
                 guideTile(
                     symbol: "battery.75",
                     tint: .green,
-                    title: "三合一实时内核",
+                    title: "三合一实时图标",
                     desc: "外环系统电量、中心 Wi‑Fi/耳机状态、底条音量与 AI 指示点"
                 )
                 guideTile(
                     symbol: "computermouse.fill",
                     tint: Color.accentColor,
                     title: "快捷交互方式",
-                    desc: "左键展开 Bento 工作台 · 右键呼出快捷菜单 · ⌥⌘S 全局切换"
+                    desc: "左键展开工作台 · 右键呼出快捷菜单 · ⌥⌘S 全局切换"
                 )
                 guideTile(
                     symbol: "rectangle.3.group",
                     tint: .cyan,
                     title: "系统桌面小组件",
                     desc: "桌面右键「编辑小组件…」搜索 NotchHub 添加 4 款原生小组件"
-                )
+                ) {
+                    Button {
+                        showWidgetGuide = true
+                    } label: {
+                        Text("查看 3 步添加引导 →")
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundStyle(.cyan)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
+                }
             }
         }
         .padding(12)
@@ -204,7 +224,13 @@ struct TelemetryOnboardingView: View {
         }
     }
 
-    private func guideTile(symbol: String, tint: Color, title: String, desc: String) -> some View {
+    private func guideTile<Footer: View>(
+        symbol: String,
+        tint: Color,
+        title: String,
+        desc: String,
+        @ViewBuilder footer: () -> Footer = { EmptyView() }
+    ) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Image(systemName: symbol)
                 .font(.system(size: 13, weight: .semibold))
@@ -220,6 +246,9 @@ struct TelemetryOnboardingView: View {
                 .font(.system(size: 10.5))
                 .foregroundStyle(Color.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 0)
+            footer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(9)

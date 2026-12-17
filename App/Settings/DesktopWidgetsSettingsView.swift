@@ -8,6 +8,7 @@ struct DesktopWidgetsSettingsView: View {
     @Bindable var store: MetricsStore
     let lastSyncedAt: Date?
     let onSyncNow: () -> Void
+    @State private var showGuideSheet = false
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
@@ -16,45 +17,22 @@ struct DesktopWidgetsSettingsView: View {
 
         Form {
             Section {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .center, spacing: 10) {
-                        Image(systemName: "rectangle.3.group.fill")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(accent)
-                            .frame(width: 34, height: 34)
-                            .background(accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("已接入 macOS 原生 WidgetKit 桌面小组件")
-                                .font(.system(size: 13.5, weight: .semibold))
-                            Text("支持系统白框落位吸附、自动排斥原生小组件（如日历/电池）、桌面暗色与半透明质感，点击小组件可直达对应工作台标签页。")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+                VStack(alignment: .leading, spacing: 12) {
+                    WidgetSetupGuideContent(accent: accent, onSyncNow: onSyncNow)
 
                     Divider()
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("添加到桌面的方法（与系统自带小组件完全一致）：")
-                            .font(.system(size: 12, weight: .semibold))
-                        Text("1. 在桌面空白处 **右键点击** → 选择 **「编辑小组件…」**")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text("2. 在左侧列表搜索 **NotchHub**，即可看到下方 4 款小组件")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text("3. 拖放到桌面任意位置，即可与苹果日历等原生小组件自动对齐、互相让位")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-
-                    HStack {
-                        Button("立即同步并刷新系统小组件") {
+                    HStack(spacing: 8) {
+                        Button("立即刷新数据") {
                             onSyncNow()
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(accent)
+
+                        Button("添加步骤…") {
+                            showGuideSheet = true
+                        }
+                        .buttonStyle(.bordered)
 
                         Spacer()
 
@@ -69,20 +47,20 @@ struct DesktopWidgetsSettingsView: View {
                 }
                 .padding(.vertical, 4)
             } header: {
-                Text("原生桌面小组件（WidgetKit）")
+                Text("桌面小组件")
             }
 
-            Section("显示偏好（实时同步至系统小组件）") {
+            Section("显示偏好") {
                 Toggle("圆环中心显示百分比 / 费用读数", isOn: $store.config.desktopWidgets.showRingLabels)
                     .onChange(of: store.config.desktopWidgets.showRingLabels) { _, _ in
                         onSyncNow()
                     }
-                Text("关闭后将呈现与系统「电池」小组件完全一致的极简纯圆环 + 设备图标视觉。")
+                Text("关闭后仅显示圆环与图标。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Section("可用桌面小组件画廊（4 款官方样式）") {
+            Section("小组件样式") {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     galleryCard(
                         kind: .deviceRings,
@@ -128,6 +106,9 @@ struct DesktopWidgetsSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .sheet(isPresented: $showGuideSheet) {
+            WidgetSetupGuideSheet(accent: accent, onSyncNow: onSyncNow)
+        }
     }
 
     private func galleryCard<Content: View>(

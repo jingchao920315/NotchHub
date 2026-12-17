@@ -72,13 +72,13 @@ En los MacBook con notch, el espacio en la barra de menús es muy limitado. **No
 
 - **Ubicación en Barra de menús y/o Dock + Tiras personalizadas**
   - Elige **Solo barra de menús**, **Solo Dock** o **Ambos**, con icono Squircle en vivo en el Dock (tema claro/oscuro/sistema y flecha adaptativa incluso con Dock oculto automáticamente).
-  - 3 estilos principales y 23 tokens de telemetría con importación/exportación JSON.
+  - 3 estilos principales; las tiras personalizadas vienen desactivadas por defecto y se editan en el nuevo editor interactivo con 30+ tokens y plantillas JSON.
 
 - **4 Widgets Oficiales de macOS (WidgetKit)**
-  - **Anillos de batería (2×2)**, **Panel de cuotas IA (2×2)**, **Anillos de rendimiento (2×2)** y **Panel completo (4×2)** compatibles con la cuadrícula nativa de macOS.
+  - **Anillos de batería (2×2)**, **Panel de cuotas IA (2×2)**, **Anillos de rendimiento (2×2)** y **Panel completo (4×2)** con guía visual en 3 pasos y recarga en un clic.
 
-- **Cuotas IA (5h / 7d) y Telemetría de 240°**
-  - Soporte local para **Antigravity**, **Codex CLI** y **Claude Code**; indicadores de arco de 240°, lectura Bluetooth multipunto IOKit + HID y temporizadores de pantalla activa.
+- **10 Cuotas IA (5h / 7d) y Telemetría de 240°**
+  - Soporte local para **Antigravity**, **Codex CLI**, **Claude Code** (activos por defecto) más **OpenClaw**, **Qwen Code**, **Kimi Code**, **Trae**, **CodeBuddy**, **Qoder** y **OpenCode** (desactivados por defecto, activables bajo demanda) con desplazamiento horizontal mediante rueda del ratón o arrastre.
 
 - **Muestreo inteligente anti-errores · Actualización en un clic · Privacidad**
   - Perfiles **Precisión / Equilibrado (recomendado) / Rendimiento / Ahorro** y ajuste personalizado con restricción (`idle >= active`), reducción automática con batería y verificación `SHA256` en cada actualización.
@@ -97,11 +97,11 @@ En los MacBook con notch, el espacio en la barra de menús es muy limitado. **No
 ---
 
 <a id="installation"></a>
-## Instalación (`v1.0.0`)
+## Instalación (`v1.1.0`)
 
-1. Descarga **`NotchHub-1.0.0-arm64.dmg`** (o `.zip`) desde [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
+1. Descarga **`NotchHub-1.1.0-arm64.dmg`** (o `.zip`) desde [**GitHub Releases**](https://github.com/jingchao920315/NotchHub/releases/latest).
 2. Arrastra `NotchHub.app` a `Applications` y, la primera vez, ejecuta `xattr -cr /Applications/NotchHub.app` (o haz clic en **Abrir de todos modos**).
-3. Compilar desde código fuente: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.0.0`.
+3. Compilar desde código fuente: `brew install xcodegen`, `cd Packages/NotchKit && swift test`, `./scripts/build-release.sh 1.1.0`.
 
 ---
 

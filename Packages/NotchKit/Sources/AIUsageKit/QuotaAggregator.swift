@@ -100,39 +100,16 @@ public enum QuotaAggregator {
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> ProviderUsageSummary {
-        let blocks = buildFiveHourBlocks(events: events, calendar: calendar)
-        let active5h = activeFiveHourUsage(blocks: blocks, now: now)
         let limit5h = plan.fiveHourLimit(custom: custom5hLimit)
         let limitWeek = plan.weeklyLimit(custom: custom5hLimit)
-
-        let estimated5h = QuotaWindow(
-            kind: .fiveHour,
-            usedPercent: Double(active5h.weightedTokens) / Double(limit5h) * 100.0,
-            resetsAt: active5h.resetsAt,
-            source: .estimated
-        )
-
-        let weekStart = now.addingTimeInterval(-7 * 86400)
-        let weekWeighted = events.filter { $0.timestamp >= weekStart && $0.timestamp <= now }
-            .reduce(0) { $0 + $1.weightedTokens }
-        let estimatedWeek = QuotaWindow(
-            kind: .weekly,
-            usedPercent: Double(weekWeighted) / Double(limitWeek) * 100.0,
-            resetsAt: nil,
-            source: .estimated
-        )
-
-        let fiveHour = officialQuota?.fiveHour ?? estimated5h
-        let weekly = officialQuota?.weekly ?? estimatedWeek
-
-        return buildSummary(
+        return summarizeBlockEstimated(
             provider: .claudeCode,
-            installed: installed,
-            planLabel: plan.displayName,
             events: events,
-            fiveHour: fiveHour,
-            weekly: weekly,
-            fiveHourLimitForBurnRate: limit5h,
+            planLabel: plan.displayName,
+            limit5h: limit5h,
+            limitWeek: limitWeek,
+            officialQuota: officialQuota,
+            installed: installed,
             parseErrors: parseErrors,
             now: now,
             calendar: calendar
@@ -148,10 +125,62 @@ public enum QuotaAggregator {
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> ProviderUsageSummary {
-        let blocks = buildFiveHourBlocks(events: events, calendar: calendar)
-        let active5h = activeFiveHourUsage(blocks: blocks, now: now)
         let limit5h = plan.fiveHourLimit(custom: custom5hLimit)
         let limitWeek = plan.weeklyLimit(custom: custom5hLimit)
+        return summarizeBlockEstimated(
+            provider: .antigravity,
+            events: events,
+            planLabel: plan.displayName,
+            limit5h: limit5h,
+            limitWeek: limitWeek,
+            officialQuota: nil,
+            installed: installed,
+            parseErrors: parseErrors,
+            now: now,
+            calendar: calendar
+        )
+    }
+
+    public static func summarizeDomestic(
+        provider: AIProviderID,
+        events: [UsageEvent],
+        plan: DomesticAgentPlan,
+        custom5hLimit: Int,
+        installed: Bool,
+        parseErrors: Int,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> ProviderUsageSummary {
+        let limit5h = plan.fiveHourLimit(custom: custom5hLimit)
+        let limitWeek = plan.weeklyLimit(custom: custom5hLimit)
+        return summarizeBlockEstimated(
+            provider: provider,
+            events: events,
+            planLabel: plan.displayName,
+            limit5h: limit5h,
+            limitWeek: limitWeek,
+            officialQuota: nil,
+            installed: installed,
+            parseErrors: parseErrors,
+            now: now,
+            calendar: calendar
+        )
+    }
+
+    private static func summarizeBlockEstimated(
+        provider: AIProviderID,
+        events: [UsageEvent],
+        planLabel: String,
+        limit5h: Int,
+        limitWeek: Int,
+        officialQuota: (fiveHour: QuotaWindow?, weekly: QuotaWindow?)?,
+        installed: Bool,
+        parseErrors: Int,
+        now: Date,
+        calendar: Calendar
+    ) -> ProviderUsageSummary {
+        let blocks = buildFiveHourBlocks(events: events, calendar: calendar)
+        let active5h = activeFiveHourUsage(blocks: blocks, now: now)
 
         let estimated5h = QuotaWindow(
             kind: .fiveHour,
@@ -171,12 +200,12 @@ public enum QuotaAggregator {
         )
 
         return buildSummary(
-            provider: .antigravity,
+            provider: provider,
             installed: installed,
-            planLabel: plan.displayName,
+            planLabel: planLabel,
             events: events,
-            fiveHour: estimated5h,
-            weekly: estimatedWeek,
+            fiveHour: officialQuota?.fiveHour ?? estimated5h,
+            weekly: officialQuota?.weekly ?? estimatedWeek,
             fiveHourLimitForBurnRate: limit5h,
             parseErrors: parseErrors,
             now: now,

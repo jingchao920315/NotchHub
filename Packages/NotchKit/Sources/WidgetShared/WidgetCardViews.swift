@@ -283,9 +283,9 @@ public struct NotchAIRingsCardView: View {
                     .foregroundStyle(.secondary)
             }
 
-            providerBlock(snapshot.antigravity, barColor: barBlue)
-            providerBlock(snapshot.codex, barColor: barBlue)
-            providerBlock(snapshot.claude, barColor: barBlue)
+            ForEach(Array(snapshot.displayProviders.enumerated()), id: \.offset) { _, p in
+                providerBlock(p, barColor: barBlue)
+            }
         }
     }
 
@@ -470,9 +470,9 @@ public struct NotchDashboardMediumCardView: View {
                         .lineLimit(1)
                 }
 
-                aiPillRow(snapshot.antigravity, shortName: "AGY", barColor: barBlue)
-                aiPillRow(snapshot.codex, shortName: "Codex", barColor: barBlue)
-                aiPillRow(snapshot.claude, shortName: "Claude", barColor: barBlue)
+                ForEach(Array(snapshot.displayProviders.enumerated()), id: \.offset) { _, p in
+                    aiPillRow(p, shortName: p.name, barColor: barBlue)
+                }
 
                 Spacer(minLength: 0)
 

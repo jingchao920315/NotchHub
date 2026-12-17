@@ -23,12 +23,7 @@ struct AIQuotaTabView: View {
                 )
             }
 
-            Picker("工具", selection: $selectedProvider) {
-                ForEach(AIProviderID.allCases) { p in
-                    Text(p.displayName).tag(p)
-                }
-            }
-            .pickerStyle(.segmented)
+            providerSelectorStrip
 
             if let summary = store.aiUsage.providers[selectedProvider] {
                 if !summary.installed {
@@ -36,7 +31,11 @@ struct AIQuotaTabView: View {
                         Text("未检测到 \(selectedProvider.displayName) 本地会话日志")
                             .font(.system(size: 12.5, weight: .semibold))
                             .foregroundStyle(palette.textPrimary)
-                        Text("运行一次该工具后，日志会自动落盘并被 NotchHub 实时统计。")
+                        Text("扫描路径：\(selectedProvider.defaultPathHint)")
+                            .font(.system(size: 10.5, design: .monospaced))
+                            .foregroundStyle(palette.textMuted)
+                            .textSelection(.enabled)
+                        Text("运行一次该工具并产生对话后，日志会自动落盘并被 NotchHub 实时统计。")
                             .font(.system(size: 11))
                             .foregroundStyle(palette.textSecondary)
                     }
@@ -54,14 +53,72 @@ struct AIQuotaTabView: View {
             }
         }
         .onAppear {
-            if store.config.aiAntigravityEnabled && (store.aiUsage.antigravitySummary?.installed == true) {
-                selectedProvider = .antigravity
-            } else if store.config.aiCodexEnabled && (store.aiUsage.codexSummary?.installed == true) {
-                selectedProvider = .codex
-            } else if store.config.aiClaudeEnabled {
-                selectedProvider = .claudeCode
+            if let firstInstalled = orderedDisplayProviders.first(where: { store.aiUsage.providers[$0]?.installed == true }) {
+                selectedProvider = firstInstalled
+            } else if let firstEnabled = orderedDisplayProviders.first {
+                selectedProvider = firstEnabled
             }
         }
+        .onChange(of: orderedDisplayProviders) { _, newList in
+            if !newList.contains(selectedProvider), let fallback = newList.first {
+                selectedProvider = fallback
+            }
+        }
+    }
+
+    private var orderedDisplayProviders: [AIProviderID] {
+        let enabled = AIProviderID.allCases.filter { store.config.isProviderEnabled($0) }
+        return enabled.sorted { lhs, rhs in
+            let lInst = store.aiUsage.providers[lhs]?.installed == true
+            let rInst = store.aiUsage.providers[rhs]?.installed == true
+            if lInst != rInst { return lInst }
+            let lTok = store.aiUsage.providers[lhs]?.todayTokens ?? 0
+            let rTok = store.aiUsage.providers[rhs]?.todayTokens ?? 0
+            if lTok != rTok { return lTok > rTok }
+            return false
+        }
+    }
+
+    private var providerSelectorStrip: some View {
+        HorizontalWheelScrollView {
+            HStack(spacing: 6) {
+                ForEach(orderedDisplayProviders) { provider in
+                    let isSelected = selectedProvider == provider
+                    let isInstalled = store.aiUsage.providers[provider]?.installed == true
+                    Button {
+                        withAnimation(.easeOut(duration: 0.14)) {
+                            selectedProvider = provider
+                        }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: provider.symbol)
+                                .font(.system(size: 10.5, weight: .semibold))
+                            Text(provider.compactName)
+                                .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
+                            if isInstalled {
+                                Circle()
+                                    .fill(palette.success)
+                                    .frame(width: 5, height: 5)
+                            }
+                        }
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5.5)
+                        .foregroundStyle(isSelected ? palette.textPrimary : palette.textSecondary)
+                        .background(
+                            Capsule()
+                                .fill(isSelected ? palette.accent.opacity(0.20) : palette.controlFill)
+                        )
+                        .overlay(
+                            Capsule()
+                                .strokeBorder(isSelected ? palette.accent.opacity(0.55) : palette.cardBorder, lineWidth: isSelected ? 1.0 : 0.6)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 1)
+        }
+        .frame(height: 30)
     }
 
     private func summaryPill(_ title: String, _ value: String) -> some View {

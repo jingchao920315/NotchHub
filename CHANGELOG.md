@@ -2,6 +2,17 @@
 
 All notable changes to **NotchHub** will be documented in this file.
 
+## [1.1.0] - 2026-12-17
+
+### Added
+- **多款国内与本地 AI Coding Agent 监控**：新增支持 `OpenClaw / 智谱`、`Qwen Code`、`Kimi Code`、`Trae / MarsCode`、`CodeBuddy`、`Qoder` 与 `OpenCode`（统一合并展示在「AI 模型与 Agent」列表，新增 7 项默认关闭可按需开启），内置 DeepSeek、Qwen、Kimi、GLM / 智谱、豆包、MiniMax、混元、阶跃与文心等模型等值费用估算；桌面小组件与概览页动态展示当前活跃 AI 工具。
+- **AI 模型胶囊栏鼠标/触控板全向滑动**：AI 额度页顶部模型切换栏新增 `HorizontalWheelScrollView`，支持鼠标垂直滚轮自动转横向滚动（同时阻断外层面板误滚动）、原生横向滚轮/触控板双指滑动及鼠标左键按住拖拽。
+- **桌面小组件 3 步可视化引导与排障**：新增 `WidgetSetupGuideView`（接入桌面小组件设置页与新手引导），提供「复制 NotchHub」「露出桌面」及「刷新小组件列表」一键排障。
+
+### Changed
+- **菜单栏扩展条默认清空 + 交互式元素编辑器重构**：开箱默认不启用菜单栏扩展条；全新编辑器提供空态预设画廊、流式元素胶囊、悬停排序/删除微控件、拖拽调整以及分类搜索指标库（30+ 系统与 AI Token）。
+- **设置与引导文案精简**：去除界面中的实现技术术语与冗长副标题，文案更加直观精炼。
+
 ## [1.0.1] - 2026-12-16
 
 ### Fixed

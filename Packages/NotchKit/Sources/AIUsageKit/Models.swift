@@ -6,14 +6,50 @@ public enum AIProviderID: String, Codable, CaseIterable, Sendable, Identifiable 
     case antigravity
     case claudeCode
     case codex
+    case openClaw
+    case qwenCode
+    case kimiCode
+    case trae
+    case codeBuddy
+    case qoder
+    case openCode
 
     public var id: String { rawValue }
+
+    public var isDomestic: Bool {
+        switch self {
+        case .antigravity, .claudeCode, .codex: false
+        case .openClaw, .qwenCode, .kimiCode, .trae, .codeBuddy, .qoder, .openCode: true
+        }
+    }
 
     public var displayName: String {
         switch self {
         case .antigravity: "Antigravity"
         case .claudeCode: "Claude Code"
         case .codex: "Codex"
+        case .openClaw: "OpenClaw / 智谱"
+        case .qwenCode: "Qwen Code"
+        case .kimiCode: "Kimi Code"
+        case .trae: "Trae / MarsCode"
+        case .codeBuddy: "CodeBuddy"
+        case .qoder: "Qoder"
+        case .openCode: "OpenCode"
+        }
+    }
+
+    public var compactName: String {
+        switch self {
+        case .antigravity: "AGY"
+        case .claudeCode: "Claude"
+        case .codex: "Codex"
+        case .openClaw: "OpenClaw"
+        case .qwenCode: "Qwen"
+        case .kimiCode: "Kimi"
+        case .trae: "Trae"
+        case .codeBuddy: "CodeBuddy"
+        case .qoder: "Qoder"
+        case .openCode: "OpenCode"
         }
     }
 
@@ -22,6 +58,13 @@ public enum AIProviderID: String, Codable, CaseIterable, Sendable, Identifiable 
         case .antigravity: "A"
         case .claudeCode: "C"
         case .codex: "X"
+        case .openClaw: "OC"
+        case .qwenCode: "Q"
+        case .kimiCode: "K"
+        case .trae: "T"
+        case .codeBuddy: "CB"
+        case .qoder: "QD"
+        case .openCode: "OP"
         }
     }
 
@@ -30,6 +73,28 @@ public enum AIProviderID: String, Codable, CaseIterable, Sendable, Identifiable 
         case .antigravity: "atom"
         case .claudeCode: "sparkles"
         case .codex: "terminal"
+        case .openClaw: "pawprint.fill"
+        case .qwenCode: "cpu"
+        case .kimiCode: "moon.stars.fill"
+        case .trae: "bolt.horizontal.circle"
+        case .codeBuddy: "bubble.left.and.text.bubble.right"
+        case .qoder: "chevron.left.forwardslash.chevron.right"
+        case .openCode: "command.square"
+        }
+    }
+
+    public var defaultPathHint: String {
+        switch self {
+        case .antigravity: "~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl"
+        case .claudeCode: "~/.claude/projects/**/*.jsonl"
+        case .codex: "~/.codex/sessions/**/*.jsonl"
+        case .openClaw: "~/.openclaw/agents & ~/.openclaw-autoclaw/agents"
+        case .qwenCode: "~/.qwen/{projects,sessions,tmp}"
+        case .kimiCode: "~/.kimi-code/sessions & ~/.kimi/sessions"
+        case .trae: "~/.trae/sessions & ~/.marscode/{ai-chat,chat}"
+        case .codeBuddy: "~/.codebuddy/logs & Application Support/CodeBuddyExtension/Data"
+        case .qoder: "~/.qoder & Application Support/Qoder/User/globalStorage"
+        case .openCode: "~/.local/share/opencode/storage/message"
         }
     }
 }
@@ -57,7 +122,7 @@ public enum AntigravityPlan: String, Codable, CaseIterable, Sendable, Identifiab
         case .free: 5_000_000
         case .pro: 20_000_000
         case .ultra: 100_000_000
-        case .custom: max(100_000, custom)
+        case .custom: Swift.max(100_000, custom)
         }
     }
 
@@ -90,11 +155,42 @@ public enum ClaudePlan: String, Codable, CaseIterable, Sendable, Identifiable {
         case .pro: 7_000_000
         case .max5x: 35_000_000
         case .max20x: 140_000_000
-        case .custom: max(100_000, custom)
+        case .custom: Swift.max(100_000, custom)
         }
     }
 
     /// 周窗口估算加权 token 上限
+    public func weeklyLimit(custom: Int) -> Int {
+        fiveHourLimit(custom: custom) * 10
+    }
+}
+
+public enum DomesticAgentPlan: String, Codable, CaseIterable, Sendable, Identifiable {
+    case standard
+    case pro
+    case max
+    case custom
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .standard: "标准版 (10M/5h)"
+        case .pro: "专业版 (30M/5h)"
+        case .max: "旗舰版 (100M/5h)"
+        case .custom: "自定义"
+        }
+    }
+
+    public func fiveHourLimit(custom: Int) -> Int {
+        switch self {
+        case .standard: 10_000_000
+        case .pro: 30_000_000
+        case .max: 100_000_000
+        case .custom: Swift.max(100_000, custom)
+        }
+    }
+
     public func weeklyLimit(custom: Int) -> Int {
         fiveHourLimit(custom: custom) * 10
     }
@@ -287,6 +383,21 @@ public struct AIUsageSnapshot: Sendable, Equatable {
         providers.values.reduce(0) { $0 + $1.todayCostUSD }
     }
 
+    public func summary(for id: AIProviderID) -> ProviderUsageSummary? {
+        providers[id]
+    }
+
+    public var orderedProviders: [ProviderUsageSummary] {
+        let indexMap = Dictionary(uniqueKeysWithValues: AIProviderID.allCases.enumerated().map { ($0.element, $0.offset) })
+        return providers.values.sorted { lhs, rhs in
+            let lhsActive = lhs.installed && (lhs.todayTokens > 0 || lhs.weekTokens > 0 || (lhs.fiveHour?.usedPercent ?? 0) > 0)
+            let rhsActive = rhs.installed && (rhs.todayTokens > 0 || rhs.weekTokens > 0 || (rhs.fiveHour?.usedPercent ?? 0) > 0)
+            if lhsActive != rhsActive { return lhsActive }
+            if lhs.installed != rhs.installed { return lhs.installed }
+            return (indexMap[lhs.provider] ?? 999) < (indexMap[rhs.provider] ?? 999)
+        }
+    }
+
     public var antigravitySummary: ProviderUsageSummary? { providers[.antigravity] }
     public var claudeSummary: ProviderUsageSummary? { providers[.claudeCode] }
     public var codexSummary: ProviderUsageSummary? { providers[.codex] }
@@ -296,39 +407,86 @@ public struct AIUsageConfig: Sendable, Equatable {
     public var claudeEnabled: Bool
     public var codexEnabled: Bool
     public var antigravityEnabled: Bool
+    public var openClawEnabled: Bool
+    public var qwenCodeEnabled: Bool
+    public var kimiCodeEnabled: Bool
+    public var traeEnabled: Bool
+    public var codeBuddyEnabled: Bool
+    public var qoderEnabled: Bool
+    public var openCodeEnabled: Bool
+
     public var claudePlan: ClaudePlan
     public var claudeCustom5hLimit: Int
     public var claudeUseOfficialOAuth: Bool
     public var antigravityPlan: AntigravityPlan
     public var antigravityCustom5hLimit: Int
+    public var domesticPlan: DomesticAgentPlan
+    public var domesticCustom5hLimit: Int
+
     public var claudeProjectsDir: URL?
     public var codexSessionsDir: URL?
     public var antigravityBrainDir: URL?
+    public var customAgentDirs: [AIProviderID: [URL]]
 
     public init(
         claudeEnabled: Bool = true,
         codexEnabled: Bool = true,
         antigravityEnabled: Bool = true,
+        openClawEnabled: Bool = false,
+        qwenCodeEnabled: Bool = false,
+        kimiCodeEnabled: Bool = false,
+        traeEnabled: Bool = false,
+        codeBuddyEnabled: Bool = false,
+        qoderEnabled: Bool = false,
+        openCodeEnabled: Bool = false,
         claudePlan: ClaudePlan = .max5x,
         claudeCustom5hLimit: Int = 35_000_000,
         claudeUseOfficialOAuth: Bool = false,
         antigravityPlan: AntigravityPlan = .pro,
         antigravityCustom5hLimit: Int = 20_000_000,
+        domesticPlan: DomesticAgentPlan = .pro,
+        domesticCustom5hLimit: Int = 30_000_000,
         claudeProjectsDir: URL? = nil,
         codexSessionsDir: URL? = nil,
-        antigravityBrainDir: URL? = nil
+        antigravityBrainDir: URL? = nil,
+        customAgentDirs: [AIProviderID: [URL]] = [:]
     ) {
         self.claudeEnabled = claudeEnabled
         self.codexEnabled = codexEnabled
         self.antigravityEnabled = antigravityEnabled
+        self.openClawEnabled = openClawEnabled
+        self.qwenCodeEnabled = qwenCodeEnabled
+        self.kimiCodeEnabled = kimiCodeEnabled
+        self.traeEnabled = traeEnabled
+        self.codeBuddyEnabled = codeBuddyEnabled
+        self.qoderEnabled = qoderEnabled
+        self.openCodeEnabled = openCodeEnabled
         self.claudePlan = claudePlan
         self.claudeCustom5hLimit = claudeCustom5hLimit
         self.claudeUseOfficialOAuth = claudeUseOfficialOAuth
         self.antigravityPlan = antigravityPlan
         self.antigravityCustom5hLimit = antigravityCustom5hLimit
+        self.domesticPlan = domesticPlan
+        self.domesticCustom5hLimit = domesticCustom5hLimit
         self.claudeProjectsDir = claudeProjectsDir
         self.codexSessionsDir = codexSessionsDir
         self.antigravityBrainDir = antigravityBrainDir
+        self.customAgentDirs = customAgentDirs
+    }
+
+    public func isEnabled(_ provider: AIProviderID) -> Bool {
+        switch provider {
+        case .antigravity: antigravityEnabled
+        case .claudeCode: claudeEnabled
+        case .codex: codexEnabled
+        case .openClaw: openClawEnabled
+        case .qwenCode: qwenCodeEnabled
+        case .kimiCode: kimiCodeEnabled
+        case .trae: traeEnabled
+        case .codeBuddy: codeBuddyEnabled
+        case .qoder: qoderEnabled
+        case .openCode: openCodeEnabled
+        }
     }
 }
 

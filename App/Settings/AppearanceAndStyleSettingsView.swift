@@ -70,7 +70,7 @@ struct AppearanceAndStyleSettingsView: View {
                     Text("选择「仅程序坞」可完全释放刘海屏两侧菜单栏空间；右键程序坞图标即可随时打开工作台或切换常亮。")
                 }
 
-                Section("主图标样式（菜单栏与程序坞共用内核）") {
+                Section("主图标样式") {
                     Toggle("显示菜单栏主图标", isOn: $store.config.showTrioIcon)
                         .disabled(!store.config.iconPlacement.showsInMenuBar)
 

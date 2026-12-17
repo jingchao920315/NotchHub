@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		019EDE75F7AC94372BF711E2 /* WidgetSetupGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1699ABA9089B770E46E5A8 /* WidgetSetupGuideView.swift */; };
 		04415EDFA58F9A8A629122A5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CD5AFB0974365011E5F11C8 /* Assets.xcassets */; };
 		0E6B7DB9E7728B2EF0192049 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FFA6F312AAE9C3B04294A9AC /* WidgetKit.framework */; };
 		110CE973578974A741CA6B0F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */; };
@@ -106,6 +107,7 @@
 		7F68F9CD77E43D95C8951061 /* MenuBarRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarRenderer.swift; sourceTree = "<group>"; };
 		8320E08775AC233DB1BC99B3 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		8AC9EDE9107FC42829112322 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		9A1699ABA9089B770E46E5A8 /* WidgetSetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSetupGuideView.swift; sourceTree = "<group>"; };
 		A2A190D5BAF348B95340B671 /* MenuBarPreviewBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPreviewBar.swift; sourceTree = "<group>"; };
 		AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B4367E4965122CF3EDF306E9 /* ScreenshotExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotExporter.swift; sourceTree = "<group>"; };
@@ -262,6 +264,7 @@
 				A2A190D5BAF348B95340B671 /* MenuBarPreviewBar.swift */,
 				32F94B69BADBF7A9A31096CB /* QuickActionsSettingsView.swift */,
 				AD3BCB7FCF8151424D8F02CA /* SettingsView.swift */,
+				9A1699ABA9089B770E46E5A8 /* WidgetSetupGuideView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -429,6 +432,7 @@
 				110CE973578974A741CA6B0F /* SettingsView.swift in Sources */,
 				F4DC370E189E511E0FC7CC1E /* StatusItemController.swift in Sources */,
 				509359737187A9E229A21450 /* TelemetryOnboardingView.swift in Sources */,
+				019EDE75F7AC94372BF711E2 /* WidgetSetupGuideView.swift in Sources */,
 				C3E959EA6A39B2CF5E9CDF20 /* WidgetSyncController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
